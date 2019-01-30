@@ -1,0 +1,44 @@
+//
+//  APIConstants.swift
+//  Catao
+//
+//  Created by Catao on 18/12/2017.
+//  Copyright © 2017 Catao. All rights reserved.
+//
+
+import Foundation
+
+let API_URL = "http://policlinsaude.com.br/mapp/api"
+
+// Login
+let POST_LOGIN = "/MAPP_Login"
+
+// Banners
+let GET_BANNERS = "/Banner"
+
+// User
+let POST_USER_MAINTENANCE = "/MAPP_ManutencaoBeneficiario"
+let POST_RETURN_BENEFICIARIO = "/MAPP_RetornaBeneficiario"
+let POST_RECOVER_PASSWORD = "/MAPP_RecuperarSenha"
+
+// Medical Guide
+let GET_MEDICAL_GUIDE_FILTER = "/MAPP_RetornaGuiaMedicoFiltrov2"
+let GET_MEDICAL_GUIDE_LIST = "/MAPP_Retorna_GuiaMedicov4"
+let GET_MEDICAL_GUIDE_SERVED_PLANS = "/MAPP_RetornaGuiaMedicoDetalhes"
+let POST_FAVORITE = "/MAPP_ManutencaoFavoritos"
+let GET_FAVORITES = "/MAPP_RetornaFavoritos"
+
+// Rede Própria
+let GET_OWN_NETWORK = "/MAPP_RetornaRedePropria"
+
+
+// Carteirinha
+let GET_CARTEIRINHA = "/MAPP_CarterinhaVirtualv2"
+
+// Unidades Policlin Saúde
+let GET_UNITS = "/MAPP_RetornaRedeUnidades"
+
+// Perfil
+let POST_UPDATE_PASSWORD = "/MAPP_AtualizaSenha"
+let POST_UPDATE_PHONE = "/MAPP_AtualizaTelefone"
+let POST_UPDATE_AVATAR = "/MAPP_AtualizaAvatar"

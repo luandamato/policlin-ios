@@ -1,0 +1,195 @@
+//
+//  MAPPManager.swift
+//  Catao
+//
+//  Created by Victor Catão on 30/12/18.
+//  Copyright © 2018 Catao. All rights reserved.
+//
+
+import Foundation
+
+class MAPPManager: APIManager {
+    
+    static func signIn(request: LoginRequest, success: ((UserResponse) -> Void)?, error: ((String, Int) -> Void)? ){
+        postToAPIService(service: POST_LOGIN, params: (request.toDictionary() as? [String : Any]), success: { (response) in
+            let user = UserResponse(json: response)
+            UserDefaults.standard.set(user.token, forKey: KEY_USER_TOKEN)
+            UserDefaults.standard.set(user.inf?.descricaoPlano, forKey: KEY_USER_PLAN_DESC)
+            UserDefaults.standard.set(user.inf?.nome, forKey: KEY_USER_NAME)
+            UserDefaults.standard.set(user.inf?.foto_Perfil, forKey: KEY_USER_PICTURE)
+            UserDefaults.standard.set(user.inf?.email, forKey: KEY_USER_EMAIL)
+            UserDefaults.standard.set(user.inf?.ddd, forKey: KEY_USER_DDD)
+            UserDefaults.standard.set(user.inf?.celular, forKey: KEY_USER_CELULAR)
+            UserDefaults.standard.set(user.inf?.cpf, forKey: KEY_USER_CPF)
+            UserDefaults.standard.set(user.inf?.dtaNasc, forKey: KEY_USER_DTANASC)
+            UserDefaults.standard.set(user.inf?.matricula, forKey: KEY_USER_MATRICULA)
+            UserDefaults.standard.set(user.inf?.ordem, forKey: KEY_USER_ORDEM)
+            UserDefaults.standard.set(true, forKey: KEY_PREFERENCES_NOTIFICATIONS)
+            UserDefaults.standard.set(true, forKey: KEY_PREFERENCES_LOCATION)
+            
+            success?(user)
+            
+        }) { (err, statusCode) in
+            error?(err, statusCode)
+        }
+    }
+    
+    static func getBanners(success: ((BannersResponse) -> Void)?, error: ((String, Int) -> Void)? ){
+        postToAPIService(baseURL: "http://mpoli.tangram.net.br/appplcsa/api", service: GET_BANNERS, params: ["retornaFoto": true, "id": 0], success: { (response) in
+            success?(BannersResponse(json: response))
+            
+        }) { (err, statusCode) in
+            error?(err, statusCode)
+        }
+    }
+    
+    static func userMaintenance(request: CreateAccountRequest, success: (() -> Void)?, error: ((String, Int) -> Void)? ){
+        postToAPIService(service: POST_USER_MAINTENANCE, params: (request.toDictionary() as? [String : Any]), success: { (response) in
+            success?()
+            
+        }) { (err, statusCode) in
+            error?(err, statusCode)
+        }
+    }
+    
+    
+    static func recoverPassword(request: RecoverPasswordRequest, success: (() -> Void)?, error: ((String, Int) -> Void)? ){
+        postToAPIService(service: POST_RECOVER_PASSWORD, params: (request.toDictionary() as? [String : Any]), success: { (response) in
+            success?()
+        }) { (err, statusCode) in
+            error?(err, statusCode)
+        }
+    }
+    
+    
+    
+    static func getMedicalFilter(success: ((MedicalGuideFilterResponse) -> Void)?, error: ((String, Int) -> Void)? ){
+        getToAPIService(service: GET_MEDICAL_GUIDE_FILTER, params: nil, success: { (response) in
+            success?(MedicalGuideFilterResponse(json: response))
+        }) { (err, statusCode) in
+            error?(err, statusCode)
+        }
+    }
+    
+    
+    static func getMedicalList(request: MedicalGuideRequest, success: ((MedicalGuideListResponse) -> Void)?, error: ((String, Int) -> Void)? ){
+        getToAPIService(service: GET_MEDICAL_GUIDE_LIST, params: (request.toDictionary() as? [String : Any]), success: { (response) in
+            success?(MedicalGuideListResponse(json: response))
+        }) { (err, statusCode) in
+            error?(err, statusCode)
+        }
+    }
+    
+    
+    static func getServedPlans(request: ServedPlansRequest, success: ((ServedPlansResponse) -> Void)?, error: ((String, Int) -> Void)? ){
+        getToAPIService(service: GET_MEDICAL_GUIDE_SERVED_PLANS, params: (request.toDictionary() as? [String : Any]), success: { (response) in
+            success?(ServedPlansResponse(json: response))
+        }) { (err, statusCode) in
+            error?(err, statusCode)
+        }
+    }
+    
+    
+    static func favorite(request: FavoriteRequest, success: (() -> Void)?, error: ((String, Int) -> Void)? ){
+        postToAPIService(service: POST_FAVORITE, params: (request.toDictionary() as? [String : Any]), success: { (response) in
+            success?()
+        }) { (err, statusCode) in
+            error?(err, statusCode)
+        }
+    }
+    
+    
+    static func getFavorite(success: ((FavoritesResponse) -> Void)?, error: ((String, Int) -> Void)? ){
+        postToAPIService(service: GET_FAVORITES, params: nil, success: { (response) in
+            UserDefaults.standard.set(response, forKey: KEY_USER_FAVORITES)
+            success?(FavoritesResponse(json: response))
+        }) { (err, statusCode) in
+            if let localResponse = UserDefaults.standard.string(forKey: KEY_USER_FAVORITES), statusCode == ERROR_NOT_CONNECTED {
+                success?(FavoritesResponse(json: localResponse))
+            } else {
+                error?(err, statusCode)
+            }
+        }
+    }
+    
+    static func getOwnNetwork(success: ((OwnNetworkResponse) -> Void)?, error: ((String, Int) -> Void)? ){
+        getToAPIService(service: GET_OWN_NETWORK, params: nil, success: { (response) in
+            success?(OwnNetworkResponse(json: response))
+        }) { (err, statusCode) in
+            error?(err, statusCode)
+        }
+    }
+    
+    static func getCarteirinha(success: ((HealthInsuranceCardResponse) -> Void)?, error: ((String, Int) -> Void)? ){
+        postToAPIService(service: GET_CARTEIRINHA, params: nil, success: { (response) in
+            UserDefaults.standard.set(response, forKey: KEY_USER_CARTEIRINHA)
+            success?(HealthInsuranceCardResponse(json: response))
+        }) { (err, statusCode) in
+            if let localResponse = UserDefaults.standard.string(forKey: KEY_USER_CARTEIRINHA), statusCode == ERROR_NOT_CONNECTED {
+                success?(HealthInsuranceCardResponse(json: localResponse))
+            } else {
+                error?(err, statusCode)
+            }
+        }
+    }
+    
+    
+    static func getUnits(success: ((OwnNetworkResponse) -> Void)?, error: ((String, Int) -> Void)? ){
+        getToAPIService(service: GET_UNITS, params: nil, success: { (response) in
+            success?(OwnNetworkResponse(json: response))
+        }) { (err, statusCode) in
+            error?(err, statusCode)
+        }
+    }
+    
+    
+    static func getUser(success: ((ProfileResponse) -> Void)?, error: ((String, Int) -> Void)? ){
+        postToAPIService(service: POST_RETURN_BENEFICIARIO, params: nil, success: { (response) in
+            let user = ProfileResponse(json: response)
+            UserDefaults.standard.set(user.email, forKey: KEY_USER_EMAIL)
+            UserDefaults.standard.set(user.ddd, forKey: KEY_USER_DDD)
+            UserDefaults.standard.set(user.celular, forKey: KEY_USER_CELULAR)
+            UserDefaults.standard.set(user.cpf, forKey: KEY_USER_CPF)
+            UserDefaults.standard.set(user.dtaNasc, forKey: KEY_USER_DTANASC)
+            UserDefaults.standard.set(user.matricula, forKey: KEY_USER_MATRICULA)
+            UserDefaults.standard.set(user.ordem, forKey: KEY_USER_ORDEM)
+            UserDefaults.standard.set(user.foto_Perfil, forKey: KEY_USER_PICTURE)
+            success?(user)
+        }) { (err, statusCode) in
+            error?(err, statusCode)
+        }
+    }
+    
+    
+    
+    static func updateAvatar(request: AvatarRequest , success: (() -> Void)?, error: ((String, Int) -> Void)? ){
+        postToAPIService(service: POST_UPDATE_AVATAR, params: (request.toDictionary() as? [String : Any]), success: { (response) in
+            UserDefaults.standard.set(request.avatar, forKey: KEY_USER_PICTURE)
+            
+            NotificationCenter.default.post(name: NSNotification.Name.init(KEY_USER_PICTURE), object: nil)
+            success?()
+        }) { (err, statusCode) in
+            error?(err, statusCode)
+        }
+    }
+    
+    
+    
+    static func updatePhone(request: UpdatePhoneRequest , success: (() -> Void)?, error: ((String, Int) -> Void)? ){
+        postToAPIService(service: POST_UPDATE_PHONE, params: (request.toDictionary() as? [String : Any]), success: { (response) in
+            success?()
+        }) { (err, statusCode) in
+            error?(err, statusCode)
+        }
+    }
+    
+    
+    static func updatePassword(request: UpdatePasswordRequest , success: (() -> Void)?, error: ((String, Int) -> Void)? ){
+        postToAPIService(service: POST_UPDATE_PASSWORD, params: (request.toDictionary() as? [String : Any]), success: { (response) in
+            success?()
+        }) { (err, statusCode) in
+            error?(err, statusCode)
+        }
+    }
+    
+}

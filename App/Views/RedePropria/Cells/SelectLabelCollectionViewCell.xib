@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="14460.31" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina4_7" orientation="portrait">
+        <adaptation id="fullscreen"/>
+    </device>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="14460.20"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <collectionViewCell opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" id="gTV-IL-0wX" customClass="SelectLabelCollectionViewCell" customModule="Policlin" customModuleProvider="target">
+            <rect key="frame" x="0.0" y="0.0" width="332" height="164"/>
+            <autoresizingMask key="autoresizingMask"/>
+            <view key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center">
+                <rect key="frame" x="0.0" y="0.0" width="332" height="164"/>
+                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                <subviews>
+                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Q9v-Vz-oWq">
+                        <rect key="frame" x="0.0" y="73" width="332" height="18"/>
+                        <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                        <color key="textColor" white="0.33333333333333331" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                        <nil key="highlightedColor"/>
+                    </label>
+                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="ils-Sy-E8a">
+                        <rect key="frame" x="0.0" y="162" width="332" height="2"/>
+                        <color key="backgroundColor" red="0.65162962680000003" green="0.079424090680000003" blue="0.1821677387" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                        <constraints>
+                            <constraint firstAttribute="height" constant="2" id="FkB-Ho-0JS"/>
+                        </constraints>
+                    </view>
+                </subviews>
+            </view>
+            <constraints>
+                <constraint firstItem="ils-Sy-E8a" firstAttribute="leading" secondItem="gTV-IL-0wX" secondAttribute="leading" id="Dhv-D7-eF7"/>
+                <constraint firstItem="Q9v-Vz-oWq" firstAttribute="centerY" secondItem="gTV-IL-0wX" secondAttribute="centerY" id="IfT-Wj-MuT"/>
+                <constraint firstAttribute="trailing" secondItem="Q9v-Vz-oWq" secondAttribute="trailing" id="e1Z-FY-kXO"/>
+                <constraint firstAttribute="trailing" secondItem="ils-Sy-E8a" secondAttribute="trailing" id="l2r-kw-oLL"/>
+                <constraint firstAttribute="bottom" secondItem="ils-Sy-E8a" secondAttribute="bottom" id="ls4-TD-WME"/>
+                <constraint firstItem="Q9v-Vz-oWq" firstAttribute="centerX" secondItem="gTV-IL-0wX" secondAttribute="centerX" id="m3n-26-OCs"/>
+                <constraint firstItem="Q9v-Vz-oWq" firstAttribute="leading" secondItem="gTV-IL-0wX" secondAttribute="leading" id="ySP-Y3-p2y"/>
+            </constraints>
+            <viewLayoutGuide key="safeArea" id="ZTg-uK-7eu"/>
+            <size key="customSize" width="332" height="164"/>
+            <connections>
+                <outlet property="nameLabel" destination="Q9v-Vz-oWq" id="akb-5X-24f"/>
+                <outlet property="selectedView" destination="ils-Sy-E8a" id="SOI-m6-w8z"/>
+            </connections>
+            <point key="canvasLocation" x="-88" y="205.09745127436284"/>
+        </collectionViewCell>
+    </objects>
+</document>

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="14460.31" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina4_7" orientation="portrait">
+        <adaptation id="fullscreen"/>
+    </device>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="14460.20"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <tableViewCell contentMode="scaleToFill" selectionStyle="default" indentationWidth="10" rowHeight="186" id="KGk-i7-Jjw" customClass="QualificationLabelTableViewCell" customModule="Policlin" customModuleProvider="target">
+            <rect key="frame" x="0.0" y="0.0" width="558" height="186"/>
+            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+            <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="KGk-i7-Jjw" id="H2p-sc-9uM">
+                <rect key="frame" x="0.0" y="0.0" width="558" height="185.5"/>
+                <autoresizingMask key="autoresizingMask"/>
+                <subviews>
+                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Legenda para os ícones dos atributos de qualificação dos prestadores de serviço na saúde suplementar." textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="KmU-hP-h1V">
+                        <rect key="frame" x="20" y="31" width="518" height="36"/>
+                        <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="15"/>
+                        <nil key="textColor"/>
+                        <nil key="highlightedColor"/>
+                    </label>
+                    <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" scrollEnabled="NO" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" style="plain" separatorStyle="none" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="28" sectionFooterHeight="28" translatesAutoresizingMaskIntoConstraints="NO" id="JN4-sZ-KDW">
+                        <rect key="frame" x="20" y="75" width="518" height="35"/>
+                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                        <constraints>
+                            <constraint firstAttribute="height" constant="35" id="b78-OY-nhQ"/>
+                        </constraints>
+                    </tableView>
+                    <label opaque="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="4MY-pY-fdp">
+                        <rect key="frame" x="20" y="118" width="518" height="54"/>
+                        <string key="text">Legenda e descrição pormenorizada para ícones dos atributos de qualificaçnao dos prestadores de serviço na saúde suplementar, clique aqui para visualizar.</string>
+                        <fontDescription key="fontDescription" name=".AppleSystemUIFont" family=".AppleSystemUIFont" pointSize="15"/>
+                        <nil key="textColor"/>
+                        <nil key="highlightedColor"/>
+                    </label>
+                </subviews>
+                <color key="backgroundColor" white="0.84999999999999998" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                <constraints>
+                    <constraint firstItem="JN4-sZ-KDW" firstAttribute="trailing" secondItem="H2p-sc-9uM" secondAttribute="trailingMargin" id="0F9-HN-uqG"/>
+                    <constraint firstItem="JN4-sZ-KDW" firstAttribute="top" secondItem="KmU-hP-h1V" secondAttribute="bottom" constant="8" id="CSJ-TE-IE8"/>
+                    <constraint firstAttribute="bottomMargin" secondItem="4MY-pY-fdp" secondAttribute="bottom" constant="3" id="TTv-cv-DUN"/>
+                    <constraint firstItem="KmU-hP-h1V" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="topMargin" constant="20" id="Tge-G2-Dbe"/>
+                    <constraint firstItem="JN4-sZ-KDW" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leadingMargin" id="bQr-7r-kd5"/>
+                    <constraint firstItem="4MY-pY-fdp" firstAttribute="trailing" secondItem="H2p-sc-9uM" secondAttribute="trailingMargin" id="pbc-iY-y33"/>
+                    <constraint firstItem="4MY-pY-fdp" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leadingMargin" id="uL2-Dp-VUh"/>
+                    <constraint firstAttribute="trailingMargin" secondItem="KmU-hP-h1V" secondAttribute="trailing" id="vnT-u3-cbS"/>
+                    <constraint firstItem="4MY-pY-fdp" firstAttribute="top" secondItem="JN4-sZ-KDW" secondAttribute="bottom" constant="8" id="xET-zq-Vap"/>
+                    <constraint firstItem="KmU-hP-h1V" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leadingMargin" id="xqj-C5-HaK"/>
+                </constraints>
+            </tableViewCellContentView>
+            <viewLayoutGuide key="safeArea" id="njF-e1-oar"/>
+            <connections>
+                <outlet property="bottomLabel" destination="4MY-pY-fdp" id="OAF-2o-Qig"/>
+                <outlet property="tableView" destination="JN4-sZ-KDW" id="RLi-Zu-5JS"/>
+                <outlet property="tableViewHeight" destination="b78-OY-nhQ" id="U9d-DB-RNM"/>
+            </connections>
+            <point key="canvasLocation" x="64" y="115"/>
+        </tableViewCell>
+    </objects>
+</document>

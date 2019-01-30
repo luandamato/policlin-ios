@@ -1,0 +1,197 @@
+//
+//  HomeViewController.swift
+//  Catao
+//
+//  Created by Catao on 19/12/2017.
+//  Copyright © 2017 Catao. All rights reserved.
+//
+
+import UIKit
+import LGSideMenuController
+
+class HomeViewController: UIViewController {
+
+    let BANNER_CELL_IDENTIFIER = "BannerCollectionViewCell"
+    
+    @IBOutlet weak var userInfosLabel: UILabel!
+    @IBOutlet weak var bannersCollectionView: UICollectionView!
+    @IBOutlet weak var bannersPageControl: UIPageControl!
+    
+    @IBOutlet weak var medicalGuideImageView: UIImageView!
+    @IBOutlet weak var ownNetworkImageView: UIImageView!
+    @IBOutlet weak var favoritesImageView: UIImageView!
+    @IBOutlet weak var healthInsuranceImageView: UIImageView!
+    @IBOutlet weak var loaderBanners: UIActivityIndicatorView!
+    
+    var carouselStarted = false
+    let viewModel = HomeViewModel()
+    let timer = Timer()
+    
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        downloadData()
+        setup()
+    }
+    
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        setupNavigation(disappear: false)
+        (UIApplication.shared.windows.first?.rootViewController as? LGSideMenuController)?.isLeftViewSwipeGestureEnabled = true
+    }
+    
+    override func viewWillDisappear(_ animated: Bool) {
+        super.viewWillDisappear(animated)
+        setupNavigation(disappear: true)
+        (UIApplication.shared.windows.first?.rootViewController as? LGSideMenuController)?.isLeftViewSwipeGestureEnabled = false
+    }
+    
+    
+    func setup() {
+        setupBack()
+        setupTaps()
+        setupBannersCollection()
+        
+        self.bannersPageControl.numberOfPages = 0
+    }
+    
+    func setupNavigation(disappear: Bool) {
+        
+        if disappear {
+            self.navigationController?.navigationBar.setBackgroundImage(nil, for: .default)
+            self.navigationController?.navigationBar.isTranslucent = false
+            self.navigationController?.navigationBar.barTintColor = Colors.MAIN_COLOR
+            self.navigationController?.navigationBar.titleTextAttributes = [NSAttributedStringKey.foregroundColor: UIColor.white]
+        } else {
+            // user informations
+            self.userInfosLabel.text = self.viewModel.getUserInfos()
+            
+            // backgoround navigation
+            let image = UIImage(named:"header_home")! // let image = #imageLiteral(resourceName: "bg_banner")
+            self.navigationController?.navigationBar.setBackgroundImage(image.resizableImage(withCapInsets: UIEdgeInsetsMake(0, 0, 0, 0), resizingMode: .stretch), for: .default)
+            
+            // sidemenu icon
+            let sidemenuBtn: UIButton = UIButton(type: .custom)
+            sidemenuBtn.setImage(UIImage(named: "ic_menu_hamburguer")!, for: .normal)
+            sidemenuBtn.addTarget(self, action: #selector(self.didtapSide), for: .touchUpInside)
+            sidemenuBtn.frame = CGRect(x: 0, y: 0, width: 30, height: 30)
+            let sideMenuBarBtn = UIBarButtonItem(customView: sidemenuBtn)
+            
+            self.navigationItem.setLeftBarButtonItems([sideMenuBarBtn], animated: false)
+        }
+    
+    }
+    
+    @objc func didtapSide() {
+        self.showLeftViewAnimated(nil)
+    }
+    
+    func setupBannersCollection() {
+        self.bannersCollectionView.delegate = self
+        self.bannersCollectionView.dataSource = self
+        
+        self.bannersCollectionView.registerNib(named: BANNER_CELL_IDENTIFIER)
+    }
+    
+    func setupTaps() {
+        let medicalTap = UITapGestureRecognizer(target: self, action: #selector(didTapMedicalGuide))
+        medicalGuideImageView.addGestureRecognizer(medicalTap)
+        
+        let networkTap = UITapGestureRecognizer(target: self, action: #selector(didTapOwnNetwork))
+        ownNetworkImageView.addGestureRecognizer(networkTap)
+        
+        let favoritesTap = UITapGestureRecognizer(target: self, action: #selector(didTapFavorites))
+        favoritesImageView.addGestureRecognizer(favoritesTap)
+        
+        let healthTap = UITapGestureRecognizer(target: self, action: #selector(didTapHealthInsurance))
+        healthInsuranceImageView.addGestureRecognizer(healthTap)
+    }
+    
+    func downloadData() {
+        self.loaderBanners.startAnimating()
+        self.viewModel.fetchBanners(success: {
+            self.loaderBanners.stopAnimating()
+            self.bannersPageControl.numberOfPages = self.viewModel.getNumberOfBanners()
+            self.bannersCollectionView.reloadData()
+            self.startCarousel()
+        }) { (msg) in
+            self.loaderBanners.stopAnimating()
+            self.showErrorAlert(message: msg)
+        }
+    }
+    
+    @objc func didTapMedicalGuide() {
+        self.navigationController?.pushViewController(MedicalGuideViewController(), animated: true)
+    }
+    
+    @objc func didTapOwnNetwork() {
+        self.navigationController?.pushViewController(OwnNetworkViewController(), animated: true)
+    }
+    
+    @objc func didTapFavorites() {
+        self.verifyUserLoggedAlert {
+            self.navigationController?.pushViewController(FavoritesViewController(), animated: true)
+        }
+    }
+    
+    @objc func didTapHealthInsurance() {
+        self.verifyUserLoggedAlert {
+            self.navigationController?.pushViewController(HealthInsuranceViewController(), animated: true)
+        }
+    }
+    
+    func startCarousel() {
+        if (!carouselStarted) {
+            carouselStarted = true
+            Timer.scheduledTimer(withTimeInterval: 3.0, repeats: true) { (_) in
+                self.goToNext()
+            }
+        }
+    }
+    
+    func goToNext() {
+        let nextIndex = self.bannersPageControl.currentPage + 1
+        
+        if nextIndex >= self.viewModel.getNumberOfBanners() {
+            self.bannersCollectionView.scrollToItem(at: IndexPath(item: 0, section: 0), at: .left, animated: true)
+        } else {
+            self.bannersCollectionView.scrollToItem(at: IndexPath(item: nextIndex, section: 0), at: .left, animated: true)
+        }
+    }
+    
+}
+
+extension HomeViewController: UICollectionViewDataSource, UICollectionViewDelegate, UICollectionViewDelegateFlowLayout {
+    
+    func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, sizeForItemAt indexPath: IndexPath) -> CGSize {
+        return CGSize(width: UIScreen.main.bounds.size.width, height: self.bannersCollectionView.bounds.size.height)
+    }
+    
+    func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, minimumLineSpacingForSectionAt section: Int) -> CGFloat {
+        return 0
+    }
+    
+    func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, minimumInteritemSpacingForSectionAt section: Int) -> CGFloat {
+        return 0
+    }
+    
+    func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
+        return self.viewModel.getNumberOfBanners()
+    }
+    
+    func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
+        let cell = collectionView.dequeueReusableCell(withReuseIdentifier: BANNER_CELL_IDENTIFIER, for: indexPath) as! BannerCollectionViewCell
+        cell.setup(banner: self.viewModel.getBanner(atIndex: indexPath.row))
+        return cell
+    }
+    
+    func collectionView(_ collectionView: UICollectionView, willDisplay cell: UICollectionViewCell, forItemAt indexPath: IndexPath) {
+        self.bannersPageControl.currentPage = indexPath.item
+    }
+    
+    func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
+        if let urlString = self.viewModel.getBanner(atIndex: indexPath.row).url, let url = URL(string: urlString) {
+            UIApplication.shared.open(url, options: [:], completionHandler: nil)
+        }
+    }
+    
+}

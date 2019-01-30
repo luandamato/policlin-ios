@@ -1,0 +1,1375 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 48;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		3E372C572093921F00F01D13 /* ExtensionTableView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E372C562093921F00F01D13 /* ExtensionTableView.swift */; };
+		3E7A74D8201284A800864040 /* ExtensionDevice.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E7A74D7201284A800864040 /* ExtensionDevice.swift */; };
+		3E7A74DA2012854F00864040 /* ExtensionUIImage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E7A74D92012854F00864040 /* ExtensionUIImage.swift */; };
+		3E7A74DC2012858100864040 /* ExtensionLabel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E7A74DB2012858100864040 /* ExtensionLabel.swift */; };
+		3E8BB32F2012507B00E05464 /* LoginViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E66222C1FE7EC5400736C9B /* LoginViewController.swift */; };
+		3E8BB3302012507B00E05464 /* LoginRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E66224D1FE828AD00736C9B /* LoginRequest.swift */; };
+		3E8BB3312012507B00E05464 /* CataoTextFieldClass.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E50D74F1FEAD46900667F60 /* CataoTextFieldClass.swift */; };
+		3E8BB3342012507B00E05464 /* CataoUIImageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E50D7561FEBE28500667F60 /* CataoUIImageView.swift */; };
+		3E8BB3352012507B00E05464 /* ForgotPasswordViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E50D73F1FEAC16A00667F60 /* ForgotPasswordViewModel.swift */; };
+		3E8BB3372012507B00E05464 /* Colors.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E6622461FE81DB500736C9B /* Colors.swift */; };
+		3E8BB3382012507B00E05464 /* HomeViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E50D7161FE93E4900667F60 /* HomeViewModel.swift */; };
+		3E8BB33A2012507B00E05464 /* ExtensionDate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E50D7181FE94B8100667F60 /* ExtensionDate.swift */; };
+		3E8BB33B2012507B00E05464 /* ForgotPasswordViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E50D7411FEAC1B400667F60 /* ForgotPasswordViewController.swift */; };
+		3E8BB33C2012507B00E05464 /* APIConstants.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E66223B1FE813CA00736C9B /* APIConstants.swift */; };
+		3E8BB33E2012507B00E05464 /* HomeViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E50D7121FE93D4D00667F60 /* HomeViewController.swift */; };
+		3E8BB3402012507B00E05464 /* APIManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E6622381FE811FD00736C9B /* APIManager.swift */; };
+		3E8BB3422012507B00E05464 /* CataoUIView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E50D7531FEBD93600667F60 /* CataoUIView.swift */; };
+		3E8BB3452012507B00E05464 /* CataoUIButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = FCCEC2EE1FEF231900ED72D4 /* CataoUIButton.swift */; };
+		3E8BB3462012507B00E05464 /* LoginViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E50D70D1FE92F6800667F60 /* LoginViewModel.swift */; };
+		3E8BB3472012507B00E05464 /* ExtensionTableViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E50D7211FE94E6500667F60 /* ExtensionTableViewController.swift */; };
+		3E8BB3482012507B00E05464 /* AppConstants.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E66223D1FE8141F00736C9B /* AppConstants.swift */; };
+		3E8BB3492012507B00E05464 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E6621F61FE7EA1F00736C9B /* AppDelegate.swift */; };
+		3E8BB34A2012507B00E05464 /* ExtensionImageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E6622421FE818B800736C9B /* ExtensionImageView.swift */; };
+		3E8BB34C2012507B00E05464 /* ExtensionString.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E6622441FE8193200736C9B /* ExtensionString.swift */; };
+		3E8BB34D2012507B00E05464 /* UserResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E66224F1FE828F800736C9B /* UserResponse.swift */; };
+		3E8BB34F2012507B00E05464 /* ExtensionViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E6622401FE8178A00736C9B /* ExtensionViewController.swift */; };
+		3E8BB3522012507B00E05464 /* AdSupport.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3E0711C01FE83BBA006CFB62 /* AdSupport.framework */; };
+		3E8BB3572012507B00E05464 /* LoginViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 3E66222D1FE7EC5400736C9B /* LoginViewController.xib */; };
+		3E8BB35A2012507B00E05464 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 3E6621FF1FE7EA1F00736C9B /* LaunchScreen.storyboard */; };
+		3E8BB35D2012507B00E05464 /* ForgotPasswordViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 3E50D7421FEAC1B400667F60 /* ForgotPasswordViewController.xib */; };
+		3E8BB3672012507B00E05464 /* HomeViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 3E50D7131FE93D4D00667F60 /* HomeViewController.xib */; };
+		3EB554AB209A5C0F0034FF27 /* CataoModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EB554AA209A5C0F0034FF27 /* CataoModel.swift */; };
+		8DE7D63C2190736900C5D01F /* ExtensionButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8DE7D63B2190736900C5D01F /* ExtensionButton.swift */; };
+		8F3C3E91C03E710BDA6E4495 /* Pods_Policlin.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = CD63FB6FE8FCAB036801213B /* Pods_Policlin.framework */; };
+		BEB1E592207FBF880090D3C4 /* BaseModalViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEB1E590207FBF880090D3C4 /* BaseModalViewController.swift */; };
+		BEB1E595207FBF880090D3C4 /* BaseModalViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = BEB1E591207FBF880090D3C4 /* BaseModalViewController.xib */; };
+		BEBFEE7320585C2F00E350AD /* ErrorResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEBFEE7220585C2F00E350AD /* ErrorResponse.swift */; };
+		EFAFB63320B368F90079087E /* ExtensionCollectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EFAFB63220B368F90079087E /* ExtensionCollectionView.swift */; };
+		EFDD2884206D9C53007D0E11 /* Policlin-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = EFDD2883206D9C53007D0E11 /* Policlin-Info.plist */; };
+		FC08258E21D8F6EF0026C063 /* CreateAccountViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC08258C21D8F6EF0026C063 /* CreateAccountViewController.swift */; };
+		FC08259121D8F6EF0026C063 /* CreateAccountViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = FC08258D21D8F6EF0026C063 /* CreateAccountViewController.xib */; };
+		FC08259521D908890026C063 /* CreateAccountViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC08259421D908890026C063 /* CreateAccountViewModel.swift */; };
+		FC08259921D9497F0026C063 /* MAPPManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC08259821D9497F0026C063 /* MAPPManager.swift */; };
+		FC08259E21D97D3A0026C063 /* GeneralMethods.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC08259D21D97D3A0026C063 /* GeneralMethods.swift */; };
+		FC0825A421D9A4BE0026C063 /* BannerCollectionViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC0825A221D9A4BE0026C063 /* BannerCollectionViewCell.swift */; };
+		FC0825A721D9A4BE0026C063 /* BannerCollectionViewCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = FC0825A321D9A4BE0026C063 /* BannerCollectionViewCell.xib */; };
+		FC0825AB21D9A97E0026C063 /* BannersResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC0825AA21D9A97E0026C063 /* BannersResponse.swift */; };
+		FC0B027621DA896E00AFEBB9 /* CreateAccountRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC0B027521DA896E00AFEBB9 /* CreateAccountRequest.swift */; };
+		FC0B027A21DA931000AFEBB9 /* CheckboxButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC0B027921DA931000AFEBB9 /* CheckboxButton.swift */; };
+		FC0B028021DAB54400AFEBB9 /* MedicalGuideViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC0B027E21DAB54400AFEBB9 /* MedicalGuideViewController.swift */; };
+		FC0B028321DAB54400AFEBB9 /* MedicalGuideViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = FC0B027F21DAB54400AFEBB9 /* MedicalGuideViewController.xib */; };
+		FC0B028921DBAD3A00AFEBB9 /* QualificationSelectCollectionViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC0B028721DBAD3A00AFEBB9 /* QualificationSelectCollectionViewCell.swift */; };
+		FC0B028C21DBAD3A00AFEBB9 /* QualificationCollectionViewCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = FC0B028821DBAD3A00AFEBB9 /* QualificationCollectionViewCell.xib */; };
+		FC0B029121DBB2C500AFEBB9 /* AppStructs.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC0B029021DBB2C500AFEBB9 /* AppStructs.swift */; };
+		FC0B029521DBB30A00AFEBB9 /* MedicalGuideViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC0B029421DBB30A00AFEBB9 /* MedicalGuideViewModel.swift */; };
+		FC0C6DE721E5509A007D2671 /* ImageCollectionViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC0C6DE521E5509A007D2671 /* ImageCollectionViewCell.swift */; };
+		FC0C6DE821E5509A007D2671 /* ImageCollectionViewCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = FC0C6DE621E5509A007D2671 /* ImageCollectionViewCell.xib */; };
+		FC0F895021EBEDE700045ACD /* InformationsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC0F894D21EBEDE700045ACD /* InformationsViewController.swift */; };
+		FC0F895121EBEDE700045ACD /* InformationsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC0F894E21EBEDE700045ACD /* InformationsViewModel.swift */; };
+		FC0F895221EBEDE700045ACD /* InformationsViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = FC0F894F21EBEDE700045ACD /* InformationsViewController.xib */; };
+		FC0F895521EC004800045ACD /* MedicalGuidePhotoTableViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC0F895321EC004800045ACD /* MedicalGuidePhotoTableViewCell.swift */; };
+		FC0F895621EC004800045ACD /* MedicalGuidePhotoTableViewCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = FC0F895421EC004800045ACD /* MedicalGuidePhotoTableViewCell.xib */; };
+		FC114B4821DEF81C008BC6AF /* SideMenuViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC114B4721DEF81C008BC6AF /* SideMenuViewModel.swift */; };
+		FC1675B121ED2EDF00D0E085 /* PoliclinUnitsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC1675AE21ED2EDF00D0E085 /* PoliclinUnitsViewController.swift */; };
+		FC1675B221ED2EDF00D0E085 /* PoliclinUnitsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC1675AF21ED2EDF00D0E085 /* PoliclinUnitsViewModel.swift */; };
+		FC1675B321ED2EDF00D0E085 /* PoliclinUnitsViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = FC1675B021ED2EDF00D0E085 /* PoliclinUnitsViewController.xib */; };
+		FC1675B821ED327D00D0E085 /* ProfileViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC1675B521ED327D00D0E085 /* ProfileViewController.swift */; };
+		FC1675B921ED327D00D0E085 /* ProfileViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC1675B621ED327D00D0E085 /* ProfileViewModel.swift */; };
+		FC1675BA21ED327D00D0E085 /* ProfileViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = FC1675B721ED327D00D0E085 /* ProfileViewController.xib */; };
+		FC16D11021EA7A7D007943DD /* PreferencesViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC16D10D21EA7A7D007943DD /* PreferencesViewController.swift */; };
+		FC16D11121EA7A7D007943DD /* PreferencesViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC16D10E21EA7A7D007943DD /* PreferencesViewModel.swift */; };
+		FC16D11221EA7A7D007943DD /* PreferencesViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = FC16D10F21EA7A7D007943DD /* PreferencesViewController.xib */; };
+		FC16D11721EAC5D4007943DD /* OwnNetworkViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC16D11421EAC5D4007943DD /* OwnNetworkViewController.swift */; };
+		FC16D11821EAC5D4007943DD /* OwnNetworkViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC16D11521EAC5D4007943DD /* OwnNetworkViewModel.swift */; };
+		FC16D11921EAC5D4007943DD /* OwnNetworkViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = FC16D11621EAC5D4007943DD /* OwnNetworkViewController.xib */; };
+		FC16D11B21EAC73F007943DD /* OwnNetworkResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC16D11A21EAC73F007943DD /* OwnNetworkResponse.swift */; };
+		FC16D12021EACA55007943DD /* SelectLabelCollectionViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC16D11E21EACA55007943DD /* SelectLabelCollectionViewCell.swift */; };
+		FC16D12121EACA55007943DD /* SelectLabelCollectionViewCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = FC16D11F21EACA55007943DD /* SelectLabelCollectionViewCell.xib */; };
+		FC16D12621EAD62D007943DD /* HealthInsuranceViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC16D12321EAD62D007943DD /* HealthInsuranceViewController.swift */; };
+		FC16D12721EAD62D007943DD /* HealthInsuranceViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC16D12421EAD62D007943DD /* HealthInsuranceViewModel.swift */; };
+		FC16D12821EAD62D007943DD /* HealthInsuranceViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = FC16D12521EAD62D007943DD /* HealthInsuranceViewController.xib */; };
+		FC16D12C21EAD6E9007943DD /* HealthInsuranceCardResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC16D12B21EAD6E9007943DD /* HealthInsuranceCardResponse.swift */; };
+		FC16D13121EADC4A007943DD /* LinksViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC16D12E21EADC4A007943DD /* LinksViewController.swift */; };
+		FC16D13221EADC4A007943DD /* LinksViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC16D12F21EADC4A007943DD /* LinksViewModel.swift */; };
+		FC16D13321EADC4A007943DD /* LinksViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = FC16D13021EADC4A007943DD /* LinksViewController.xib */; };
+		FC1770E221E6B782005E3DA9 /* MedicalGuideDetailViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC1770DF21E6B782005E3DA9 /* MedicalGuideDetailViewController.swift */; };
+		FC1770E321E6B782005E3DA9 /* MedicalGuideDetailViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC1770E021E6B782005E3DA9 /* MedicalGuideDetailViewModel.swift */; };
+		FC1770E421E6B782005E3DA9 /* MedicalGuideDetailViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = FC1770E121E6B782005E3DA9 /* MedicalGuideDetailViewController.xib */; };
+		FC17C87F21E7F10F0026A401 /* ServedPlansRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC17C87E21E7F10F0026A401 /* ServedPlansRequest.swift */; };
+		FC17C88121E7F1440026A401 /* ServedPlansResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC17C88021E7F1440026A401 /* ServedPlansResponse.swift */; };
+		FC17C88621E7F2D90026A401 /* StringListModalViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC17C88321E7F2D90026A401 /* StringListModalViewController.swift */; };
+		FC17C88721E7F2D90026A401 /* StringListModalViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC17C88421E7F2D90026A401 /* StringListModalViewModel.swift */; };
+		FC17C88821E7F2D90026A401 /* StringListModalViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = FC17C88521E7F2D90026A401 /* StringListModalViewController.xib */; };
+		FC17C88D21E7F8F10026A401 /* MapViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC17C88A21E7F8F10026A401 /* MapViewController.swift */; };
+		FC17C88E21E7F8F10026A401 /* MapViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC17C88B21E7F8F10026A401 /* MapViewModel.swift */; };
+		FC17C88F21E7F8F10026A401 /* MapViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = FC17C88C21E7F8F10026A401 /* MapViewController.xib */; };
+		FC17C89121E809C00026A401 /* FavoriteRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC17C89021E809C00026A401 /* FavoriteRequest.swift */; };
+		FC224CDE21E2935C00A7C8AD /* MedicalGuideRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC224CDD21E2935C00A7C8AD /* MedicalGuideRequest.swift */; };
+		FC316F0C21E41CAA00253A9B /* MedicalGuideListResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC316F0B21E41CAA00253A9B /* MedicalGuideListResponse.swift */; };
+		FC316F1121E4224A00253A9B /* MedicalGuideListViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC316F0E21E4224A00253A9B /* MedicalGuideListViewController.swift */; };
+		FC316F1221E4224A00253A9B /* MedicalGuideListViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC316F0F21E4224A00253A9B /* MedicalGuideListViewModel.swift */; };
+		FC316F1321E4224A00253A9B /* MedicalGuideListViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = FC316F1021E4224A00253A9B /* MedicalGuideListViewController.xib */; };
+		FC6792F721E18640006B85D7 /* MedicalGuideFilterResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC6792F621E18640006B85D7 /* MedicalGuideFilterResponse.swift */; };
+		FC73F18121DEABF600803B84 /* SideMenuViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC73F17F21DEABF600803B84 /* SideMenuViewController.swift */; };
+		FC73F18221DEABF600803B84 /* SideMenuViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = FC73F18021DEABF600803B84 /* SideMenuViewController.xib */; };
+		FC73F18421DEC97B00803B84 /* RecoverPasswordRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC73F18321DEC97B00803B84 /* RecoverPasswordRequest.swift */; };
+		FC782B6F21F505270066D0BA /* MedicalGuideModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC782B6E21F505270066D0BA /* MedicalGuideModel.swift */; };
+		FC91C25F21E8168100F05125 /* FavoritesViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC91C25C21E8168100F05125 /* FavoritesViewController.swift */; };
+		FC91C26021E8168100F05125 /* FavoritesViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC91C25D21E8168100F05125 /* FavoritesViewModel.swift */; };
+		FC91C26121E8168100F05125 /* FavoritesViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = FC91C25E21E8168100F05125 /* FavoritesViewController.xib */; };
+		FC91C26521E8195E00F05125 /* FavoriteTableViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC91C26321E8195E00F05125 /* FavoriteTableViewCell.swift */; };
+		FC91C26621E8195E00F05125 /* FavoriteTableViewCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = FC91C26421E8195E00F05125 /* FavoriteTableViewCell.xib */; };
+		FC9828B221E6C203006B4636 /* InformationTableViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC9828B021E6C203006B4636 /* InformationTableViewCell.swift */; };
+		FC9828B321E6C203006B4636 /* InformationTableViewCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = FC9828B121E6C203006B4636 /* InformationTableViewCell.xib */; };
+		FCA1067521E425CA00D76A1C /* MedicalGuideTableViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = FCA1067321E425CA00D76A1C /* MedicalGuideTableViewCell.swift */; };
+		FCA1067621E425CA00D76A1C /* MedicalGuideTableViewCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = FCA1067421E425CA00D76A1C /* MedicalGuideTableViewCell.xib */; };
+		FCB87F8221E8253800A797A1 /* FavoritesResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = FCB87F8121E8253800A797A1 /* FavoritesResponse.swift */; };
+		FCBC680421ED66F4003EE493 /* ProfileResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = FCBC680321ED66F4003EE493 /* ProfileResponse.swift */; };
+		FCBC680721ED6F26003EE493 /* AvatarRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = FCBC680621ED6F26003EE493 /* AvatarRequest.swift */; };
+		FCBC680B21ED708B003EE493 /* ChangeDataViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FCBC680821ED708B003EE493 /* ChangeDataViewController.swift */; };
+		FCBC680C21ED708B003EE493 /* ChangeDataViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = FCBC680921ED708B003EE493 /* ChangeDataViewModel.swift */; };
+		FCBC680D21ED708B003EE493 /* ChangeDataViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = FCBC680A21ED708B003EE493 /* ChangeDataViewController.xib */; };
+		FCBC680F21ED7422003EE493 /* UpdatePhoneRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = FCBC680E21ED7422003EE493 /* UpdatePhoneRequest.swift */; };
+		FCBC681121ED7454003EE493 /* UpdatePasswordRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = FCBC681021ED7454003EE493 /* UpdatePasswordRequest.swift */; };
+		FCC7296721E9EFC3005A8894 /* QualificationLabelTableViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = FCC7296521E9EFC3005A8894 /* QualificationLabelTableViewCell.swift */; };
+		FCC7296821E9EFC3005A8894 /* QualificationLabelTableViewCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = FCC7296621E9EFC3005A8894 /* QualificationLabelTableViewCell.xib */; };
+		FCC7296B21E9F23B005A8894 /* ImageDescTableViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = FCC7296921E9F23B005A8894 /* ImageDescTableViewCell.swift */; };
+		FCC7296C21E9F23B005A8894 /* ImageDescTableViewCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = FCC7296A21E9F23B005A8894 /* ImageDescTableViewCell.xib */; };
+		FCF9F2AD21DD4B96002588F6 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = FCF9F2AC21DD4B96002588F6 /* Assets.xcassets */; };
+		FCF9F2B321DD5367002588F6 /* DatePickerModalViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FCF9F2B121DD5367002588F6 /* DatePickerModalViewController.swift */; };
+		FCF9F2B621DD5367002588F6 /* DatePickerModalViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = FCF9F2B221DD5367002588F6 /* DatePickerModalViewController.xib */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		069DC836D485C1ADFABA2BF1 /* Pods-M2Y-Dev.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-M2Y-Dev.debug.xcconfig"; path = "Pods/Target Support Files/Pods-M2Y-Dev/Pods-M2Y-Dev.debug.xcconfig"; sourceTree = "<group>"; };
+		11BC408383C5EF8500A90C0D /* Pods-M2Y.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-M2Y.release.xcconfig"; path = "Pods/Target Support Files/Pods-M2Y/Pods-M2Y.release.xcconfig"; sourceTree = "<group>"; };
+		18543CAE2FA83CD4E5747B0C /* Pods-M2Y-Localhost.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-M2Y-Localhost.release.xcconfig"; path = "Pods/Target Support Files/Pods-M2Y-Localhost/Pods-M2Y-Localhost.release.xcconfig"; sourceTree = "<group>"; };
+		22A1D594FA96A5531B57AE4E /* Pods-Policlin.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Policlin.debug.xcconfig"; path = "Pods/Target Support Files/Pods-Policlin/Pods-Policlin.debug.xcconfig"; sourceTree = "<group>"; };
+		24444DE7275CF4790CEF38AC /* Pods_M2Y.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_M2Y.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		2852892D1BC736DA99404750 /* Pods_Mobile2youTests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_Mobile2youTests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		3E0711C01FE83BBA006CFB62 /* AdSupport.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AdSupport.framework; path = System/Library/Frameworks/AdSupport.framework; sourceTree = SDKROOT; };
+		3E372C562093921F00F01D13 /* ExtensionTableView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExtensionTableView.swift; sourceTree = "<group>"; };
+		3E50D70D1FE92F6800667F60 /* LoginViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginViewModel.swift; sourceTree = "<group>"; };
+		3E50D7121FE93D4D00667F60 /* HomeViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeViewController.swift; sourceTree = "<group>"; };
+		3E50D7131FE93D4D00667F60 /* HomeViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = HomeViewController.xib; sourceTree = "<group>"; };
+		3E50D7161FE93E4900667F60 /* HomeViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeViewModel.swift; sourceTree = "<group>"; };
+		3E50D7181FE94B8100667F60 /* ExtensionDate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExtensionDate.swift; sourceTree = "<group>"; };
+		3E50D7211FE94E6500667F60 /* ExtensionTableViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExtensionTableViewController.swift; sourceTree = "<group>"; };
+		3E50D73F1FEAC16A00667F60 /* ForgotPasswordViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ForgotPasswordViewModel.swift; sourceTree = "<group>"; };
+		3E50D7411FEAC1B400667F60 /* ForgotPasswordViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ForgotPasswordViewController.swift; sourceTree = "<group>"; };
+		3E50D7421FEAC1B400667F60 /* ForgotPasswordViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = ForgotPasswordViewController.xib; sourceTree = "<group>"; };
+		3E50D74F1FEAD46900667F60 /* CataoTextFieldClass.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CataoTextFieldClass.swift; sourceTree = "<group>"; };
+		3E50D7531FEBD93600667F60 /* CataoUIView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CataoUIView.swift; sourceTree = "<group>"; };
+		3E50D7561FEBE28500667F60 /* CataoUIImageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CataoUIImageView.swift; sourceTree = "<group>"; };
+		3E6621F61FE7EA1F00736C9B /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		3E6622001FE7EA1F00736C9B /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
+		3E66222C1FE7EC5400736C9B /* LoginViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginViewController.swift; sourceTree = "<group>"; };
+		3E66222D1FE7EC5400736C9B /* LoginViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = LoginViewController.xib; sourceTree = "<group>"; };
+		3E6622381FE811FD00736C9B /* APIManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIManager.swift; sourceTree = "<group>"; };
+		3E66223B1FE813CA00736C9B /* APIConstants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIConstants.swift; sourceTree = "<group>"; };
+		3E66223D1FE8141F00736C9B /* AppConstants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppConstants.swift; sourceTree = "<group>"; };
+		3E6622401FE8178A00736C9B /* ExtensionViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExtensionViewController.swift; sourceTree = "<group>"; };
+		3E6622421FE818B800736C9B /* ExtensionImageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExtensionImageView.swift; sourceTree = "<group>"; };
+		3E6622441FE8193200736C9B /* ExtensionString.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExtensionString.swift; sourceTree = "<group>"; };
+		3E6622461FE81DB500736C9B /* Colors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Colors.swift; sourceTree = "<group>"; };
+		3E66224D1FE828AD00736C9B /* LoginRequest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginRequest.swift; sourceTree = "<group>"; };
+		3E66224F1FE828F800736C9B /* UserResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserResponse.swift; sourceTree = "<group>"; };
+		3E7A74D7201284A800864040 /* ExtensionDevice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExtensionDevice.swift; sourceTree = "<group>"; };
+		3E7A74D92012854F00864040 /* ExtensionUIImage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExtensionUIImage.swift; sourceTree = "<group>"; };
+		3E7A74DB2012858100864040 /* ExtensionLabel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExtensionLabel.swift; sourceTree = "<group>"; };
+		3E8BB36F2012507B00E05464 /* Policlin.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Policlin.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		3EB554AA209A5C0F0034FF27 /* CataoModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CataoModel.swift; sourceTree = "<group>"; };
+		4F8AB0AD7E9E1C65782F1F2A /* Pods-Mobile2youUITests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Mobile2youUITests.debug.xcconfig"; path = "Pods/Target Support Files/Pods-Mobile2youUITests/Pods-Mobile2youUITests.debug.xcconfig"; sourceTree = "<group>"; };
+		673A1B421EB80363D062B504 /* Pods-Mobile2youTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Mobile2youTests.debug.xcconfig"; path = "Pods/Target Support Files/Pods-Mobile2youTests/Pods-Mobile2youTests.debug.xcconfig"; sourceTree = "<group>"; };
+		8DE7D63B2190736900C5D01F /* ExtensionButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExtensionButton.swift; sourceTree = "<group>"; };
+		99950CA76D30553DE7C8F96D /* Pods_M2Y_Dev.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_M2Y_Dev.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		9E9E7DC0B762897002FDC51E /* Pods-Policlin.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Policlin.release.xcconfig"; path = "Pods/Target Support Files/Pods-Policlin/Pods-Policlin.release.xcconfig"; sourceTree = "<group>"; };
+		B701186A7CFF8AE69522A381 /* Pods_M2Y_Localhost.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_M2Y_Localhost.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		BEB1E590207FBF880090D3C4 /* BaseModalViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BaseModalViewController.swift; sourceTree = "<group>"; };
+		BEB1E591207FBF880090D3C4 /* BaseModalViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = BaseModalViewController.xib; sourceTree = "<group>"; };
+		BEBFEE7220585C2F00E350AD /* ErrorResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ErrorResponse.swift; sourceTree = "<group>"; };
+		C0C8451FD72782355073220A /* Pods-M2Y.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-M2Y.debug.xcconfig"; path = "Pods/Target Support Files/Pods-M2Y/Pods-M2Y.debug.xcconfig"; sourceTree = "<group>"; };
+		CBF6F1EEB35E66E9A53F9432 /* Pods-Mobile2youUITests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Mobile2youUITests.release.xcconfig"; path = "Pods/Target Support Files/Pods-Mobile2youUITests/Pods-Mobile2youUITests.release.xcconfig"; sourceTree = "<group>"; };
+		CD63FB6FE8FCAB036801213B /* Pods_Policlin.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_Policlin.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		D537005C77FFE7F299673A76 /* Pods_Mobile2youUITests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_Mobile2youUITests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		DD71E8D5B120AA6444760CE2 /* Pods-Mobile2youTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Mobile2youTests.release.xcconfig"; path = "Pods/Target Support Files/Pods-Mobile2youTests/Pods-Mobile2youTests.release.xcconfig"; sourceTree = "<group>"; };
+		E6B5A613E2881991424C250C /* Pods-M2Y-Localhost.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-M2Y-Localhost.debug.xcconfig"; path = "Pods/Target Support Files/Pods-M2Y-Localhost/Pods-M2Y-Localhost.debug.xcconfig"; sourceTree = "<group>"; };
+		E700BE849FC3F02934E8BC5D /* Pods-M2Y-Dev.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-M2Y-Dev.release.xcconfig"; path = "Pods/Target Support Files/Pods-M2Y-Dev/Pods-M2Y-Dev.release.xcconfig"; sourceTree = "<group>"; };
+		EFAFB63220B368F90079087E /* ExtensionCollectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExtensionCollectionView.swift; sourceTree = "<group>"; };
+		EFDD2883206D9C53007D0E11 /* Policlin-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Policlin-Info.plist"; sourceTree = "<group>"; };
+		EFDD2895206D9D23007D0E11 /* pt-BR */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "pt-BR"; path = "pt-BR.lproj/LaunchScreen.strings"; sourceTree = "<group>"; };
+		FC08258C21D8F6EF0026C063 /* CreateAccountViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreateAccountViewController.swift; sourceTree = "<group>"; };
+		FC08258D21D8F6EF0026C063 /* CreateAccountViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = CreateAccountViewController.xib; sourceTree = "<group>"; };
+		FC08259421D908890026C063 /* CreateAccountViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreateAccountViewModel.swift; sourceTree = "<group>"; };
+		FC08259821D9497F0026C063 /* MAPPManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MAPPManager.swift; sourceTree = "<group>"; };
+		FC08259D21D97D3A0026C063 /* GeneralMethods.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GeneralMethods.swift; sourceTree = "<group>"; };
+		FC0825A221D9A4BE0026C063 /* BannerCollectionViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BannerCollectionViewCell.swift; sourceTree = "<group>"; };
+		FC0825A321D9A4BE0026C063 /* BannerCollectionViewCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = BannerCollectionViewCell.xib; sourceTree = "<group>"; };
+		FC0825AA21D9A97E0026C063 /* BannersResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BannersResponse.swift; sourceTree = "<group>"; };
+		FC0B027521DA896E00AFEBB9 /* CreateAccountRequest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreateAccountRequest.swift; sourceTree = "<group>"; };
+		FC0B027921DA931000AFEBB9 /* CheckboxButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CheckboxButton.swift; sourceTree = "<group>"; };
+		FC0B027E21DAB54400AFEBB9 /* MedicalGuideViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MedicalGuideViewController.swift; sourceTree = "<group>"; };
+		FC0B027F21DAB54400AFEBB9 /* MedicalGuideViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = MedicalGuideViewController.xib; sourceTree = "<group>"; };
+		FC0B028721DBAD3A00AFEBB9 /* QualificationSelectCollectionViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QualificationSelectCollectionViewCell.swift; sourceTree = "<group>"; };
+		FC0B028821DBAD3A00AFEBB9 /* QualificationCollectionViewCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = QualificationCollectionViewCell.xib; sourceTree = "<group>"; };
+		FC0B029021DBB2C500AFEBB9 /* AppStructs.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppStructs.swift; sourceTree = "<group>"; };
+		FC0B029421DBB30A00AFEBB9 /* MedicalGuideViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MedicalGuideViewModel.swift; sourceTree = "<group>"; };
+		FC0C6DE521E5509A007D2671 /* ImageCollectionViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageCollectionViewCell.swift; sourceTree = "<group>"; };
+		FC0C6DE621E5509A007D2671 /* ImageCollectionViewCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = ImageCollectionViewCell.xib; sourceTree = "<group>"; };
+		FC0F894D21EBEDE700045ACD /* InformationsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InformationsViewController.swift; sourceTree = "<group>"; };
+		FC0F894E21EBEDE700045ACD /* InformationsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InformationsViewModel.swift; sourceTree = "<group>"; };
+		FC0F894F21EBEDE700045ACD /* InformationsViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = InformationsViewController.xib; sourceTree = "<group>"; };
+		FC0F895321EC004800045ACD /* MedicalGuidePhotoTableViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MedicalGuidePhotoTableViewCell.swift; sourceTree = "<group>"; };
+		FC0F895421EC004800045ACD /* MedicalGuidePhotoTableViewCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = MedicalGuidePhotoTableViewCell.xib; sourceTree = "<group>"; };
+		FC114B4721DEF81C008BC6AF /* SideMenuViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SideMenuViewModel.swift; sourceTree = "<group>"; };
+		FC1675AE21ED2EDF00D0E085 /* PoliclinUnitsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PoliclinUnitsViewController.swift; sourceTree = "<group>"; };
+		FC1675AF21ED2EDF00D0E085 /* PoliclinUnitsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PoliclinUnitsViewModel.swift; sourceTree = "<group>"; };
+		FC1675B021ED2EDF00D0E085 /* PoliclinUnitsViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = PoliclinUnitsViewController.xib; sourceTree = "<group>"; };
+		FC1675B521ED327D00D0E085 /* ProfileViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileViewController.swift; sourceTree = "<group>"; };
+		FC1675B621ED327D00D0E085 /* ProfileViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileViewModel.swift; sourceTree = "<group>"; };
+		FC1675B721ED327D00D0E085 /* ProfileViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = ProfileViewController.xib; sourceTree = "<group>"; };
+		FC16D10D21EA7A7D007943DD /* PreferencesViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreferencesViewController.swift; sourceTree = "<group>"; };
+		FC16D10E21EA7A7D007943DD /* PreferencesViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreferencesViewModel.swift; sourceTree = "<group>"; };
+		FC16D10F21EA7A7D007943DD /* PreferencesViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = PreferencesViewController.xib; sourceTree = "<group>"; };
+		FC16D11421EAC5D4007943DD /* OwnNetworkViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OwnNetworkViewController.swift; sourceTree = "<group>"; };
+		FC16D11521EAC5D4007943DD /* OwnNetworkViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OwnNetworkViewModel.swift; sourceTree = "<group>"; };
+		FC16D11621EAC5D4007943DD /* OwnNetworkViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = OwnNetworkViewController.xib; sourceTree = "<group>"; };
+		FC16D11A21EAC73F007943DD /* OwnNetworkResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OwnNetworkResponse.swift; sourceTree = "<group>"; };
+		FC16D11E21EACA55007943DD /* SelectLabelCollectionViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelectLabelCollectionViewCell.swift; sourceTree = "<group>"; };
+		FC16D11F21EACA55007943DD /* SelectLabelCollectionViewCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = SelectLabelCollectionViewCell.xib; sourceTree = "<group>"; };
+		FC16D12321EAD62D007943DD /* HealthInsuranceViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthInsuranceViewController.swift; sourceTree = "<group>"; };
+		FC16D12421EAD62D007943DD /* HealthInsuranceViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthInsuranceViewModel.swift; sourceTree = "<group>"; };
+		FC16D12521EAD62D007943DD /* HealthInsuranceViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = HealthInsuranceViewController.xib; sourceTree = "<group>"; };
+		FC16D12B21EAD6E9007943DD /* HealthInsuranceCardResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthInsuranceCardResponse.swift; sourceTree = "<group>"; };
+		FC16D12E21EADC4A007943DD /* LinksViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LinksViewController.swift; sourceTree = "<group>"; };
+		FC16D12F21EADC4A007943DD /* LinksViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LinksViewModel.swift; sourceTree = "<group>"; };
+		FC16D13021EADC4A007943DD /* LinksViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = LinksViewController.xib; sourceTree = "<group>"; };
+		FC1770DF21E6B782005E3DA9 /* MedicalGuideDetailViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MedicalGuideDetailViewController.swift; sourceTree = "<group>"; };
+		FC1770E021E6B782005E3DA9 /* MedicalGuideDetailViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MedicalGuideDetailViewModel.swift; sourceTree = "<group>"; };
+		FC1770E121E6B782005E3DA9 /* MedicalGuideDetailViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = MedicalGuideDetailViewController.xib; sourceTree = "<group>"; };
+		FC17C87E21E7F10F0026A401 /* ServedPlansRequest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServedPlansRequest.swift; sourceTree = "<group>"; };
+		FC17C88021E7F1440026A401 /* ServedPlansResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServedPlansResponse.swift; sourceTree = "<group>"; };
+		FC17C88321E7F2D90026A401 /* StringListModalViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StringListModalViewController.swift; sourceTree = "<group>"; };
+		FC17C88421E7F2D90026A401 /* StringListModalViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StringListModalViewModel.swift; sourceTree = "<group>"; };
+		FC17C88521E7F2D90026A401 /* StringListModalViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = StringListModalViewController.xib; sourceTree = "<group>"; };
+		FC17C88A21E7F8F10026A401 /* MapViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapViewController.swift; sourceTree = "<group>"; };
+		FC17C88B21E7F8F10026A401 /* MapViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapViewModel.swift; sourceTree = "<group>"; };
+		FC17C88C21E7F8F10026A401 /* MapViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = MapViewController.xib; sourceTree = "<group>"; };
+		FC17C89021E809C00026A401 /* FavoriteRequest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoriteRequest.swift; sourceTree = "<group>"; };
+		FC224CDD21E2935C00A7C8AD /* MedicalGuideRequest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MedicalGuideRequest.swift; sourceTree = "<group>"; };
+		FC316F0B21E41CAA00253A9B /* MedicalGuideListResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MedicalGuideListResponse.swift; sourceTree = "<group>"; };
+		FC316F0E21E4224A00253A9B /* MedicalGuideListViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MedicalGuideListViewController.swift; sourceTree = "<group>"; };
+		FC316F0F21E4224A00253A9B /* MedicalGuideListViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MedicalGuideListViewModel.swift; sourceTree = "<group>"; };
+		FC316F1021E4224A00253A9B /* MedicalGuideListViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = MedicalGuideListViewController.xib; sourceTree = "<group>"; };
+		FC45F4E521E16627007E715E /* Policlin.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Policlin.entitlements; sourceTree = "<group>"; };
+		FC6792F621E18640006B85D7 /* MedicalGuideFilterResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MedicalGuideFilterResponse.swift; sourceTree = "<group>"; };
+		FC73F17F21DEABF600803B84 /* SideMenuViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SideMenuViewController.swift; sourceTree = "<group>"; };
+		FC73F18021DEABF600803B84 /* SideMenuViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = SideMenuViewController.xib; sourceTree = "<group>"; };
+		FC73F18321DEC97B00803B84 /* RecoverPasswordRequest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecoverPasswordRequest.swift; sourceTree = "<group>"; };
+		FC782B6E21F505270066D0BA /* MedicalGuideModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MedicalGuideModel.swift; sourceTree = "<group>"; };
+		FC91C25C21E8168100F05125 /* FavoritesViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoritesViewController.swift; sourceTree = "<group>"; };
+		FC91C25D21E8168100F05125 /* FavoritesViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoritesViewModel.swift; sourceTree = "<group>"; };
+		FC91C25E21E8168100F05125 /* FavoritesViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = FavoritesViewController.xib; sourceTree = "<group>"; };
+		FC91C26321E8195E00F05125 /* FavoriteTableViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoriteTableViewCell.swift; sourceTree = "<group>"; };
+		FC91C26421E8195E00F05125 /* FavoriteTableViewCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = FavoriteTableViewCell.xib; sourceTree = "<group>"; };
+		FC9828B021E6C203006B4636 /* InformationTableViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InformationTableViewCell.swift; sourceTree = "<group>"; };
+		FC9828B121E6C203006B4636 /* InformationTableViewCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = InformationTableViewCell.xib; sourceTree = "<group>"; };
+		FCA1067321E425CA00D76A1C /* MedicalGuideTableViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MedicalGuideTableViewCell.swift; sourceTree = "<group>"; };
+		FCA1067421E425CA00D76A1C /* MedicalGuideTableViewCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = MedicalGuideTableViewCell.xib; sourceTree = "<group>"; };
+		FCB87F8121E8253800A797A1 /* FavoritesResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoritesResponse.swift; sourceTree = "<group>"; };
+		FCBC680321ED66F4003EE493 /* ProfileResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileResponse.swift; sourceTree = "<group>"; };
+		FCBC680621ED6F26003EE493 /* AvatarRequest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AvatarRequest.swift; sourceTree = "<group>"; };
+		FCBC680821ED708B003EE493 /* ChangeDataViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChangeDataViewController.swift; sourceTree = "<group>"; };
+		FCBC680921ED708B003EE493 /* ChangeDataViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChangeDataViewModel.swift; sourceTree = "<group>"; };
+		FCBC680A21ED708B003EE493 /* ChangeDataViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = ChangeDataViewController.xib; sourceTree = "<group>"; };
+		FCBC680E21ED7422003EE493 /* UpdatePhoneRequest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdatePhoneRequest.swift; sourceTree = "<group>"; };
+		FCBC681021ED7454003EE493 /* UpdatePasswordRequest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdatePasswordRequest.swift; sourceTree = "<group>"; };
+		FCC7296521E9EFC3005A8894 /* QualificationLabelTableViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QualificationLabelTableViewCell.swift; sourceTree = "<group>"; };
+		FCC7296621E9EFC3005A8894 /* QualificationLabelTableViewCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = QualificationLabelTableViewCell.xib; sourceTree = "<group>"; };
+		FCC7296921E9F23B005A8894 /* ImageDescTableViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageDescTableViewCell.swift; sourceTree = "<group>"; };
+		FCC7296A21E9F23B005A8894 /* ImageDescTableViewCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = ImageDescTableViewCell.xib; sourceTree = "<group>"; };
+		FCCEC2EE1FEF231900ED72D4 /* CataoUIButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CataoUIButton.swift; sourceTree = "<group>"; };
+		FCF9F2AC21DD4B96002588F6 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		FCF9F2B121DD5367002588F6 /* DatePickerModalViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DatePickerModalViewController.swift; sourceTree = "<group>"; };
+		FCF9F2B221DD5367002588F6 /* DatePickerModalViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = DatePickerModalViewController.xib; sourceTree = "<group>"; };
+		FF09AF93D0B798035B6A57E3 /* Pods_Dev.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_Dev.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		3E8BB3512012507B00E05464 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3E8BB3522012507B00E05464 /* AdSupport.framework in Frameworks */,
+				8F3C3E91C03E710BDA6E4495 /* Pods_Policlin.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		0E26C0CBF2AA34DB97E2D3CE /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				3E0711C01FE83BBA006CFB62 /* AdSupport.framework */,
+				FF09AF93D0B798035B6A57E3 /* Pods_Dev.framework */,
+				2852892D1BC736DA99404750 /* Pods_Mobile2youTests.framework */,
+				24444DE7275CF4790CEF38AC /* Pods_M2Y.framework */,
+				99950CA76D30553DE7C8F96D /* Pods_M2Y_Dev.framework */,
+				B701186A7CFF8AE69522A381 /* Pods_M2Y_Localhost.framework */,
+				D537005C77FFE7F299673A76 /* Pods_Mobile2youUITests.framework */,
+				CD63FB6FE8FCAB036801213B /* Pods_Policlin.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		3E50D70F1FE93CE300667F60 /* Home */ = {
+			isa = PBXGroup;
+			children = (
+				FC0825A121D9A4AD0026C063 /* Cells */,
+				3E50D7121FE93D4D00667F60 /* HomeViewController.swift */,
+				3E50D7131FE93D4D00667F60 /* HomeViewController.xib */,
+				3E50D7161FE93E4900667F60 /* HomeViewModel.swift */,
+			);
+			path = Home;
+			sourceTree = "<group>";
+		};
+		3E50D7321FEABEE800667F60 /* ForgotPassword */ = {
+			isa = PBXGroup;
+			children = (
+				3E50D7411FEAC1B400667F60 /* ForgotPasswordViewController.swift */,
+				3E50D7421FEAC1B400667F60 /* ForgotPasswordViewController.xib */,
+				3E50D73F1FEAC16A00667F60 /* ForgotPasswordViewModel.swift */,
+			);
+			path = ForgotPassword;
+			sourceTree = "<group>";
+		};
+		3E50D7451FEAC2EA00667F60 /* DesignableClasses */ = {
+			isa = PBXGroup;
+			children = (
+				FCCEC2EE1FEF231900ED72D4 /* CataoUIButton.swift */,
+				3E50D7561FEBE28500667F60 /* CataoUIImageView.swift */,
+				3E50D7531FEBD93600667F60 /* CataoUIView.swift */,
+			);
+			path = DesignableClasses;
+			sourceTree = "<group>";
+		};
+		3E6621EA1FE7EA1E00736C9B = {
+			isa = PBXGroup;
+			children = (
+				FC45F4E521E16627007E715E /* Policlin.entitlements */,
+				FCF9F2AC21DD4B96002588F6 /* Assets.xcassets */,
+				3E6621F61FE7EA1F00736C9B /* AppDelegate.swift */,
+				3E6621F51FE7EA1F00736C9B /* App */,
+				3E6621F41FE7EA1F00736C9B /* Products */,
+				0E26C0CBF2AA34DB97E2D3CE /* Frameworks */,
+				9E04BE25B0BF8EFE8445EC96 /* Pods */,
+			);
+			sourceTree = "<group>";
+		};
+		3E6621F41FE7EA1F00736C9B /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				3E8BB36F2012507B00E05464 /* Policlin.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		3E6621F51FE7EA1F00736C9B /* App */ = {
+			isa = PBXGroup;
+			children = (
+				3E6621FF1FE7EA1F00736C9B /* LaunchScreen.storyboard */,
+				3E7A74D6201282F500864040 /* InfoPlists */,
+				EFAFB64C20B372B90079087E /* Utility */,
+				EFAFB63820B369720079087E /* Data */,
+				3E6622241FE7EB2600736C9B /* Views */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		3E6622241FE7EB2600736C9B /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				FCBC680521ED6E24003EE493 /* ChangeData */,
+				FC1675B421ED326700D0E085 /* Profile */,
+				FC1675AD21ED2EC200D0E085 /* UnidadesPoliclin */,
+				FC0F894C21EBED6E00045ACD /* Informations */,
+				FC16D12D21EADC13007943DD /* Links */,
+				FC16D12221EAD5FC007943DD /* Carteirinha */,
+				FC16D11321EAC5C1007943DD /* RedePropria */,
+				FC16D10C21EA7A65007943DD /* Preferences */,
+				FCC7296421E9EF91005A8894 /* QualificationLabel */,
+				FC91C25B21E8167200F05125 /* Favorites */,
+				FC17C88921E7F8E70026A401 /* Map */,
+				FC73F17E21DEABE600803B84 /* Sidemenu */,
+				FC1770DE21E6B768005E3DA9 /* MedicalGuideDetail */,
+				FC316F0D21E421E200253A9B /* MedicalGuideList */,
+				FC0B027D21DAB52A00AFEBB9 /* MedicalGuide */,
+				FC08258B21D8F6C10026C063 /* CreateAccount */,
+				BEB1E58D207FBF530090D3C4 /* Modals */,
+				3E50D7321FEABEE800667F60 /* ForgotPassword */,
+				3E50D70F1FE93CE300667F60 /* Home */,
+				3E6622291FE7EBD600736C9B /* Login */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		3E6622291FE7EBD600736C9B /* Login */ = {
+			isa = PBXGroup;
+			children = (
+				3E66222C1FE7EC5400736C9B /* LoginViewController.swift */,
+				3E66222D1FE7EC5400736C9B /* LoginViewController.xib */,
+				3E50D70D1FE92F6800667F60 /* LoginViewModel.swift */,
+			);
+			path = Login;
+			sourceTree = "<group>";
+		};
+		3E6622371FE811E500736C9B /* Managers */ = {
+			isa = PBXGroup;
+			children = (
+				3E6622381FE811FD00736C9B /* APIManager.swift */,
+				FC08259821D9497F0026C063 /* MAPPManager.swift */,
+			);
+			path = Managers;
+			sourceTree = "<group>";
+		};
+		3E66223A1FE813AA00736C9B /* Constants */ = {
+			isa = PBXGroup;
+			children = (
+				3E66223B1FE813CA00736C9B /* APIConstants.swift */,
+				3E66223D1FE8141F00736C9B /* AppConstants.swift */,
+				3E6622461FE81DB500736C9B /* Colors.swift */,
+			);
+			path = Constants;
+			sourceTree = "<group>";
+		};
+		3E66223F1FE8175F00736C9B /* Extensions */ = {
+			isa = PBXGroup;
+			children = (
+				3E6622401FE8178A00736C9B /* ExtensionViewController.swift */,
+				3E6622421FE818B800736C9B /* ExtensionImageView.swift */,
+				3E6622441FE8193200736C9B /* ExtensionString.swift */,
+				3E50D7181FE94B8100667F60 /* ExtensionDate.swift */,
+				3E50D7211FE94E6500667F60 /* ExtensionTableViewController.swift */,
+				3E7A74D7201284A800864040 /* ExtensionDevice.swift */,
+				3E7A74D92012854F00864040 /* ExtensionUIImage.swift */,
+				3E7A74DB2012858100864040 /* ExtensionLabel.swift */,
+				3E372C562093921F00F01D13 /* ExtensionTableView.swift */,
+				EFAFB63220B368F90079087E /* ExtensionCollectionView.swift */,
+				8DE7D63B2190736900C5D01F /* ExtensionButton.swift */,
+			);
+			path = Extensions;
+			sourceTree = "<group>";
+		};
+		3E66224A1FE8282D00736C9B /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				FC0B028F21DBB2AE00AFEBB9 /* AppModels */,
+				3EB554A3209A57E90034FF27 /* APIModels */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		3E66224B1FE8289400736C9B /* Request */ = {
+			isa = PBXGroup;
+			children = (
+				3E66224D1FE828AD00736C9B /* LoginRequest.swift */,
+				FC0B027521DA896E00AFEBB9 /* CreateAccountRequest.swift */,
+				FC73F18321DEC97B00803B84 /* RecoverPasswordRequest.swift */,
+				FC224CDD21E2935C00A7C8AD /* MedicalGuideRequest.swift */,
+				FC17C87E21E7F10F0026A401 /* ServedPlansRequest.swift */,
+				FC17C89021E809C00026A401 /* FavoriteRequest.swift */,
+				FCBC680621ED6F26003EE493 /* AvatarRequest.swift */,
+				FCBC680E21ED7422003EE493 /* UpdatePhoneRequest.swift */,
+				FCBC681021ED7454003EE493 /* UpdatePasswordRequest.swift */,
+			);
+			path = Request;
+			sourceTree = "<group>";
+		};
+		3E66224C1FE8289800736C9B /* Response */ = {
+			isa = PBXGroup;
+			children = (
+				3E66224F1FE828F800736C9B /* UserResponse.swift */,
+				BEBFEE7220585C2F00E350AD /* ErrorResponse.swift */,
+				FC0825AA21D9A97E0026C063 /* BannersResponse.swift */,
+				FC6792F621E18640006B85D7 /* MedicalGuideFilterResponse.swift */,
+				FC316F0B21E41CAA00253A9B /* MedicalGuideListResponse.swift */,
+				FC17C88021E7F1440026A401 /* ServedPlansResponse.swift */,
+				FCB87F8121E8253800A797A1 /* FavoritesResponse.swift */,
+				FC16D11A21EAC73F007943DD /* OwnNetworkResponse.swift */,
+				FC16D12B21EAD6E9007943DD /* HealthInsuranceCardResponse.swift */,
+				FCBC680321ED66F4003EE493 /* ProfileResponse.swift */,
+			);
+			path = Response;
+			sourceTree = "<group>";
+		};
+		3E7A74D6201282F500864040 /* InfoPlists */ = {
+			isa = PBXGroup;
+			children = (
+				EFDD2883206D9C53007D0E11 /* Policlin-Info.plist */,
+			);
+			path = InfoPlists;
+			sourceTree = "<group>";
+		};
+		3E8BB3BB201259A300E05464 /* HelperClasses */ = {
+			isa = PBXGroup;
+			children = (
+				3E50D74F1FEAD46900667F60 /* CataoTextFieldClass.swift */,
+				3EB554AA209A5C0F0034FF27 /* CataoModel.swift */,
+				FC0B027921DA931000AFEBB9 /* CheckboxButton.swift */,
+			);
+			path = HelperClasses;
+			sourceTree = "<group>";
+		};
+		3EB554A3209A57E90034FF27 /* APIModels */ = {
+			isa = PBXGroup;
+			children = (
+				3E66224C1FE8289800736C9B /* Response */,
+				3E66224B1FE8289400736C9B /* Request */,
+			);
+			path = APIModels;
+			sourceTree = "<group>";
+		};
+		9E04BE25B0BF8EFE8445EC96 /* Pods */ = {
+			isa = PBXGroup;
+			children = (
+				673A1B421EB80363D062B504 /* Pods-Mobile2youTests.debug.xcconfig */,
+				DD71E8D5B120AA6444760CE2 /* Pods-Mobile2youTests.release.xcconfig */,
+				C0C8451FD72782355073220A /* Pods-M2Y.debug.xcconfig */,
+				11BC408383C5EF8500A90C0D /* Pods-M2Y.release.xcconfig */,
+				069DC836D485C1ADFABA2BF1 /* Pods-M2Y-Dev.debug.xcconfig */,
+				E700BE849FC3F02934E8BC5D /* Pods-M2Y-Dev.release.xcconfig */,
+				E6B5A613E2881991424C250C /* Pods-M2Y-Localhost.debug.xcconfig */,
+				18543CAE2FA83CD4E5747B0C /* Pods-M2Y-Localhost.release.xcconfig */,
+				4F8AB0AD7E9E1C65782F1F2A /* Pods-Mobile2youUITests.debug.xcconfig */,
+				CBF6F1EEB35E66E9A53F9432 /* Pods-Mobile2youUITests.release.xcconfig */,
+				22A1D594FA96A5531B57AE4E /* Pods-Policlin.debug.xcconfig */,
+				9E9E7DC0B762897002FDC51E /* Pods-Policlin.release.xcconfig */,
+			);
+			name = Pods;
+			sourceTree = "<group>";
+		};
+		BEB1E58D207FBF530090D3C4 /* Modals */ = {
+			isa = PBXGroup;
+			children = (
+				FC17C88221E7F2C80026A401 /* StringList */,
+				FCF9F2B021DD5352002588F6 /* DatePicker */,
+				BEB1E58E207FBF650090D3C4 /* BaseModal */,
+			);
+			path = Modals;
+			sourceTree = "<group>";
+		};
+		BEB1E58E207FBF650090D3C4 /* BaseModal */ = {
+			isa = PBXGroup;
+			children = (
+				BEB1E58F207FBF700090D3C4 /* ViewController */,
+			);
+			path = BaseModal;
+			sourceTree = "<group>";
+		};
+		BEB1E58F207FBF700090D3C4 /* ViewController */ = {
+			isa = PBXGroup;
+			children = (
+				BEB1E590207FBF880090D3C4 /* BaseModalViewController.swift */,
+				BEB1E591207FBF880090D3C4 /* BaseModalViewController.xib */,
+			);
+			path = ViewController;
+			sourceTree = "<group>";
+		};
+		EFAFB63820B369720079087E /* Data */ = {
+			isa = PBXGroup;
+			children = (
+				3E6622371FE811E500736C9B /* Managers */,
+				3E66224A1FE8282D00736C9B /* Models */,
+			);
+			path = Data;
+			sourceTree = "<group>";
+		};
+		EFAFB64C20B372B90079087E /* Utility */ = {
+			isa = PBXGroup;
+			children = (
+				FC08259C21D97D2A0026C063 /* General */,
+				3E66223A1FE813AA00736C9B /* Constants */,
+				3E50D7451FEAC2EA00667F60 /* DesignableClasses */,
+				3E66223F1FE8175F00736C9B /* Extensions */,
+				3E8BB3BB201259A300E05464 /* HelperClasses */,
+			);
+			path = Utility;
+			sourceTree = "<group>";
+		};
+		FC08258B21D8F6C10026C063 /* CreateAccount */ = {
+			isa = PBXGroup;
+			children = (
+				FC08258C21D8F6EF0026C063 /* CreateAccountViewController.swift */,
+				FC08258D21D8F6EF0026C063 /* CreateAccountViewController.xib */,
+				FC08259421D908890026C063 /* CreateAccountViewModel.swift */,
+			);
+			path = CreateAccount;
+			sourceTree = "<group>";
+		};
+		FC08259C21D97D2A0026C063 /* General */ = {
+			isa = PBXGroup;
+			children = (
+				FC08259D21D97D3A0026C063 /* GeneralMethods.swift */,
+			);
+			path = General;
+			sourceTree = "<group>";
+		};
+		FC0825A121D9A4AD0026C063 /* Cells */ = {
+			isa = PBXGroup;
+			children = (
+				FC0825A221D9A4BE0026C063 /* BannerCollectionViewCell.swift */,
+				FC0825A321D9A4BE0026C063 /* BannerCollectionViewCell.xib */,
+			);
+			path = Cells;
+			sourceTree = "<group>";
+		};
+		FC0B027D21DAB52A00AFEBB9 /* MedicalGuide */ = {
+			isa = PBXGroup;
+			children = (
+				FC0B028621DBAD2D00AFEBB9 /* Cells */,
+				FC0B027E21DAB54400AFEBB9 /* MedicalGuideViewController.swift */,
+				FC0B027F21DAB54400AFEBB9 /* MedicalGuideViewController.xib */,
+				FC0B029421DBB30A00AFEBB9 /* MedicalGuideViewModel.swift */,
+			);
+			path = MedicalGuide;
+			sourceTree = "<group>";
+		};
+		FC0B028621DBAD2D00AFEBB9 /* Cells */ = {
+			isa = PBXGroup;
+			children = (
+				FC0B028721DBAD3A00AFEBB9 /* QualificationSelectCollectionViewCell.swift */,
+				FC0B028821DBAD3A00AFEBB9 /* QualificationCollectionViewCell.xib */,
+			);
+			path = Cells;
+			sourceTree = "<group>";
+		};
+		FC0B028F21DBB2AE00AFEBB9 /* AppModels */ = {
+			isa = PBXGroup;
+			children = (
+				FC0B029021DBB2C500AFEBB9 /* AppStructs.swift */,
+				FC782B6E21F505270066D0BA /* MedicalGuideModel.swift */,
+			);
+			path = AppModels;
+			sourceTree = "<group>";
+		};
+		FC0F894C21EBED6E00045ACD /* Informations */ = {
+			isa = PBXGroup;
+			children = (
+				FC0F894D21EBEDE700045ACD /* InformationsViewController.swift */,
+				FC0F894E21EBEDE700045ACD /* InformationsViewModel.swift */,
+				FC0F894F21EBEDE700045ACD /* InformationsViewController.xib */,
+			);
+			path = Informations;
+			sourceTree = "<group>";
+		};
+		FC13E40E21EEA63A003659DD /* New Group */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = "New Group";
+			sourceTree = "<group>";
+		};
+		FC1675AD21ED2EC200D0E085 /* UnidadesPoliclin */ = {
+			isa = PBXGroup;
+			children = (
+				FC1675AE21ED2EDF00D0E085 /* PoliclinUnitsViewController.swift */,
+				FC1675AF21ED2EDF00D0E085 /* PoliclinUnitsViewModel.swift */,
+				FC1675B021ED2EDF00D0E085 /* PoliclinUnitsViewController.xib */,
+			);
+			path = UnidadesPoliclin;
+			sourceTree = "<group>";
+		};
+		FC1675B421ED326700D0E085 /* Profile */ = {
+			isa = PBXGroup;
+			children = (
+				FC1675B521ED327D00D0E085 /* ProfileViewController.swift */,
+				FC1675B621ED327D00D0E085 /* ProfileViewModel.swift */,
+				FC1675B721ED327D00D0E085 /* ProfileViewController.xib */,
+			);
+			path = Profile;
+			sourceTree = "<group>";
+		};
+		FC16D10C21EA7A65007943DD /* Preferences */ = {
+			isa = PBXGroup;
+			children = (
+				FC16D10D21EA7A7D007943DD /* PreferencesViewController.swift */,
+				FC16D10E21EA7A7D007943DD /* PreferencesViewModel.swift */,
+				FC16D10F21EA7A7D007943DD /* PreferencesViewController.xib */,
+			);
+			path = Preferences;
+			sourceTree = "<group>";
+		};
+		FC16D11321EAC5C1007943DD /* RedePropria */ = {
+			isa = PBXGroup;
+			children = (
+				FC16D11D21EACA46007943DD /* Cells */,
+				FC16D11421EAC5D4007943DD /* OwnNetworkViewController.swift */,
+				FC16D11521EAC5D4007943DD /* OwnNetworkViewModel.swift */,
+				FC16D11621EAC5D4007943DD /* OwnNetworkViewController.xib */,
+			);
+			path = RedePropria;
+			sourceTree = "<group>";
+		};
+		FC16D11D21EACA46007943DD /* Cells */ = {
+			isa = PBXGroup;
+			children = (
+				FC16D11E21EACA55007943DD /* SelectLabelCollectionViewCell.swift */,
+				FC16D11F21EACA55007943DD /* SelectLabelCollectionViewCell.xib */,
+				FC0F895321EC004800045ACD /* MedicalGuidePhotoTableViewCell.swift */,
+				FC0F895421EC004800045ACD /* MedicalGuidePhotoTableViewCell.xib */,
+			);
+			path = Cells;
+			sourceTree = "<group>";
+		};
+		FC16D12221EAD5FC007943DD /* Carteirinha */ = {
+			isa = PBXGroup;
+			children = (
+				FC13E40E21EEA63A003659DD /* New Group */,
+				FC16D12321EAD62D007943DD /* HealthInsuranceViewController.swift */,
+				FC16D12421EAD62D007943DD /* HealthInsuranceViewModel.swift */,
+				FC16D12521EAD62D007943DD /* HealthInsuranceViewController.xib */,
+			);
+			path = Carteirinha;
+			sourceTree = "<group>";
+		};
+		FC16D12D21EADC13007943DD /* Links */ = {
+			isa = PBXGroup;
+			children = (
+				FC16D12E21EADC4A007943DD /* LinksViewController.swift */,
+				FC16D12F21EADC4A007943DD /* LinksViewModel.swift */,
+				FC16D13021EADC4A007943DD /* LinksViewController.xib */,
+			);
+			path = Links;
+			sourceTree = "<group>";
+		};
+		FC1770DE21E6B768005E3DA9 /* MedicalGuideDetail */ = {
+			isa = PBXGroup;
+			children = (
+				FC9828AF21E6C1F5006B4636 /* Cells */,
+				FC1770DF21E6B782005E3DA9 /* MedicalGuideDetailViewController.swift */,
+				FC1770E021E6B782005E3DA9 /* MedicalGuideDetailViewModel.swift */,
+				FC1770E121E6B782005E3DA9 /* MedicalGuideDetailViewController.xib */,
+			);
+			path = MedicalGuideDetail;
+			sourceTree = "<group>";
+		};
+		FC17C88221E7F2C80026A401 /* StringList */ = {
+			isa = PBXGroup;
+			children = (
+				FC17C88321E7F2D90026A401 /* StringListModalViewController.swift */,
+				FC17C88421E7F2D90026A401 /* StringListModalViewModel.swift */,
+				FC17C88521E7F2D90026A401 /* StringListModalViewController.xib */,
+			);
+			path = StringList;
+			sourceTree = "<group>";
+		};
+		FC17C88921E7F8E70026A401 /* Map */ = {
+			isa = PBXGroup;
+			children = (
+				FC17C88A21E7F8F10026A401 /* MapViewController.swift */,
+				FC17C88B21E7F8F10026A401 /* MapViewModel.swift */,
+				FC17C88C21E7F8F10026A401 /* MapViewController.xib */,
+			);
+			path = Map;
+			sourceTree = "<group>";
+		};
+		FC316F0D21E421E200253A9B /* MedicalGuideList */ = {
+			isa = PBXGroup;
+			children = (
+				FCA1067221E4250E00D76A1C /* Cells */,
+				FC316F0E21E4224A00253A9B /* MedicalGuideListViewController.swift */,
+				FC316F0F21E4224A00253A9B /* MedicalGuideListViewModel.swift */,
+				FC316F1021E4224A00253A9B /* MedicalGuideListViewController.xib */,
+			);
+			path = MedicalGuideList;
+			sourceTree = "<group>";
+		};
+		FC73F17E21DEABE600803B84 /* Sidemenu */ = {
+			isa = PBXGroup;
+			children = (
+				FC73F17F21DEABF600803B84 /* SideMenuViewController.swift */,
+				FC73F18021DEABF600803B84 /* SideMenuViewController.xib */,
+				FC114B4721DEF81C008BC6AF /* SideMenuViewModel.swift */,
+			);
+			path = Sidemenu;
+			sourceTree = "<group>";
+		};
+		FC91C25B21E8167200F05125 /* Favorites */ = {
+			isa = PBXGroup;
+			children = (
+				FC91C26221E8195100F05125 /* Cells */,
+				FC91C25C21E8168100F05125 /* FavoritesViewController.swift */,
+				FC91C25D21E8168100F05125 /* FavoritesViewModel.swift */,
+				FC91C25E21E8168100F05125 /* FavoritesViewController.xib */,
+			);
+			path = Favorites;
+			sourceTree = "<group>";
+		};
+		FC91C26221E8195100F05125 /* Cells */ = {
+			isa = PBXGroup;
+			children = (
+				FC91C26321E8195E00F05125 /* FavoriteTableViewCell.swift */,
+				FC91C26421E8195E00F05125 /* FavoriteTableViewCell.xib */,
+			);
+			path = Cells;
+			sourceTree = "<group>";
+		};
+		FC9828AF21E6C1F5006B4636 /* Cells */ = {
+			isa = PBXGroup;
+			children = (
+				FC9828B021E6C203006B4636 /* InformationTableViewCell.swift */,
+				FC9828B121E6C203006B4636 /* InformationTableViewCell.xib */,
+			);
+			path = Cells;
+			sourceTree = "<group>";
+		};
+		FCA1067221E4250E00D76A1C /* Cells */ = {
+			isa = PBXGroup;
+			children = (
+				FCA1067321E425CA00D76A1C /* MedicalGuideTableViewCell.swift */,
+				FCA1067421E425CA00D76A1C /* MedicalGuideTableViewCell.xib */,
+				FC0C6DE521E5509A007D2671 /* ImageCollectionViewCell.swift */,
+				FC0C6DE621E5509A007D2671 /* ImageCollectionViewCell.xib */,
+			);
+			path = Cells;
+			sourceTree = "<group>";
+		};
+		FCBC680521ED6E24003EE493 /* ChangeData */ = {
+			isa = PBXGroup;
+			children = (
+				FCBC680821ED708B003EE493 /* ChangeDataViewController.swift */,
+				FCBC680921ED708B003EE493 /* ChangeDataViewModel.swift */,
+				FCBC680A21ED708B003EE493 /* ChangeDataViewController.xib */,
+			);
+			path = ChangeData;
+			sourceTree = "<group>";
+		};
+		FCC7296421E9EF91005A8894 /* QualificationLabel */ = {
+			isa = PBXGroup;
+			children = (
+				FCC7296521E9EFC3005A8894 /* QualificationLabelTableViewCell.swift */,
+				FCC7296621E9EFC3005A8894 /* QualificationLabelTableViewCell.xib */,
+				FCC7296921E9F23B005A8894 /* ImageDescTableViewCell.swift */,
+				FCC7296A21E9F23B005A8894 /* ImageDescTableViewCell.xib */,
+			);
+			path = QualificationLabel;
+			sourceTree = "<group>";
+		};
+		FCF9F2B021DD5352002588F6 /* DatePicker */ = {
+			isa = PBXGroup;
+			children = (
+				FCF9F2B121DD5367002588F6 /* DatePickerModalViewController.swift */,
+				FCF9F2B221DD5367002588F6 /* DatePickerModalViewController.xib */,
+			);
+			path = DatePicker;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		3E8BB32A2012507B00E05464 /* Policlin */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 3E8BB36C2012507B00E05464 /* Build configuration list for PBXNativeTarget "Policlin" */;
+			buildPhases = (
+				3E8BB32B2012507B00E05464 /* [CP] Check Pods Manifest.lock */,
+				3E8BB32C2012507B00E05464 /* Sources */,
+				3E8BB3512012507B00E05464 /* Frameworks */,
+				3E8BB3542012507B00E05464 /* Resources */,
+				3E8BB3692012507B00E05464 /* ShellScript */,
+				3E8BB36A2012507B00E05464 /* [CP] Embed Pods Frameworks */,
+				03C07761863454088C112360 /* [CP] Copy Pods Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Policlin;
+			productName = Mobile2you;
+			productReference = 3E8BB36F2012507B00E05464 /* Policlin.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		3E6621EB1FE7EA1E00736C9B /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastSwiftUpdateCheck = 0920;
+				LastUpgradeCheck = 0920;
+				ORGANIZATIONNAME = Mobile2You;
+				TargetAttributes = {
+					3E8BB32A2012507B00E05464 = {
+						LastSwiftMigration = 1010;
+						ProvisioningStyle = Automatic;
+						SystemCapabilities = {
+							com.apple.Push = {
+								enabled = 1;
+							};
+						};
+					};
+				};
+			};
+			buildConfigurationList = 3E6621EE1FE7EA1E00736C9B /* Build configuration list for PBXProject "Project" */;
+			compatibilityVersion = "Xcode 8.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+				"pt-BR",
+			);
+			mainGroup = 3E6621EA1FE7EA1E00736C9B;
+			productRefGroup = 3E6621F41FE7EA1F00736C9B /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				3E8BB32A2012507B00E05464 /* Policlin */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		3E8BB3542012507B00E05464 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				FCBC680D21ED708B003EE493 /* ChangeDataViewController.xib in Resources */,
+				FCC7296821E9EFC3005A8894 /* QualificationLabelTableViewCell.xib in Resources */,
+				EFDD2884206D9C53007D0E11 /* Policlin-Info.plist in Resources */,
+				FC0825A721D9A4BE0026C063 /* BannerCollectionViewCell.xib in Resources */,
+				FC91C26621E8195E00F05125 /* FavoriteTableViewCell.xib in Resources */,
+				FC0C6DE821E5509A007D2671 /* ImageCollectionViewCell.xib in Resources */,
+				FC16D11221EA7A7D007943DD /* PreferencesViewController.xib in Resources */,
+				FC0B028C21DBAD3A00AFEBB9 /* QualificationCollectionViewCell.xib in Resources */,
+				FCC7296C21E9F23B005A8894 /* ImageDescTableViewCell.xib in Resources */,
+				FC17C88F21E7F8F10026A401 /* MapViewController.xib in Resources */,
+				FC1675B321ED2EDF00D0E085 /* PoliclinUnitsViewController.xib in Resources */,
+				FCF9F2AD21DD4B96002588F6 /* Assets.xcassets in Resources */,
+				BEB1E595207FBF880090D3C4 /* BaseModalViewController.xib in Resources */,
+				FC16D12121EACA55007943DD /* SelectLabelCollectionViewCell.xib in Resources */,
+				3E8BB3572012507B00E05464 /* LoginViewController.xib in Resources */,
+				3E8BB35A2012507B00E05464 /* LaunchScreen.storyboard in Resources */,
+				FC9828B321E6C203006B4636 /* InformationTableViewCell.xib in Resources */,
+				FC16D12821EAD62D007943DD /* HealthInsuranceViewController.xib in Resources */,
+				FC73F18221DEABF600803B84 /* SideMenuViewController.xib in Resources */,
+				FC0F895621EC004800045ACD /* MedicalGuidePhotoTableViewCell.xib in Resources */,
+				FC08259121D8F6EF0026C063 /* CreateAccountViewController.xib in Resources */,
+				FC17C88821E7F2D90026A401 /* StringListModalViewController.xib in Resources */,
+				3E8BB35D2012507B00E05464 /* ForgotPasswordViewController.xib in Resources */,
+				FC316F1321E4224A00253A9B /* MedicalGuideListViewController.xib in Resources */,
+				FC91C26121E8168100F05125 /* FavoritesViewController.xib in Resources */,
+				3E8BB3672012507B00E05464 /* HomeViewController.xib in Resources */,
+				FC1770E421E6B782005E3DA9 /* MedicalGuideDetailViewController.xib in Resources */,
+				FCF9F2B621DD5367002588F6 /* DatePickerModalViewController.xib in Resources */,
+				FC16D13321EADC4A007943DD /* LinksViewController.xib in Resources */,
+				FCA1067621E425CA00D76A1C /* MedicalGuideTableViewCell.xib in Resources */,
+				FC0F895221EBEDE700045ACD /* InformationsViewController.xib in Resources */,
+				FC16D11921EAC5D4007943DD /* OwnNetworkViewController.xib in Resources */,
+				FC1675BA21ED327D00D0E085 /* ProfileViewController.xib in Resources */,
+				FC0B028321DAB54400AFEBB9 /* MedicalGuideViewController.xib in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		03C07761863454088C112360 /* [CP] Copy Pods Resources */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+				"${SRCROOT}/Pods/Target Support Files/Pods-Policlin/Pods-Policlin-resources.sh",
+				"${PODS_ROOT}/GoogleMaps/Maps/Frameworks/GoogleMaps.framework/Resources/GoogleMaps.bundle",
+				"${PODS_ROOT}/GooglePlaces/Frameworks/GooglePlaces.framework/Resources/GooglePlaces.bundle",
+			);
+			name = "[CP] Copy Pods Resources";
+			outputPaths = (
+				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/GoogleMaps.bundle",
+				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/GooglePlaces.bundle",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${SRCROOT}/Pods/Target Support Files/Pods-Policlin/Pods-Policlin-resources.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
+		3E8BB32B2012507B00E05464 /* [CP] Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
+				"${PODS_ROOT}/Manifest.lock",
+			);
+			name = "[CP] Check Pods Manifest.lock";
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/Pods-Policlin-checkManifestLockResult.txt",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
+		3E8BB3692012507B00E05464 /* ShellScript */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Fabric/run\" 243c9db4f3712db5600b05370e322214a407b7ca 06aae887c92b0f1d4e10e7351ab3a63af9390ac3a93e47596db9eced6cfec362\n";
+		};
+		3E8BB36A2012507B00E05464 /* [CP] Embed Pods Frameworks */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+				"${SRCROOT}/Pods/Target Support Files/Pods-Policlin/Pods-Policlin-frameworks.sh",
+				"${BUILT_PRODUCTS_DIR}/ActionSheetPicker-3.0/ActionSheetPicker_3_0.framework",
+				"${BUILT_PRODUCTS_DIR}/Alamofire/Alamofire.framework",
+				"${BUILT_PRODUCTS_DIR}/EVReflection/EVReflection.framework",
+				"${BUILT_PRODUCTS_DIR}/GoogleToolboxForMac/GoogleToolboxForMac.framework",
+				"${BUILT_PRODUCTS_DIR}/LGSideMenuController/LGSideMenuController.framework",
+				"${BUILT_PRODUCTS_DIR}/MDFInternationalization/MDFInternationalization.framework",
+				"${BUILT_PRODUCTS_DIR}/MaterialComponents/MaterialComponents.framework",
+				"${BUILT_PRODUCTS_DIR}/Moya/Moya.framework",
+				"${BUILT_PRODUCTS_DIR}/NVActivityIndicatorView/NVActivityIndicatorView.framework",
+				"${BUILT_PRODUCTS_DIR}/Protobuf/Protobuf.framework",
+				"${BUILT_PRODUCTS_DIR}/Result/Result.framework",
+				"${BUILT_PRODUCTS_DIR}/RxAlamofire/RxAlamofire.framework",
+				"${BUILT_PRODUCTS_DIR}/RxCocoa/RxCocoa.framework",
+				"${BUILT_PRODUCTS_DIR}/RxSwift/RxSwift.framework",
+				"${BUILT_PRODUCTS_DIR}/SDWebImage/SDWebImage.framework",
+				"${BUILT_PRODUCTS_DIR}/TLCustomMask/TLCustomMask.framework",
+				"${BUILT_PRODUCTS_DIR}/VMaskTextField/VMaskTextField.framework",
+				"${BUILT_PRODUCTS_DIR}/nanopb/nanopb.framework",
+			);
+			name = "[CP] Embed Pods Frameworks";
+			outputPaths = (
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/ActionSheetPicker_3_0.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/Alamofire.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/EVReflection.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/GoogleToolboxForMac.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/LGSideMenuController.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/MDFInternationalization.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/MaterialComponents.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/Moya.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/NVActivityIndicatorView.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/Protobuf.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/Result.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/RxAlamofire.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/RxCocoa.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/RxSwift.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/SDWebImage.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/TLCustomMask.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/VMaskTextField.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/nanopb.framework",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${SRCROOT}/Pods/Target Support Files/Pods-Policlin/Pods-Policlin-frameworks.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		3E8BB32C2012507B00E05464 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				FC782B6F21F505270066D0BA /* MedicalGuideModel.swift in Sources */,
+				3E8BB32F2012507B00E05464 /* LoginViewController.swift in Sources */,
+				FC316F0C21E41CAA00253A9B /* MedicalGuideListResponse.swift in Sources */,
+				FC16D13121EADC4A007943DD /* LinksViewController.swift in Sources */,
+				3E8BB3302012507B00E05464 /* LoginRequest.swift in Sources */,
+				3E7A74DA2012854F00864040 /* ExtensionUIImage.swift in Sources */,
+				EFAFB63320B368F90079087E /* ExtensionCollectionView.swift in Sources */,
+				3E8BB3312012507B00E05464 /* CataoTextFieldClass.swift in Sources */,
+				FC16D12C21EAD6E9007943DD /* HealthInsuranceCardResponse.swift in Sources */,
+				3E8BB3342012507B00E05464 /* CataoUIImageView.swift in Sources */,
+				3E8BB3352012507B00E05464 /* ForgotPasswordViewModel.swift in Sources */,
+				3E8BB3372012507B00E05464 /* Colors.swift in Sources */,
+				FC08259921D9497F0026C063 /* MAPPManager.swift in Sources */,
+				FC0C6DE721E5509A007D2671 /* ImageCollectionViewCell.swift in Sources */,
+				FCC7296721E9EFC3005A8894 /* QualificationLabelTableViewCell.swift in Sources */,
+				FC91C25F21E8168100F05125 /* FavoritesViewController.swift in Sources */,
+				FC17C87F21E7F10F0026A401 /* ServedPlansRequest.swift in Sources */,
+				FC91C26521E8195E00F05125 /* FavoriteTableViewCell.swift in Sources */,
+				FC73F18121DEABF600803B84 /* SideMenuViewController.swift in Sources */,
+				FC0B028021DAB54400AFEBB9 /* MedicalGuideViewController.swift in Sources */,
+				FC1675B821ED327D00D0E085 /* ProfileViewController.swift in Sources */,
+				FC1770E221E6B782005E3DA9 /* MedicalGuideDetailViewController.swift in Sources */,
+				FC16D11821EAC5D4007943DD /* OwnNetworkViewModel.swift in Sources */,
+				FC17C88D21E7F8F10026A401 /* MapViewController.swift in Sources */,
+				3E8BB3382012507B00E05464 /* HomeViewModel.swift in Sources */,
+				FC73F18421DEC97B00803B84 /* RecoverPasswordRequest.swift in Sources */,
+				3E8BB33A2012507B00E05464 /* ExtensionDate.swift in Sources */,
+				FC316F1221E4224A00253A9B /* MedicalGuideListViewModel.swift in Sources */,
+				FCBC680B21ED708B003EE493 /* ChangeDataViewController.swift in Sources */,
+				FC17C88621E7F2D90026A401 /* StringListModalViewController.swift in Sources */,
+				FC16D12021EACA55007943DD /* SelectLabelCollectionViewCell.swift in Sources */,
+				BEBFEE7320585C2F00E350AD /* ErrorResponse.swift in Sources */,
+				3E8BB33B2012507B00E05464 /* ForgotPasswordViewController.swift in Sources */,
+				FCA1067521E425CA00D76A1C /* MedicalGuideTableViewCell.swift in Sources */,
+				FC16D13221EADC4A007943DD /* LinksViewModel.swift in Sources */,
+				3E8BB33C2012507B00E05464 /* APIConstants.swift in Sources */,
+				FC17C88121E7F1440026A401 /* ServedPlansResponse.swift in Sources */,
+				FC0F895521EC004800045ACD /* MedicalGuidePhotoTableViewCell.swift in Sources */,
+				3E372C572093921F00F01D13 /* ExtensionTableView.swift in Sources */,
+				FC17C88721E7F2D90026A401 /* StringListModalViewModel.swift in Sources */,
+				FC224CDE21E2935C00A7C8AD /* MedicalGuideRequest.swift in Sources */,
+				FC16D12721EAD62D007943DD /* HealthInsuranceViewModel.swift in Sources */,
+				3E8BB33E2012507B00E05464 /* HomeViewController.swift in Sources */,
+				FC0B029121DBB2C500AFEBB9 /* AppStructs.swift in Sources */,
+				FC0B027621DA896E00AFEBB9 /* CreateAccountRequest.swift in Sources */,
+				FC0F895021EBEDE700045ACD /* InformationsViewController.swift in Sources */,
+				FCF9F2B321DD5367002588F6 /* DatePickerModalViewController.swift in Sources */,
+				3E7A74D8201284A800864040 /* ExtensionDevice.swift in Sources */,
+				3E8BB3402012507B00E05464 /* APIManager.swift in Sources */,
+				FC16D11B21EAC73F007943DD /* OwnNetworkResponse.swift in Sources */,
+				FC16D12621EAD62D007943DD /* HealthInsuranceViewController.swift in Sources */,
+				FC08259E21D97D3A0026C063 /* GeneralMethods.swift in Sources */,
+				3E7A74DC2012858100864040 /* ExtensionLabel.swift in Sources */,
+				FCBC681121ED7454003EE493 /* UpdatePasswordRequest.swift in Sources */,
+				FC0825A421D9A4BE0026C063 /* BannerCollectionViewCell.swift in Sources */,
+				FCBC680421ED66F4003EE493 /* ProfileResponse.swift in Sources */,
+				3E8BB3422012507B00E05464 /* CataoUIView.swift in Sources */,
+				FC316F1121E4224A00253A9B /* MedicalGuideListViewController.swift in Sources */,
+				FC0F895121EBEDE700045ACD /* InformationsViewModel.swift in Sources */,
+				FCC7296B21E9F23B005A8894 /* ImageDescTableViewCell.swift in Sources */,
+				FC0825AB21D9A97E0026C063 /* BannersResponse.swift in Sources */,
+				FC0B029521DBB30A00AFEBB9 /* MedicalGuideViewModel.swift in Sources */,
+				FC08259521D908890026C063 /* CreateAccountViewModel.swift in Sources */,
+				3E8BB3452012507B00E05464 /* CataoUIButton.swift in Sources */,
+				3E8BB3462012507B00E05464 /* LoginViewModel.swift in Sources */,
+				FC114B4821DEF81C008BC6AF /* SideMenuViewModel.swift in Sources */,
+				FC1675B121ED2EDF00D0E085 /* PoliclinUnitsViewController.swift in Sources */,
+				3E8BB3472012507B00E05464 /* ExtensionTableViewController.swift in Sources */,
+				FCB87F8221E8253800A797A1 /* FavoritesResponse.swift in Sources */,
+				FCBC680C21ED708B003EE493 /* ChangeDataViewModel.swift in Sources */,
+				BEB1E592207FBF880090D3C4 /* BaseModalViewController.swift in Sources */,
+				3E8BB3482012507B00E05464 /* AppConstants.swift in Sources */,
+				FC16D11121EA7A7D007943DD /* PreferencesViewModel.swift in Sources */,
+				3E8BB3492012507B00E05464 /* AppDelegate.swift in Sources */,
+				3E8BB34A2012507B00E05464 /* ExtensionImageView.swift in Sources */,
+				3E8BB34C2012507B00E05464 /* ExtensionString.swift in Sources */,
+				FC1675B221ED2EDF00D0E085 /* PoliclinUnitsViewModel.swift in Sources */,
+				3E8BB34D2012507B00E05464 /* UserResponse.swift in Sources */,
+				FC1770E321E6B782005E3DA9 /* MedicalGuideDetailViewModel.swift in Sources */,
+				FC17C88E21E7F8F10026A401 /* MapViewModel.swift in Sources */,
+				FCBC680721ED6F26003EE493 /* AvatarRequest.swift in Sources */,
+				FC91C26021E8168100F05125 /* FavoritesViewModel.swift in Sources */,
+				FC6792F721E18640006B85D7 /* MedicalGuideFilterResponse.swift in Sources */,
+				FC0B028921DBAD3A00AFEBB9 /* QualificationSelectCollectionViewCell.swift in Sources */,
+				FC9828B221E6C203006B4636 /* InformationTableViewCell.swift in Sources */,
+				3E8BB34F2012507B00E05464 /* ExtensionViewController.swift in Sources */,
+				FC16D11721EAC5D4007943DD /* OwnNetworkViewController.swift in Sources */,
+				FC16D11021EA7A7D007943DD /* PreferencesViewController.swift in Sources */,
+				FC1675B921ED327D00D0E085 /* ProfileViewModel.swift in Sources */,
+				FC0B027A21DA931000AFEBB9 /* CheckboxButton.swift in Sources */,
+				3EB554AB209A5C0F0034FF27 /* CataoModel.swift in Sources */,
+				FC17C89121E809C00026A401 /* FavoriteRequest.swift in Sources */,
+				8DE7D63C2190736900C5D01F /* ExtensionButton.swift in Sources */,
+				FCBC680F21ED7422003EE493 /* UpdatePhoneRequest.swift in Sources */,
+				FC08258E21D8F6EF0026C063 /* CreateAccountViewController.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXVariantGroup section */
+		3E6621FF1FE7EA1F00736C9B /* LaunchScreen.storyboard */ = {
+			isa = PBXVariantGroup;
+			children = (
+				3E6622001FE7EA1F00736C9B /* Base */,
+				EFDD2895206D9D23007D0E11 /* pt-BR */,
+			);
+			name = LaunchScreen.storyboard;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
+/* Begin XCBuildConfiguration section */
+		3E6622191FE7EA1F00736C9B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 11.2;
+				MTL_ENABLE_DEBUG_INFO = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		3E66221A1FE7EA1F00736C9B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 11.2;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				SDKROOT = iphoneos;
+				SWIFT_OPTIMIZATION_LEVEL = "-Owholemodule";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		3E8BB36D2012507B00E05464 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 22A1D594FA96A5531B57AE4E /* Pods-Policlin.debug.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Policlin.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 77P7ZBRH25;
+				INFOPLIST_FILE = "App/InfoPlists/Policlin-Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 10.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = br.com.policlinsaude;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				"SWIFT_ACTIVE_COMPILATION_CONDITIONS[arch=*]" = Prod;
+				SWIFT_VERSION = 4.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		3E8BB36E2012507B00E05464 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 9E9E7DC0B762897002FDC51E /* Pods-Policlin.release.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Policlin.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 77P7ZBRH25;
+				INFOPLIST_FILE = "App/InfoPlists/Policlin-Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 10.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = br.com.policlinsaude;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				"SWIFT_ACTIVE_COMPILATION_CONDITIONS[arch=*]" = Prod;
+				SWIFT_VERSION = 4.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		3E6621EE1FE7EA1E00736C9B /* Build configuration list for PBXProject "Project" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3E6622191FE7EA1F00736C9B /* Debug */,
+				3E66221A1FE7EA1F00736C9B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		3E8BB36C2012507B00E05464 /* Build configuration list for PBXNativeTarget "Policlin" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3E8BB36D2012507B00E05464 /* Debug */,
+				3E8BB36E2012507B00E05464 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 3E6621EB1FE7EA1E00736C9B /* Project object */;
+}
