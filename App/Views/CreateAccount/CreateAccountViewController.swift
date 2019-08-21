@@ -123,6 +123,7 @@ class CreateAccountViewController: UIViewController {
         }
         
         step2ContractTextField.keyboardType = .numberPad
+        step2ContractTextField.maxLength = 4
         step2ContractTextField.validateBlock = {
             return (self.step2ContractTextField.text?.count ?? 0) >= 4
         }
@@ -220,6 +221,13 @@ class CreateAccountViewController: UIViewController {
     // MARK: - Actions
     func openPhotoSheet(){
         let actionSheet = UIAlertController(title: "Foto", message: "O que deseja fazer?", preferredStyle: .actionSheet)
+        
+        if let popoverController = actionSheet.popoverPresentationController {
+            popoverController.sourceView = self.view
+            popoverController.sourceRect = CGRect(x: self.view.bounds.midX, y: self.view.bounds.midY, width: 0, height: 0)
+            popoverController.permittedArrowDirections = []
+        }
+        
         actionSheet.addAction(UIAlertAction(title: "Tirar foto", style: .default, handler: { (action) in
             self.openCamera()
         }))

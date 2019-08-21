@@ -3,14 +3,14 @@ PODS:
   - Alamofire (4.7.0)
   - Crashlytics (3.10.1):
     - Fabric (~> 1.7.5)
-  - EVReflection/Alamofire (5.5.5):
+  - EVReflection/Alamofire (5.10.1):
     - Alamofire
     - EVReflection/Core
-  - EVReflection/Core (5.5.5)
-  - EVReflection/Moya (5.5.5):
+  - EVReflection/Core (5.10.1)
+  - EVReflection/Moya (5.10.1):
     - EVReflection/Alamofire
     - Moya
-  - EVReflection/MoyaRxSwift (5.5.5):
+  - EVReflection/MoyaRxSwift (5.10.1):
     - EVReflection/Moya
     - Moya/RxSwift
   - Fabric (1.7.6)
@@ -150,7 +150,7 @@ SPEC CHECKSUMS:
   ActionSheetPicker-3.0: eef157d75e151f255c5333d26656c7fbfe905a51
   Alamofire: 907e0a98eb68cdb7f9d1f541a563d6ac5dc77b25
   Crashlytics: aee1a064cbbf99b32efa3f056a5f458d846bc8ff
-  EVReflection: f5acec65ca5591bcb654743156172e3f2cbf2257
+  EVReflection: 8124de482178d34ccd56473e16cd95990f9a1113
   Fabric: f8d42c893bb187326a7968b62abe55c36a987a46
   Firebase: cc13dfab1038c8b45d7903e01fc690451d6d0b24
   FirebaseAnalytics: 3dfae28d4a5e06f86c4fae830efc2ad3fadb19bc
@@ -177,4 +177,4 @@ SPEC CHECKSUMS:
 
 PODFILE CHECKSUM: 0e79fb61eab1eb137b5dd4d763d3e92b04d7b299
 
-COCOAPODS: 1.5.2
+COCOAPODS: 1.7.3

@@ -150,6 +150,12 @@ class MedicalGuideDetailViewController: UIViewController {
             
             let actionSheet = UIAlertController(title: "Ligação", message: "Qual número deseja ligar?", preferredStyle: .actionSheet)
             
+            if let popoverController = actionSheet.popoverPresentationController {
+                popoverController.sourceView = self.view
+                popoverController.sourceRect = CGRect(x: self.view.bounds.midX, y: self.view.bounds.midY, width: 0, height: 0)
+                popoverController.permittedArrowDirections = []
+            }
+            
             actionSheet.addAction(UIAlertAction(title: self.viewModel.phones[0], style: .default, handler: { (action) in
                 self.call(to: self.viewModel.phones[0])
             }))
