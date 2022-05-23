@@ -192,7 +192,6 @@ class APIManager {
         switch response.result {
         case .success (let data):
             
-//            print(data)
             if let statusCode = response.response?.statusCode, (statusCode < 200 || statusCode >= 300) {
                 if let errorBlock = error {
                     let errorJson = ErrorResponse(json: data)

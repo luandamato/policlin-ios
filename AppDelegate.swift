@@ -111,8 +111,6 @@ class AppDelegate: UIResponder, UIApplicationDelegate, UNUserNotificationCenterD
         sideMenuController.leftViewPresentationStyle = .scaleFromBig
         
         return sideMenuController
-//        UIApplication.shared.windows.first?.rootViewController = sideMenuController
-        
     }
 
     func applicationWillResignActive(_ application: UIApplication) {

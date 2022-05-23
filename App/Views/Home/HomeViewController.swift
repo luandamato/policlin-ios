@@ -57,17 +57,36 @@ class HomeViewController: UIViewController {
     func setupNavigation(disappear: Bool) {
         
         if disappear {
-            self.navigationController?.navigationBar.setBackgroundImage(nil, for: .default)
-            self.navigationController?.navigationBar.isTranslucent = false
-            self.navigationController?.navigationBar.barTintColor = Colors.MAIN_COLOR
-            self.navigationController?.navigationBar.titleTextAttributes = [NSAttributedStringKey.foregroundColor: UIColor.white]
+            if #available(iOS 15.0, *) {
+                let appearance = UINavigationBarAppearance()
+                appearance.configureWithOpaqueBackground()
+                appearance.backgroundColor = Colors.MAIN_COLOR
+                appearance.titleTextAttributes = [NSAttributedStringKey.foregroundColor: UIColor.white]
+                navigationController?.navigationBar.standardAppearance = appearance
+                navigationController?.navigationBar.scrollEdgeAppearance = navigationController?.navigationBar.standardAppearance
+            } else {
+                self.navigationController?.navigationBar.setBackgroundImage(nil, for: .default)
+                self.navigationController?.navigationBar.isTranslucent = false
+                self.navigationController?.navigationBar.barTintColor = Colors.MAIN_COLOR
+                self.navigationController?.navigationBar.titleTextAttributes = [NSAttributedStringKey.foregroundColor: UIColor.white]
+            }
+            
         } else {
             // user informations
             self.userInfosLabel.text = self.viewModel.getUserInfos()
             
             // backgoround navigation
-            let image = UIImage(named:"header_home")! // let image = #imageLiteral(resourceName: "bg_banner")
-            self.navigationController?.navigationBar.setBackgroundImage(image.resizableImage(withCapInsets: UIEdgeInsetsMake(0, 0, 0, 0), resizingMode: .stretch), for: .default)
+            let image = UIImage(named:"header_home")!
+            
+            if #available(iOS 15.0, *) {
+                let appearance = UINavigationBarAppearance()
+                appearance.configureWithTransparentBackground()
+                appearance.backgroundImage = image
+                navigationController?.navigationBar.standardAppearance = appearance
+                navigationController?.navigationBar.scrollEdgeAppearance = navigationController?.navigationBar.standardAppearance
+            } else {
+                self.navigationController?.navigationBar.setBackgroundImage(image.resizableImage(withCapInsets: UIEdgeInsetsMake(0, 0, 0, 0), resizingMode: .stretch), for: .default)
+            }
             
             // sidemenu icon
             let sidemenuBtn: UIButton = UIButton(type: .custom)
@@ -75,7 +94,7 @@ class HomeViewController: UIViewController {
             sidemenuBtn.addTarget(self, action: #selector(self.didtapSide), for: .touchUpInside)
             sidemenuBtn.frame = CGRect(x: 0, y: 0, width: 30, height: 30)
             let sideMenuBarBtn = UIBarButtonItem(customView: sidemenuBtn)
-            
+
             self.navigationItem.setLeftBarButtonItems([sideMenuBarBtn], animated: false)
         }
     

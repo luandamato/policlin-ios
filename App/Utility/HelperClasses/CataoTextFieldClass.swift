@@ -157,9 +157,19 @@ class CataoTextFieldClass: MDCTextField {
         } else {
             btn.setImage(UIImage(named: "eye_opened"), for: .normal)
         }
-        
+
         btn.addTarget(self, action: #selector(didTapEyeIcon), for: .touchUpInside)
         v.addSubview(btn)
+        v.translatesAutoresizingMaskIntoConstraints = false
+        v.widthAnchor.constraint(equalToConstant: 25).isActive = true
+        v.heightAnchor.constraint(equalToConstant: 25).isActive = true
+        addSubview(v)
+
+        if #available(iOS 11.0, *) {
+            v.trailingAnchor.constraintEqualToSystemSpacingAfter(self.trailingAnchor, multiplier: 0).isActive = true
+        }
+
+        v.centerYAnchor.constraint(equalTo: self.centerYAnchor).isActive = true
         return v
     }
     

@@ -21,7 +21,6 @@ def myPods
     pod 'ActionSheetPicker-3.0'
     pod 'VMaskTextField'
     pod 'RxSwift', '~> 4.0'
-    pod 'RxCocoa', '~> 4.0'
     pod 'Moya/RxSwift', '~> 11.0'
     pod 'RxAlamofire'
     pod 'MaterialComponents/TextFields'

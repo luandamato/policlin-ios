@@ -23,7 +23,7 @@ class LoginViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         setupBack()
-        setupAutoScrollWhenKeyboardShowsUp()
+//        setupAutoScrollWhenKeyboardShowsUp()
         setupTextFields()
         setupLabels()
         
@@ -63,9 +63,9 @@ class LoginViewController: UIViewController {
         
         passwordTextField.setup(textFieldType: .PASSWORD)
         
-        passwordTextField.validateBlock = {
-            return (self.passwordTextField.text?.count ?? 0) >= 4
-        }
+//        passwordTextField.validateBlock = {
+//            return (self.passwordTextField.text?.count ?? 0) >= 4
+//        }
     }
     
     func setupLabels() {
@@ -88,15 +88,28 @@ class LoginViewController: UIViewController {
     }
     
     @IBAction func didTapLoginButton(_ sender: Any) {
-        if(self.loginModel.isValidLogin(textFields: [matriculaTextField, ordemTextField, passwordTextField])) {
-            self.showLoader()
-            self.loginModel.loginRequest(matricula: matriculaTextField.text, ordem: ordemTextField.text, password: passwordTextField.text, success: {
-                self.hideLoader()
-                self.openHome()
-            }) { (msg) in
-                self.hideLoader()
-                self.showErrorAlert(message: msg)
-            }
+        if matriculaTextField.isValid() == false {
+            showErrorAlert(message: "Preencha a matrícula corretamente")
+            return
+        }
+        
+        if ordemTextField.isValid() == false {
+            showErrorAlert(message: "Preencha a ordem corretamente")
+            return
+        }
+        
+        if passwordTextField.isValid() == false {
+            showErrorAlert(message: "Preencha a senha corretamente")
+            return
+        }
+        
+        self.showLoader()
+        self.loginModel.loginRequest(matricula: matriculaTextField.text, ordem: ordemTextField.text, password: passwordTextField.text, success: {
+            self.hideLoader()
+            self.openHome()
+        }) { (msg) in
+            self.hideLoader()
+            self.showErrorAlert(message: msg)
         }
     }
     
