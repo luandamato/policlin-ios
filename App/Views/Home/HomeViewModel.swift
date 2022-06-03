@@ -12,12 +12,37 @@ class HomeViewModel {
     
     var banners: [Banner] = []
     
+    var isUserLogged: Bool {
+        return UserDefaults.standard.string(forKey: KEY_USER_TOKEN) != nil
+    }
+    
     func fetchBanners(success: @escaping ()->(), error: @escaping (String)->()) {
         MAPPManager.getBanners(success: { (response) in
             self.banners = response.lista ?? []
             success()
         }) { (msg, status) in
             error(msg)
+        }
+    }
+    
+    func checkUserLogged(completion: @escaping (Bool, String?) -> (), errorBlock: @escaping (String)->()) {
+        guard let matricula = UserDefaults.standard.string(forKey: KEY_USER_MATRICULA),
+              let ordem = UserDefaults.standard.string(forKey: KEY_USER_ORDEM) else {
+            completion(false, "Você precisa fazer login.")
+            return
+        }
+        let request = CheckSessionRequest()
+        request.matricula = matricula
+        request.ordem = ordem
+        
+        MAPPManager.checkUserLogged(request: request) { response in
+            if response.codAcao == "5" {
+                completion(false, response.msgExterna)
+            } else {
+                completion(true, nil)
+            }
+        } error: { (message, _) in
+            completion(false, message)
         }
     }
     
@@ -34,6 +59,10 @@ class HomeViewModel {
             return ("\(name) - \(planDesc)")
         }
         return "Usuário não logado"
+    }
+    
+    func makeLogoff() {
+        AppDelegate.logoff()
     }
     
 }

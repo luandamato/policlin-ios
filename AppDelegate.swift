@@ -32,6 +32,23 @@ class AppDelegate: UIResponder, UIApplicationDelegate, UNUserNotificationCenterD
         return true
     }
    
+    static func logoff() {
+        UserDefaults.standard.set(nil, forKey: KEY_USER_TOKEN)
+        UserDefaults.standard.set(nil, forKey: KEY_USER_NAME)
+        UserDefaults.standard.set(nil, forKey: KEY_USER_PLAN_DESC)
+        UserDefaults.standard.set(nil, forKey: LAST_ASK_UPDATE)
+        UserDefaults.standard.set(nil, forKey: KEY_USER_PICTURE)
+        UserDefaults.standard.set(nil, forKey: KEY_USER_FAVORITES)
+        UserDefaults.standard.set(nil, forKey: KEY_USER_CARTEIRINHA)
+        UserDefaults.standard.set(false, forKey: KEY_PREFERENCES_NOTIFICATIONS)
+        UserDefaults.standard.set(false, forKey: KEY_PREFERENCES_LOCATION)
+        
+        let loginVC = LoginViewController()
+        let nav = UINavigationController(rootViewController: loginVC)
+        nav.navigationBar.tintColor = UIColor.white
+        UIApplication.shared.windows.first?.rootViewController = nav
+    }
+
     //Use this function only if the color of the Navigation is fixed.
     // MARK: - Navbar
     func setupNavbar(){

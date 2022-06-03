@@ -1,11 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="14460.31" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
-    <device id="retina4_7" orientation="portrait">
-        <adaptation id="fullscreen"/>
-    </device>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="20037" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina4_7" orientation="portrait" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="14460.20"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="20020"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
@@ -29,6 +27,7 @@
                 <outlet property="step1CPFTextField" destination="5JI-MT-x1m" id="Pwp-kR-rr5"/>
                 <outlet property="step1ConfirmMailTextField" destination="DsR-Xa-nc4" id="t7x-FO-Ypq"/>
                 <outlet property="step1MailTextField" destination="BFE-ff-bBM" id="zIy-Oe-jSL"/>
+                <outlet property="step1MothersNameTextField" destination="ArH-xt-Bnu" id="xSx-b7-hhN"/>
                 <outlet property="step1NameTextField" destination="Soy-fz-fb2" id="V3T-nV-oJP"/>
                 <outlet property="step1PhoneTextField" destination="ob4-H9-Cpl" id="qpS-OA-xjN"/>
                 <outlet property="step1StackView" destination="3bj-hY-EGC" id="kLm-QX-yEK"/>
@@ -38,7 +37,6 @@
                 <outlet property="step2OrdemTextField" destination="nqz-ag-aPZ" id="ePC-om-gc4"/>
                 <outlet property="step2StackView" destination="cGf-GF-bEx" id="wR6-Se-hps"/>
                 <outlet property="step2ValidImageView" destination="n0f-lF-bS1" id="WRQ-fC-Qep"/>
-                <outlet property="step2ValidityTextField" destination="tpJ-8H-isO" id="p0n-yF-Ulq"/>
                 <outlet property="step3ConfirmPassword" destination="Ee0-0c-uec" id="IXY-N6-LkU"/>
                 <outlet property="step3Password" destination="W92-Me-Vag" id="x6h-8w-p3y"/>
                 <outlet property="step3PictureImageView" destination="Z5B-El-uif" id="IgA-hP-Pgz"/>
@@ -55,11 +53,11 @@
             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
             <subviews>
                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Rna-e4-DdQ">
-                    <rect key="frame" x="0.0" y="0.0" width="375" height="20"/>
+                    <rect key="frame" x="0.0" y="0.0" width="375" height="0.0"/>
                     <color key="backgroundColor" red="0.61960784310000006" green="0.1450980392" blue="0.20784313730000001" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                 </view>
                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="b6D-JW-tpG">
-                    <rect key="frame" x="0.0" y="20" width="375" height="60"/>
+                    <rect key="frame" x="0.0" y="0.0" width="375" height="60"/>
                     <subviews>
                         <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="5" translatesAutoresizingMaskIntoConstraints="NO" id="aWO-pP-kLk">
                             <rect key="frame" x="8" y="20" width="359" height="20"/>
@@ -200,35 +198,33 @@
                     </constraints>
                 </view>
                 <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="J4e-00-rj6">
-                    <rect key="frame" x="0.0" y="80" width="375" height="1502"/>
+                    <rect key="frame" x="0.0" y="60" width="375" height="1522"/>
                     <subviews>
                         <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="qyd-Vy-vb3">
-                            <rect key="frame" x="0.0" y="0.0" width="375" height="1402"/>
+                            <rect key="frame" x="0.0" y="0.0" width="375" height="1395"/>
                             <subviews>
                                 <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="30" translatesAutoresizingMaskIntoConstraints="NO" id="e5y-fF-gBP">
-                                    <rect key="frame" x="20" y="30" width="335" height="1312"/>
+                                    <rect key="frame" x="20" y="30" width="335" height="1305"/>
                                     <subviews>
-                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="TODOS OS DADOS DEVEM SER IGUAIS AOS APRESENTADOS NA CARTEIRINHA." textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="mlu-5o-sZZ">
-                                            <rect key="frame" x="0.0" y="0.0" width="335" height="36"/>
-                                            <fontDescription key="fontDescription" type="system" pointSize="15"/>
-                                            <color key="textColor" cocoaTouchSystemColor="viewFlipsideBackgroundColor"/>
+                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="TODOS OS DADOS DEVEM SER IGUAIS AOS APRESENTADOS EM DOCUMENTOS (RG, CPF ou CNH)." textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="mlu-5o-sZZ">
+                                            <rect key="frame" x="0.0" y="0.0" width="335" height="29"/>
+                                            <fontDescription key="fontDescription" type="system" pointSize="12"/>
+                                            <color key="textColor" systemColor="viewFlipsideBackgroundColor"/>
                                             <nil key="highlightedColor"/>
                                         </label>
                                         <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" distribution="fillEqually" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="3bj-hY-EGC">
-                                            <rect key="frame" x="0.0" y="66" width="335" height="460"/>
+                                            <rect key="frame" x="0.0" y="59" width="335" height="538"/>
                                             <subviews>
                                                 <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="line" placeholder="Nome" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="Soy-fz-fb2" customClass="CataoTextFieldClass" customModule="Policlin" customModuleProvider="target">
                                                     <rect key="frame" x="0.0" y="0.0" width="335" height="70"/>
                                                     <constraints>
                                                         <constraint firstAttribute="height" constant="70" id="0lY-Pf-GQH"/>
                                                     </constraints>
-                                                    <nil key="textColor"/>
                                                     <fontDescription key="fontDescription" type="system" pointSize="14"/>
                                                     <textInputTraits key="textInputTraits"/>
                                                 </textField>
                                                 <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="line" placeholder="CPF" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="5JI-MT-x1m" customClass="CataoTextFieldClass" customModule="Policlin" customModuleProvider="target">
                                                     <rect key="frame" x="0.0" y="78" width="335" height="70"/>
-                                                    <nil key="textColor"/>
                                                     <fontDescription key="fontDescription" type="system" pointSize="14"/>
                                                     <textInputTraits key="textInputTraits"/>
                                                 </textField>
@@ -237,7 +233,6 @@
                                                     <subviews>
                                                         <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="line" placeholder="Data de nascimento" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="4JY-6c-sg7" customClass="CataoTextFieldClass" customModule="Policlin" customModuleProvider="target">
                                                             <rect key="frame" x="0.0" y="0.0" width="281" height="70"/>
-                                                            <nil key="textColor"/>
                                                             <fontDescription key="fontDescription" type="system" pointSize="14"/>
                                                             <textInputTraits key="textInputTraits"/>
                                                         </textField>
@@ -253,28 +248,30 @@
                                                         </button>
                                                     </subviews>
                                                 </stackView>
-                                                <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="line" placeholder="Celular" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="ob4-H9-Cpl" customClass="CataoTextFieldClass" customModule="Policlin" customModuleProvider="target">
+                                                <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="line" placeholder="Nome da mãe" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="ArH-xt-Bnu" customClass="CataoTextFieldClass" customModule="Policlin" customModuleProvider="target">
                                                     <rect key="frame" x="0.0" y="234" width="335" height="70"/>
-                                                    <nil key="textColor"/>
+                                                    <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                                    <textInputTraits key="textInputTraits"/>
+                                                </textField>
+                                                <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="line" placeholder="Celular" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="ob4-H9-Cpl" customClass="CataoTextFieldClass" customModule="Policlin" customModuleProvider="target">
+                                                    <rect key="frame" x="0.0" y="312" width="335" height="70"/>
                                                     <fontDescription key="fontDescription" type="system" pointSize="14"/>
                                                     <textInputTraits key="textInputTraits"/>
                                                 </textField>
                                                 <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="line" placeholder="E-mail" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="BFE-ff-bBM" customClass="CataoTextFieldClass" customModule="Policlin" customModuleProvider="target">
-                                                    <rect key="frame" x="0.0" y="312" width="335" height="70"/>
-                                                    <nil key="textColor"/>
+                                                    <rect key="frame" x="0.0" y="390" width="335" height="70"/>
                                                     <fontDescription key="fontDescription" type="system" pointSize="14"/>
                                                     <textInputTraits key="textInputTraits"/>
                                                 </textField>
                                                 <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="line" placeholder="Confirmar e-mail" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="DsR-Xa-nc4" customClass="CataoTextFieldClass" customModule="Policlin" customModuleProvider="target">
-                                                    <rect key="frame" x="0.0" y="390" width="335" height="70"/>
-                                                    <nil key="textColor"/>
+                                                    <rect key="frame" x="0.0" y="468" width="335" height="70"/>
                                                     <fontDescription key="fontDescription" type="system" pointSize="14"/>
                                                     <textInputTraits key="textInputTraits"/>
                                                 </textField>
                                             </subviews>
                                         </stackView>
                                         <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" distribution="fillEqually" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="cGf-GF-bEx">
-                                            <rect key="frame" x="0.0" y="556" width="335" height="304"/>
+                                            <rect key="frame" x="0.0" y="627" width="335" height="226"/>
                                             <subviews>
                                                 <stackView opaque="NO" contentMode="scaleToFill" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="KaL-iX-gHK">
                                                     <rect key="frame" x="0.0" y="0.0" width="335" height="70"/>
@@ -284,7 +281,6 @@
                                                             <constraints>
                                                                 <constraint firstAttribute="height" constant="70" id="PNe-8m-w2I"/>
                                                             </constraints>
-                                                            <nil key="textColor"/>
                                                             <fontDescription key="fontDescription" type="system" pointSize="14"/>
                                                             <textInputTraits key="textInputTraits"/>
                                                         </textField>
@@ -293,7 +289,6 @@
                                                             <constraints>
                                                                 <constraint firstAttribute="width" constant="80" id="uUH-SJ-IIC"/>
                                                             </constraints>
-                                                            <nil key="textColor"/>
                                                             <fontDescription key="fontDescription" type="system" pointSize="14"/>
                                                             <textInputTraits key="textInputTraits"/>
                                                         </textField>
@@ -301,35 +296,13 @@
                                                 </stackView>
                                                 <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="line" placeholder="Contrato" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="GKs-aq-feS" customClass="CataoTextFieldClass" customModule="Policlin" customModuleProvider="target">
                                                     <rect key="frame" x="0.0" y="78" width="335" height="70"/>
-                                                    <nil key="textColor"/>
                                                     <fontDescription key="fontDescription" type="system" pointSize="14"/>
                                                     <textInputTraits key="textInputTraits"/>
                                                 </textField>
-                                                <stackView opaque="NO" contentMode="scaleToFill" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="XES-i5-8wj">
+                                                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="r5o-7t-6yo">
                                                     <rect key="frame" x="0.0" y="156" width="335" height="70"/>
                                                     <subviews>
-                                                        <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="line" placeholder="Validade da carteirinha" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="tpJ-8H-isO" customClass="CataoTextFieldClass" customModule="Policlin" customModuleProvider="target">
-                                                            <rect key="frame" x="0.0" y="0.0" width="281" height="70"/>
-                                                            <nil key="textColor"/>
-                                                            <fontDescription key="fontDescription" type="system" pointSize="14"/>
-                                                            <textInputTraits key="textInputTraits"/>
-                                                        </textField>
-                                                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="86a-5P-vzx">
-                                                            <rect key="frame" x="289" y="0.0" width="46" height="70"/>
-                                                            <constraints>
-                                                                <constraint firstAttribute="width" constant="46" id="AyB-MP-RcS"/>
-                                                            </constraints>
-                                                            <state key="normal" image="ic_date"/>
-                                                            <connections>
-                                                                <action selector="didTapOpenDateForValidity:" destination="-1" eventType="touchUpInside" id="LbV-i9-dRO"/>
-                                                            </connections>
-                                                        </button>
-                                                    </subviews>
-                                                </stackView>
-                                                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="r5o-7t-6yo">
-                                                    <rect key="frame" x="0.0" y="234" width="335" height="70"/>
-                                                    <subviews>
-                                                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="IdQ-LY-iwv" customClass="CheckboxButton" customModule="Policlin" customModuleProvider="target">
+                                                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="IdQ-LY-iwv" customClass="CheckboxButton" customModule="Policlin" customModuleProvider="target">
                                                             <rect key="frame" x="0.0" y="25" width="20" height="20"/>
                                                             <constraints>
                                                                 <constraint firstAttribute="width" constant="20" id="1cX-X0-OAV"/>
@@ -348,7 +321,7 @@
                                                             <color key="textColor" red="0.61960784310000006" green="0.1450980392" blue="0.20784313730000001" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                                             <nil key="highlightedColor"/>
                                                         </label>
-                                                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="gHa-Iw-ymr">
+                                                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="gHa-Iw-ymr">
                                                             <rect key="frame" x="0.0" y="10" width="217.5" height="50"/>
                                                             <connections>
                                                                 <action selector="didTapInvisibleButtonTerms:" destination="-1" eventType="touchUpInside" id="xoO-VS-HSA"/>
@@ -372,7 +345,7 @@
                                             </subviews>
                                         </stackView>
                                         <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="ifK-xe-phy">
-                                            <rect key="frame" x="0.0" y="890" width="335" height="422"/>
+                                            <rect key="frame" x="0.0" y="883" width="335" height="422"/>
                                             <subviews>
                                                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Clique na imagem abaixo para adicionar uma foto" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="VAS-LA-YCB">
                                                     <rect key="frame" x="0.0" y="0.0" width="335" height="50"/>
@@ -430,7 +403,6 @@
                                                     <constraints>
                                                         <constraint firstAttribute="height" constant="70" id="dhy-Od-LIe"/>
                                                     </constraints>
-                                                    <nil key="textColor"/>
                                                     <fontDescription key="fontDescription" type="system" pointSize="14"/>
                                                     <textInputTraits key="textInputTraits"/>
                                                 </textField>
@@ -439,7 +411,6 @@
                                                     <constraints>
                                                         <constraint firstAttribute="height" constant="70" id="ySM-qf-IXH"/>
                                                     </constraints>
-                                                    <nil key="textColor"/>
                                                     <fontDescription key="fontDescription" type="system" pointSize="14"/>
                                                     <textInputTraits key="textInputTraits"/>
                                                 </textField>
@@ -468,7 +439,7 @@
                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="fVi-ae-rNY">
                     <rect key="frame" x="0.0" y="1582" width="375" height="50"/>
                     <subviews>
-                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="AQX-Zc-lzX">
+                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="AQX-Zc-lzX">
                             <rect key="frame" x="299" y="10" width="56" height="30"/>
                             <state key="normal" title="Próximo">
                                 <color key="titleColor" white="0.94999999999999996" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
@@ -477,7 +448,7 @@
                                 <action selector="didTapNext:" destination="-1" eventType="touchUpInside" id="nO4-rd-Wr8"/>
                             </connections>
                         </button>
-                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="lPQ-Hd-7sr">
+                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="lPQ-Hd-7sr">
                             <rect key="frame" x="20" y="10" width="41" height="30"/>
                             <state key="normal" title="Voltar">
                                 <color key="titleColor" white="0.94999999999999996" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
@@ -497,6 +468,7 @@
                     </constraints>
                 </view>
             </subviews>
+            <viewLayoutGuide key="safeArea" id="fnl-2z-Ty3"/>
             <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
             <constraints>
                 <constraint firstItem="Rna-e4-DdQ" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" id="3mw-g9-qmW"/>
@@ -515,7 +487,6 @@
                 <constraint firstItem="J4e-00-rj6" firstAttribute="trailing" secondItem="fnl-2z-Ty3" secondAttribute="trailing" id="xzU-nG-MgY"/>
             </constraints>
             <freeformSimulatedSizeMetrics key="simulatedDestinationMetrics"/>
-            <viewLayoutGuide key="safeArea" id="fnl-2z-Ty3"/>
             <point key="canvasLocation" x="-255.19999999999999" y="799.70014992503752"/>
         </view>
     </objects>
@@ -523,5 +494,8 @@
         <image name="ic_date" width="18" height="20"/>
         <image name="ic_photo_icon" width="154" height="154"/>
         <image name="ms_ic_check" width="18" height="14"/>
+        <systemColor name="viewFlipsideBackgroundColor">
+            <color red="0.1215686274509804" green="0.12941176470588239" blue="0.14117647058823529" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
     </resources>
 </document>

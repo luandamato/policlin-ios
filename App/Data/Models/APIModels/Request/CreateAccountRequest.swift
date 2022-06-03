@@ -17,11 +17,11 @@ class CreateAccountRequest: CataoModel {
     var nome: String?
     var ddd: String?
     var celular: String?
-    var validadeCarterinha: String?
     var senha: String?
     var aceiteTermo: String?
     var dtaNasc: String?
     var metodo: String?
     var avatar: String?
     var validacao: Bool?
+    var nomeMae: String?
 }

@@ -191,7 +191,7 @@ class APIManager {
     static func responseBlock(response: DataResponse<String>, success: ((String) -> Void)? , error: ((String, Int) -> Void)?) {
         switch response.result {
         case .success (let data):
-            
+//            print(data)
             if let statusCode = response.response?.statusCode, (statusCode < 200 || statusCode >= 300) {
                 if let errorBlock = error {
                     let errorJson = ErrorResponse(json: data)
@@ -202,14 +202,10 @@ class APIManager {
                             } else {
                                 if let nav = UIApplication.shared.windows.first?.rootViewController as? UINavigationController {
                                     if nav.viewControllers.first is LoginViewController == false {
-                                        let lvc = LoginViewController()
-//                                        lvc.setExpiredSession()
-                                        UIApplication.shared.windows.first?.rootViewController = UINavigationController(rootViewController: lvc)
+                                        AppDelegate.logoff()
                                     }
                                 } else {
-                                    let lvc = LoginViewController()
-//                                    lvc.setExpiredSession()
-                                    UIApplication.shared.windows.first?.rootViewController = UINavigationController(rootViewController: lvc)
+                                    AppDelegate.logoff()
                                 }
                             }
                         } else if(data != ""){
@@ -238,9 +234,7 @@ class APIManager {
             if let errorBlock = error {
                 if let resp = response.response {
                     if(resp.statusCode == 401){
-                        let lvc = LoginViewController()
-//                        lvc.setExpiredSession()
-                        UIApplication.shared.windows.first?.rootViewController = UINavigationController(rootViewController: lvc)
+                        AppDelegate.logoff()
                     } else {
                         errorBlock("Erro desconhecido", resp.statusCode)
                     }

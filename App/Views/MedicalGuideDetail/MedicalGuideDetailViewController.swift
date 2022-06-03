@@ -11,6 +11,7 @@ import UIKit
 class MedicalGuideDetailViewController: UIViewController {
     
     private let CELL_IDENTIFIER = "InformationTableViewCell"
+    private let CELL_PHONE_IDENTIFIER = "InformationPhoneTableViewCell"
     
     convenience required init(medicalGuide: MedicalGuideModel, hideFavorite: Bool = false, hideFooterView: Bool = false) {
         self.init()
@@ -28,6 +29,7 @@ class MedicalGuideDetailViewController: UIViewController {
     @IBOutlet weak var favoriteImageView: UIImageView!
     @IBOutlet weak var callView: UIView!
     @IBOutlet weak var mapView: UIView!
+    @IBOutlet weak var whatsappView: UIView!
     @IBOutlet weak var shareView: UIView!
     @IBOutlet weak var tableView: UITableView!
     @IBOutlet weak var footerView: UIView!
@@ -58,6 +60,7 @@ class MedicalGuideDetailViewController: UIViewController {
         self.pictureImageView.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(didTapMap)))
         self.shareView.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(didTapShare)))
         self.footerView.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(didTapFooter)))
+        self.whatsappView.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(didTapWhatsApp)))
     }
     
     func setupHeader() {
@@ -75,10 +78,12 @@ class MedicalGuideDetailViewController: UIViewController {
         self.tableView.estimatedRowHeight = 100
         self.tableView.rowHeight = UITableViewAutomaticDimension
         self.tableView.registerNib(named: CELL_IDENTIFIER)
+        self.tableView.registerNib(named: CELL_PHONE_IDENTIFIER)
     }
     
     func setupView(){
         self.footerView.isHidden = self.viewModel.hideFooterView
+        self.whatsappView.isHidden = !viewModel.hasWhatsApp()
         if self.viewModel.hideFooterView {
             self.footerViewHeightConstraint.constant = 0
         }
@@ -103,6 +108,41 @@ class MedicalGuideDetailViewController: UIViewController {
                 self.showErrorAlert(message: msg)
             })
         }
+    }
+    
+    @objc func didTapWhatsApp() {
+        guard viewModel.getWhatsAppNumbers().isEmpty == false else { return }
+        let numbers = viewModel.getWhatsAppNumbers()
+        
+        if numbers.count == 1 {
+            self.openWhatsApp(number: numbers[0].phone)
+        } else {
+            let actionSheet = UIAlertController(title: "WhatsApp", message: "Qual número deseja entrar em contato via WhatsApp?", preferredStyle: .actionSheet)
+            
+            if let popoverController = actionSheet.popoverPresentationController {
+                popoverController.sourceView = self.view
+                popoverController.sourceRect = CGRect(x: self.view.bounds.midX, y: self.view.bounds.midY, width: 0, height: 0)
+                popoverController.permittedArrowDirections = []
+            }
+            
+            actionSheet.addAction(UIAlertAction(title: numbers[0].phone, style: .default, handler: { (action) in
+                self.openWhatsApp(number: numbers[0].phone)
+            }))
+            
+            actionSheet.addAction(UIAlertAction(title: numbers[1].phone, style: .default, handler: { (action) in
+                self.openWhatsApp(number: numbers[1].phone)
+            }))
+            
+            actionSheet.addAction(UIAlertAction(title: "Cancelar", style: .destructive, handler: nil))
+            present(actionSheet, animated: true, completion: nil)
+        }
+    }
+    
+    private func openWhatsApp(number: String) {
+        guard let url = URL(string: "https://wa.me/+55\(number.cleanPhone)") else {
+            return
+        }
+        UIApplication.shared.open(url)
     }
     
     @objc func didTapCall() {
@@ -145,7 +185,7 @@ class MedicalGuideDetailViewController: UIViewController {
     
     func openPhone() {
         if (self.viewModel.getNumberOfPhones() == 1) {
-            self.call(to: self.viewModel.phones[0])
+            self.call(to: self.viewModel.phones[0].phone)
         } else {
             
             let actionSheet = UIAlertController(title: "Ligação", message: "Qual número deseja ligar?", preferredStyle: .actionSheet)
@@ -156,12 +196,12 @@ class MedicalGuideDetailViewController: UIViewController {
                 popoverController.permittedArrowDirections = []
             }
             
-            actionSheet.addAction(UIAlertAction(title: self.viewModel.phones[0], style: .default, handler: { (action) in
-                self.call(to: self.viewModel.phones[0])
+            actionSheet.addAction(UIAlertAction(title: self.viewModel.phones[0].phone, style: .default, handler: { (action) in
+                self.call(to: self.viewModel.phones[0].phone)
             }))
             
-            actionSheet.addAction(UIAlertAction(title: self.viewModel.phones[1], style: .default, handler: { (action) in
-                self.call(to: self.viewModel.phones[1])
+            actionSheet.addAction(UIAlertAction(title: self.viewModel.phones[1].phone, style: .default, handler: { (action) in
+                self.call(to: self.viewModel.phones[1].phone)
             }))
             
             actionSheet.addAction(UIAlertAction(title: "Cancelar", style: .destructive, handler: nil))
@@ -190,6 +230,13 @@ extension MedicalGuideDetailViewController: UITableViewDataSource, UITableViewDe
     }
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
+        if viewModel.isPhoneCell(at: indexPath.row) {
+            let cell = tableView.dequeueReusableCell(withIdentifier: CELL_PHONE_IDENTIFIER) as! InformationPhoneTableViewCell
+            cell.selectionStyle = .none
+            cell.setup(phones: viewModel.phones)
+            return cell
+        }
+        
         let cell = tableView.dequeueReusableCell(withIdentifier: CELL_IDENTIFIER) as! InformationTableViewCell
         cell.selectionStyle = .none
         
@@ -200,12 +247,6 @@ extension MedicalGuideDetailViewController: UITableViewDataSource, UITableViewDe
         }
         
         return cell
-    }
-    
-    func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
-        if (self.viewModel.isPhoneCell(index: indexPath.row) && self.viewModel.getNumberOfPhones() > 0) {
-            openPhone()
-        }
     }
     
 }

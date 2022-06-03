@@ -55,6 +55,8 @@ class MedicalGuide: CataoModel {
     var uf: String?
     var telefone1: String?
     var telefone2: String?
+    var tipoTelefone1: String?
+    var tipoTelefone2: String?
     var latitude: String?
     var longitude: String?
     var obs: String?

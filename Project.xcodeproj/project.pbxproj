@@ -109,6 +109,8 @@
 		FC316F1121E4224A00253A9B /* MedicalGuideListViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC316F0E21E4224A00253A9B /* MedicalGuideListViewController.swift */; };
 		FC316F1221E4224A00253A9B /* MedicalGuideListViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC316F0F21E4224A00253A9B /* MedicalGuideListViewModel.swift */; };
 		FC316F1321E4224A00253A9B /* MedicalGuideListViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = FC316F1021E4224A00253A9B /* MedicalGuideListViewController.xib */; };
+		FC3CEB8D28454CD000EDAA4D /* InformationPhoneTableViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC3CEB8B28454CD000EDAA4D /* InformationPhoneTableViewCell.swift */; };
+		FC3CEB8E28454CD000EDAA4D /* InformationPhoneTableViewCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = FC3CEB8C28454CD000EDAA4D /* InformationPhoneTableViewCell.xib */; };
 		FC6792F721E18640006B85D7 /* MedicalGuideFilterResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC6792F621E18640006B85D7 /* MedicalGuideFilterResponse.swift */; };
 		FC73F18121DEABF600803B84 /* SideMenuViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC73F17F21DEABF600803B84 /* SideMenuViewController.swift */; };
 		FC73F18221DEABF600803B84 /* SideMenuViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = FC73F18021DEABF600803B84 /* SideMenuViewController.xib */; };
@@ -124,6 +126,8 @@
 		FCA1067521E425CA00D76A1C /* MedicalGuideTableViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = FCA1067321E425CA00D76A1C /* MedicalGuideTableViewCell.swift */; };
 		FCA1067621E425CA00D76A1C /* MedicalGuideTableViewCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = FCA1067421E425CA00D76A1C /* MedicalGuideTableViewCell.xib */; };
 		FCB87F8221E8253800A797A1 /* FavoritesResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = FCB87F8121E8253800A797A1 /* FavoritesResponse.swift */; };
+		FCBC4E632842D9B2009D2C9A /* CheckSessionRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = FCBC4E622842D9B2009D2C9A /* CheckSessionRequest.swift */; };
+		FCBC4E652842DA4C009D2C9A /* CheckSessionResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = FCBC4E642842DA4C009D2C9A /* CheckSessionResponse.swift */; };
 		FCBC680421ED66F4003EE493 /* ProfileResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = FCBC680321ED66F4003EE493 /* ProfileResponse.swift */; };
 		FCBC680721ED6F26003EE493 /* AvatarRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = FCBC680621ED6F26003EE493 /* AvatarRequest.swift */; };
 		FCBC680B21ED708B003EE493 /* ChangeDataViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FCBC680821ED708B003EE493 /* ChangeDataViewController.swift */; };
@@ -261,6 +265,8 @@
 		FC316F0E21E4224A00253A9B /* MedicalGuideListViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MedicalGuideListViewController.swift; sourceTree = "<group>"; };
 		FC316F0F21E4224A00253A9B /* MedicalGuideListViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MedicalGuideListViewModel.swift; sourceTree = "<group>"; };
 		FC316F1021E4224A00253A9B /* MedicalGuideListViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = MedicalGuideListViewController.xib; sourceTree = "<group>"; };
+		FC3CEB8B28454CD000EDAA4D /* InformationPhoneTableViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InformationPhoneTableViewCell.swift; sourceTree = "<group>"; };
+		FC3CEB8C28454CD000EDAA4D /* InformationPhoneTableViewCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = InformationPhoneTableViewCell.xib; sourceTree = "<group>"; };
 		FC45F4E521E16627007E715E /* Policlin.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Policlin.entitlements; sourceTree = "<group>"; };
 		FC6792F621E18640006B85D7 /* MedicalGuideFilterResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MedicalGuideFilterResponse.swift; sourceTree = "<group>"; };
 		FC73F17F21DEABF600803B84 /* SideMenuViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SideMenuViewController.swift; sourceTree = "<group>"; };
@@ -277,6 +283,8 @@
 		FCA1067321E425CA00D76A1C /* MedicalGuideTableViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MedicalGuideTableViewCell.swift; sourceTree = "<group>"; };
 		FCA1067421E425CA00D76A1C /* MedicalGuideTableViewCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = MedicalGuideTableViewCell.xib; sourceTree = "<group>"; };
 		FCB87F8121E8253800A797A1 /* FavoritesResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoritesResponse.swift; sourceTree = "<group>"; };
+		FCBC4E622842D9B2009D2C9A /* CheckSessionRequest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CheckSessionRequest.swift; sourceTree = "<group>"; };
+		FCBC4E642842DA4C009D2C9A /* CheckSessionResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CheckSessionResponse.swift; sourceTree = "<group>"; };
 		FCBC680321ED66F4003EE493 /* ProfileResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileResponse.swift; sourceTree = "<group>"; };
 		FCBC680621ED6F26003EE493 /* AvatarRequest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AvatarRequest.swift; sourceTree = "<group>"; };
 		FCBC680821ED708B003EE493 /* ChangeDataViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChangeDataViewController.swift; sourceTree = "<group>"; };
@@ -482,6 +490,7 @@
 				FCBC680621ED6F26003EE493 /* AvatarRequest.swift */,
 				FCBC680E21ED7422003EE493 /* UpdatePhoneRequest.swift */,
 				FCBC681021ED7454003EE493 /* UpdatePasswordRequest.swift */,
+				FCBC4E622842D9B2009D2C9A /* CheckSessionRequest.swift */,
 			);
 			path = Request;
 			sourceTree = "<group>";
@@ -499,6 +508,7 @@
 				FC16D11A21EAC73F007943DD /* OwnNetworkResponse.swift */,
 				FC16D12B21EAD6E9007943DD /* HealthInsuranceCardResponse.swift */,
 				FCBC680321ED66F4003EE493 /* ProfileResponse.swift */,
+				FCBC4E642842DA4C009D2C9A /* CheckSessionResponse.swift */,
 			);
 			path = Response;
 			sourceTree = "<group>";
@@ -820,6 +830,8 @@
 			children = (
 				FC9828B021E6C203006B4636 /* InformationTableViewCell.swift */,
 				FC9828B121E6C203006B4636 /* InformationTableViewCell.xib */,
+				FC3CEB8B28454CD000EDAA4D /* InformationPhoneTableViewCell.swift */,
+				FC3CEB8C28454CD000EDAA4D /* InformationPhoneTableViewCell.xib */,
 			);
 			path = Cells;
 			sourceTree = "<group>";
@@ -966,6 +978,7 @@
 				FCA1067621E425CA00D76A1C /* MedicalGuideTableViewCell.xib in Resources */,
 				FC0F895221EBEDE700045ACD /* InformationsViewController.xib in Resources */,
 				FC16D11921EAC5D4007943DD /* OwnNetworkViewController.xib in Resources */,
+				FC3CEB8E28454CD000EDAA4D /* InformationPhoneTableViewCell.xib in Resources */,
 				FC1675BA21ED327D00D0E085 /* ProfileViewController.xib in Resources */,
 				FC0B028321DAB54400AFEBB9 /* MedicalGuideViewController.xib in Resources */,
 			);
@@ -1038,6 +1051,7 @@
 				"${BUILT_PRODUCTS_DIR}/GoogleToolboxForMac/GoogleToolboxForMac.framework",
 				"${BUILT_PRODUCTS_DIR}/LGSideMenuController/LGSideMenuController.framework",
 				"${BUILT_PRODUCTS_DIR}/MDFInternationalization/MDFInternationalization.framework",
+				"${BUILT_PRODUCTS_DIR}/MDFTextAccessibility/MDFTextAccessibility.framework",
 				"${BUILT_PRODUCTS_DIR}/MaterialComponents/MaterialComponents.framework",
 				"${BUILT_PRODUCTS_DIR}/Moya/Moya.framework",
 				"${BUILT_PRODUCTS_DIR}/NVActivityIndicatorView/NVActivityIndicatorView.framework",
@@ -1058,6 +1072,7 @@
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/GoogleToolboxForMac.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/LGSideMenuController.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/MDFInternationalization.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/MDFTextAccessibility.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/MaterialComponents.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/Moya.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/NVActivityIndicatorView.framework",
@@ -1087,6 +1102,7 @@
 				FC316F0C21E41CAA00253A9B /* MedicalGuideListResponse.swift in Sources */,
 				FC16D13121EADC4A007943DD /* LinksViewController.swift in Sources */,
 				3E8BB3302012507B00E05464 /* LoginRequest.swift in Sources */,
+				FCBC4E652842DA4C009D2C9A /* CheckSessionResponse.swift in Sources */,
 				3E7A74DA2012854F00864040 /* ExtensionUIImage.swift in Sources */,
 				EFAFB63320B368F90079087E /* ExtensionCollectionView.swift in Sources */,
 				3E8BB3312012507B00E05464 /* CataoTextFieldClass.swift in Sources */,
@@ -1160,7 +1176,9 @@
 				3E8BB34C2012507B00E05464 /* ExtensionString.swift in Sources */,
 				FC1675B221ED2EDF00D0E085 /* PoliclinUnitsViewModel.swift in Sources */,
 				3E8BB34D2012507B00E05464 /* UserResponse.swift in Sources */,
+				FC3CEB8D28454CD000EDAA4D /* InformationPhoneTableViewCell.swift in Sources */,
 				FC1770E321E6B782005E3DA9 /* MedicalGuideDetailViewModel.swift in Sources */,
+				FCBC4E632842D9B2009D2C9A /* CheckSessionRequest.swift in Sources */,
 				FC17C88E21E7F8F10026A401 /* MapViewModel.swift in Sources */,
 				FCBC680721ED6F26003EE493 /* AvatarRequest.swift in Sources */,
 				FC91C26021E8168100F05125 /* FavoritesViewModel.swift in Sources */,
@@ -1312,12 +1330,12 @@
 				CODE_SIGN_ENTITLEMENTS = Policlin.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 010000502;
+				CURRENT_PROJECT_VERSION = 010001010;
 				DEVELOPMENT_TEAM = 77P7ZBRH25;
 				INFOPLIST_FILE = "App/InfoPlists/Policlin-Info.plist";
 				IPHONEOS_DEPLOYMENT_TARGET = 10.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
-				MARKETING_VERSION = 1.0.5;
+				MARKETING_VERSION = 1.0.10;
 				PRODUCT_BUNDLE_IDENTIFIER = br.com.policlinsaude;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -1335,12 +1353,12 @@
 				CODE_SIGN_ENTITLEMENTS = Policlin.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 010000502;
+				CURRENT_PROJECT_VERSION = 010001010;
 				DEVELOPMENT_TEAM = 77P7ZBRH25;
 				INFOPLIST_FILE = "App/InfoPlists/Policlin-Info.plist";
 				IPHONEOS_DEPLOYMENT_TARGET = 10.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
-				MARKETING_VERSION = 1.0.5;
+				MARKETING_VERSION = 1.0.10;
 				PRODUCT_BUNDLE_IDENTIFIER = br.com.policlinsaude;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";

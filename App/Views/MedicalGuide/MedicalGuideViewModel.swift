@@ -91,33 +91,25 @@ class MedicalGuideViewModel {
     }
     
     func getSpecialties() -> [String] {
-        return self.filterResponse?.especialidadeServico?.lista?.map({ $0.Descricao_Especialidade_Servicos ?? "" }) ?? []
+        return self.filterResponse?.especialidadeServico?.lista?.map({ $0.Descricao_Especialidade_Servicos ?? "" }).sorted() ?? []
     }
     
     func selectSpecialty(index: Int?) {
         if let i = index {
-            let specialtyOrService = self.filterResponse?.especialidadeServico?.lista?[i]
-            self.filter.codigo_Especialidade_Servico = self.filterResponse?.especialidadeServico?.lista?[i].Codigo_Especialidade_Servicos
+            let specialtyOrService = self.filterResponse?
+                .especialidadeServico?
+                .lista?
+                .sorted(by: {
+                    $0.Descricao_Especialidade_Servicos ?? "" < $1.Descricao_Especialidade_Servicos ?? ""
+                    
+                })[i]
+            self.filter.codigo_Especialidade_Servico = specialtyOrService?.Codigo_Especialidade_Servicos
             self.filter.Ent_Tipo = specialtyOrService?.Tipo_Especialidade_Servicos
         } else {
             self.filter.codigo_Especialidade_Servico = nil
             self.filter.Ent_Tipo = nil
         }
     }
-
-//    func getServices() -> [String] {
-//        return self.filterResponse?.especialidadeServico?.lista?.filter({$0.Tipo_Especialidade_Servicos == "S"}).map({ $0.Descricao_Especialidade_Servicos ?? "" }) ?? []
-//    }
-//
-//    func selectService(index: Int?) {
-//        if let i = index {
-//            self.filter.codigo_Especialidade_Servico = self.filterResponse?.especialidadeServico?.lista?.filter({$0.Tipo_Especialidade_Servicos == "S"})[i].Codigo_Especialidade_Servicos
-//            self.filter.Ent_Tipo = "S"
-//        } else {
-//            self.filter.codigo_Especialidade_Servico = nil
-//            self.filter.Ent_Tipo = nil
-//        }
-//    }
     
     func getServicesForAdvanced() -> [String] {
         return self.filterResponse?.tipoServico?.lista?.map({ $0.Descricao_TipoServico ?? "" }) ?? []
@@ -155,8 +147,6 @@ class MedicalGuideViewModel {
         }
     }
 
-    
-    
     func hasWarning() -> Bool {
         var nilCounter = 0
         if self.filter.codigo_Plano == nil { nilCounter += 1 }
@@ -201,11 +191,13 @@ class MedicalGuideViewModel {
                                 
                                 model.title = guide.titulo
                                 model.subtitle = guide.subTitulo
-                                model.desc = "Tipo de estabelecimento: \(guide.tipoEstabelecimento ?? "")\nEspecialidade/Serviço: \(guide.especialidade ?? "")\n\(guide.logrodouro ?? ""), \(guide.numero ?? "") - \(guide.bairro ?? "") - CEP \(guide.cep ?? "")\n\(guide.cidade ?? "") - \(guide.uf ?? "")\n\(guide.telefone1 ?? "")"
+                                model.desc = "Tipo de estabelecimento: \(guide.tipoEstabelecimento ?? "")\nEspecialidade/Serviço: \(guide.especialidade ?? "")\n\(guide.logrodouro ?? ""), \(guide.numero ?? "") - \(guide.bairro ?? "") - CEP \(guide.cep ?? "")\n\(guide.cidade ?? "") - \(guide.uf ?? "")"
                                 model.distance = guide.distancia == "0" ? nil : guide.distancia
                                 model.qualifications = guide.qualificacao
                                 model.phone1 = guide.telefone1
                                 model.phone2 = guide.telefone2
+                                model.phone1Type = guide.tipoTelefone1
+                                model.phone2Type = guide.tipoTelefone2
                                 
                                 model.socialReason = guide.razao
                                 model.cnpj = guide.cnpj

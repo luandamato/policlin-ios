@@ -26,6 +26,8 @@ class MedicalGuideModel: CataoModel {
     var phone: String?
     var phone1: String?
     var phone2: String?
+    var phone1Type: String?
+    var phone2Type: String?
     var lat: String?
     var long: String?
     var prouf: String?
@@ -39,4 +41,18 @@ class MedicalGuideModel: CataoModel {
     var isFavorite: Bool = false
     
     var original: MedicalGuide?
+    
+    var hasWhatsApp: Bool {
+        return whatsAppNumber != nil
+    }
+    
+    var whatsAppNumber: String? {
+        if phone1Type == "2" {
+            return "+55" + (phone1?.cleanPhone ?? "")
+        }
+        if phone2Type == "2" {
+            return "+55" + (phone2?.cleanPhone ?? "")
+        }
+        return nil
+    }
 }

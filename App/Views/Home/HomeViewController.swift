@@ -36,6 +36,7 @@ class HomeViewController: UIViewController {
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         setupNavigation(disappear: false)
+        checkUserLogged()
         (UIApplication.shared.windows.first?.rootViewController as? LGSideMenuController)?.isLeftViewSwipeGestureEnabled = true
     }
     
@@ -98,6 +99,16 @@ class HomeViewController: UIViewController {
             self.navigationItem.setLeftBarButtonItems([sideMenuBarBtn], animated: false)
         }
     
+    }
+    
+    func checkUserLogged() {
+        guard viewModel.isUserLogged else { return }
+        viewModel.checkUserLogged { (isLogged, message) in
+            if isLogged { return }
+            self.showLogoffUserModal(message: message)
+        } errorBlock: { errorMsg in
+            self.showErrorAlert(message: errorMsg)
+        }
     }
     
     @objc func didtapSide() {
@@ -175,6 +186,19 @@ class HomeViewController: UIViewController {
         } else {
             self.bannersCollectionView.scrollToItem(at: IndexPath(item: nextIndex, section: 0), at: .left, animated: true)
         }
+    }
+    
+    func showLogoffUserModal(message: String?) {
+        let alert = UIAlertController(title: "Sessão expirada", message: message ?? "Você precisa fazer login novamente.", preferredStyle: .alert)
+        
+        let ok = UIAlertAction(title: "Ok", style: .default) { (action) in
+            alert.dismiss(animated: true)
+            self.viewModel.makeLogoff()
+        }
+        
+        alert.addAction(ok)
+        
+        self.present(alert, animated: true, completion: nil)
     }
     
 }

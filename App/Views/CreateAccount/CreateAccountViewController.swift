@@ -37,6 +37,7 @@ class CreateAccountViewController: UIViewController {
     @IBOutlet weak var step1NameTextField: CataoTextFieldClass!
     @IBOutlet weak var step1CPFTextField: CataoTextFieldClass!
     @IBOutlet weak var step1BirthdayTextField: CataoTextFieldClass!
+    @IBOutlet weak var step1MothersNameTextField: CataoTextFieldClass!
     @IBOutlet weak var step1PhoneTextField: CataoTextFieldClass!
     @IBOutlet weak var step1MailTextField: CataoTextFieldClass!
     @IBOutlet weak var step1ConfirmMailTextField: CataoTextFieldClass!
@@ -47,7 +48,6 @@ class CreateAccountViewController: UIViewController {
     @IBOutlet weak var step2MatriculaTextField: CataoTextFieldClass!
     @IBOutlet weak var step2OrdemTextField: CataoTextFieldClass!
     @IBOutlet weak var step2ContractTextField: CataoTextFieldClass!
-    @IBOutlet weak var step2ValidityTextField: CataoTextFieldClass!
     @IBOutlet weak var termsCheckbox: UIButton!
     @IBOutlet weak var step2ValidImageView: UIImageView!
     @IBOutlet weak var agreeTermsLabel: UILabel!
@@ -110,6 +110,7 @@ class CreateAccountViewController: UIViewController {
             return self.step1ConfirmMailTextField.text == self.step1MailTextField.text
         }
         
+        step1MothersNameTextField.setup(textFieldType: .NAME)
         
         // STEP 2
         step2MatriculaTextField.keyboardType = .numberPad
@@ -127,8 +128,6 @@ class CreateAccountViewController: UIViewController {
         step2ContractTextField.validateBlock = {
             return (self.step2ContractTextField.text?.count ?? 0) >= 4
         }
-        
-        step2ValidityTextField.setup(textFieldType: .FUTURE_DATE)
         
         // STEP 3
         step3Password.setup(textFieldType: .PASSWORD)
@@ -159,12 +158,12 @@ class CreateAccountViewController: UIViewController {
     @IBAction func didTapNext(_ sender: Any) {
         
         if(self.viewModel.currentStep == .STEP_1) {
-            self.viewModel.onClickNext(stepTextFields: [step1NameTextField, step1CPFTextField, step1MailTextField, step1ConfirmMailTextField, step1BirthdayTextField, step1PhoneTextField])
+            self.viewModel.onClickNext(stepTextFields: [step1NameTextField, step1CPFTextField, step1MailTextField, step1ConfirmMailTextField, step1BirthdayTextField, step1PhoneTextField, step1MothersNameTextField])
         } else if(self.viewModel.currentStep == .STEP_2) {
             if(self.termsCheckbox.isSelected == false) {
                 self.showErrorAlert(message: "É necessário concordar com os Termos de uso antes de prosseguir.")
             } else {
-                self.viewModel.onClickNext(stepTextFields: [step2MatriculaTextField, step2OrdemTextField, step2ValidityTextField, step2ContractTextField])
+                self.viewModel.onClickNext(stepTextFields: [step2MatriculaTextField, step2OrdemTextField, step2ContractTextField])
             }
         } else { // 3
             self.viewModel.onClickNext(stepTextFields: [step3Password, step3ConfirmPassword])
@@ -213,7 +212,6 @@ class CreateAccountViewController: UIViewController {
         let modal = DatePickerModalViewController(minDate: Date(), maxDate: Calendar.current.date(byAdding: .year, value: 20, to: Date())) { (selectedDate) in
             let dateFormatter = DateFormatter()
             dateFormatter.dateFormat = "dd/MM/yyyy"
-            self.step2ValidityTextField.setTextWithMask(dateFormatter.string(from: selectedDate))
         }
         self.showModal(viewController: modal)
     }
@@ -257,9 +255,6 @@ class CreateAccountViewController: UIViewController {
         picker.modalPresentationStyle = .overFullScreen
         present(picker, animated: true, completion: nil)
     }
-    
-    
-    
 }
 
 // MARK: - CreateAccountViewModelDelegate
@@ -275,13 +270,13 @@ extension CreateAccountViewController: CreateAccountViewModelDelegate {
         req.nome = step1NameTextField.text
         req.ddd = "\(step1PhoneTextField.text?.charAt(index: 1) ?? "")\(step1PhoneTextField.text?.charAt(index: 2) ?? "")"
         req.celular = step1PhoneTextField.text?.replacingOccurrences(of: "(\(req.ddd ?? "")) ", with: "").replacingOccurrences(of: "-", with: "")
-        req.validadeCarterinha = self.viewModel.getFormattedDate(step2ValidityTextField.text)
         req.senha = step3Password.text
         req.aceiteTermo = "1"
         req.dtaNasc = self.viewModel.getFormattedDate(step1BirthdayTextField.text)
         req.metodo = isValidation ? "Validar" : nil
         req.validacao = isValidation
         req.avatar = self.viewModel.avatar
+        req.nomeMae = step1MothersNameTextField.text
         
         self.showLoader()
         self.viewModel.createAccount(request: req, success: {

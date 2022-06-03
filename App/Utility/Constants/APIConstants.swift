@@ -42,3 +42,6 @@ let GET_UNITS = "/MAPP_RetornaRedeUnidades"
 let POST_UPDATE_PASSWORD = "/MAPP_AtualizaSenha"
 let POST_UPDATE_PHONE = "/MAPP_AtualizaTelefone"
 let POST_UPDATE_AVATAR = "/MAPP_AtualizaAvatar"
+
+// Sessao
+let POST_VALIDA_BENEFICIARIO = "/MAPP_ValidaBeneficiario"

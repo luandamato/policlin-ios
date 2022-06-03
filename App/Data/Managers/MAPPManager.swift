@@ -22,8 +22,8 @@ class MAPPManager: APIManager {
             UserDefaults.standard.set(user.inf?.celular, forKey: KEY_USER_CELULAR)
             UserDefaults.standard.set(user.inf?.cpf, forKey: KEY_USER_CPF)
             UserDefaults.standard.set(user.inf?.dtaNasc, forKey: KEY_USER_DTANASC)
-            UserDefaults.standard.set(user.inf?.matricula, forKey: KEY_USER_MATRICULA)
-            UserDefaults.standard.set(user.inf?.ordem, forKey: KEY_USER_ORDEM)
+            UserDefaults.standard.set(request.matricula, forKey: KEY_USER_MATRICULA)
+            UserDefaults.standard.set(request.ordem, forKey: KEY_USER_ORDEM)
             UserDefaults.standard.set(true, forKey: KEY_PREFERENCES_NOTIFICATIONS)
             UserDefaults.standard.set(true, forKey: KEY_PREFERENCES_LOCATION)
             
@@ -187,6 +187,15 @@ class MAPPManager: APIManager {
     static func updatePassword(request: UpdatePasswordRequest , success: (() -> Void)?, error: ((String, Int) -> Void)? ){
         postToAPIService(service: POST_UPDATE_PASSWORD, params: (request.toDictionary() as? [String : Any]), success: { (response) in
             success?()
+        }) { (err, statusCode) in
+            error?(err, statusCode)
+        }
+    }
+    
+    static func checkUserLogged(request: CheckSessionRequest , success: ((CheckSessionResponse) -> Void)?, error: ((String, Int) -> Void)? ){
+        postToAPIService(service: POST_VALIDA_BENEFICIARIO, params: (request.toDictionary() as? [String : Any]), success: { (response) in
+            let response = CheckSessionResponse(json: response)
+            success?(response)
         }) { (err, statusCode) in
             error?(err, statusCode)
         }

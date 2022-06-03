@@ -63,9 +63,9 @@ class LoginViewController: UIViewController {
         
         passwordTextField.setup(textFieldType: .PASSWORD)
         
-//        passwordTextField.validateBlock = {
-//            return (self.passwordTextField.text?.count ?? 0) >= 4
-//        }
+        passwordTextField.validateBlock = {
+            return (self.passwordTextField.text?.count ?? 0) >= 4
+        }
     }
     
     func setupLabels() {

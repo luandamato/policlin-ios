@@ -21,7 +21,7 @@ class MedicalGuideDetailViewModel {
         }
     }
     var infos: [Information] = []
-    var phones: [String] = []
+    var phones: [MedicalGuideDetailPhone] = []
     var hideFavorite: Bool = false
     var hideFooterView: Bool = false
     var qualifications: [QualificationGuide] = []
@@ -57,15 +57,23 @@ class MedicalGuideDetailViewModel {
         }
         
         if let phone1 = self.medicalGuide?.phone1, phone1 != "" {
-            self.phones.append(phone1)
+            self.phones.append(
+                MedicalGuideDetailPhone(phone: phone1, isWhatsApp: medicalGuide?.phone1Type == "2")
+            )
         }
         
         if let phone2 = self.medicalGuide?.phone2, phone2 != "" {
-            self.phones.append(phone2)
+            self.phones.append(
+                MedicalGuideDetailPhone(phone: phone2, isWhatsApp: medicalGuide?.phone2Type == "2")
+            )
         }
     }
     
-    func  getPicture() -> String? {
+    func isPhoneCell(at index: Int) -> Bool {
+        return infos[index].title?.contains("elefone") == true
+    }
+    
+    func getPicture() -> String? {
         return self.medicalGuide?.fotoFachada
     }
     
@@ -94,11 +102,7 @@ class MedicalGuideDetailViewModel {
     }
     
     func getNumberToCall() -> String? {
-        return self.medicalGuide?.phone?.split(separator: "(").first?
-            .replacingOccurrences(of: "(", with: "")
-            .replacingOccurrences(of: ")", with: "")
-            .replacingOccurrences(of: " ", with: "")
-            .replacingOccurrences(of: "-", with: "")
+        return self.medicalGuide?.phone?.cleanPhone
     }
     
     func getShareMessage() -> String? {
@@ -116,6 +120,14 @@ class MedicalGuideDetailViewModel {
     
     func isPhoneCell(index: Int) -> Bool {
         return self.getTitle(atIndex: index)?.contains("elefone") == true
+    }
+    
+    func hasWhatsApp() -> Bool {
+        return medicalGuide?.hasWhatsApp == true
+    }
+    
+    func getWhatsAppNumbers() -> [MedicalGuideDetailPhone] {
+        return phones.filter({$0.isWhatsApp == true})
     }
     
     func getServedPlans(success: @escaping ([String])->(), error: @escaping (String)->()) {
@@ -157,4 +169,20 @@ class MedicalGuideDetailViewModel {
         }
     }
     
+}
+
+extension String {
+    var cleanPhone: String {
+        return self
+            .replacingOccurrences(of: "(", with: "")
+            .replacingOccurrences(of: ")", with: "")
+            .replacingOccurrences(of: " ", with: "")
+            .replacingOccurrences(of: "-", with: "")
+            .replacingOccurrences(of: "+", with: "")
+    }
+}
+
+struct MedicalGuideDetailPhone {
+    var phone: String
+    var isWhatsApp: Bool
 }

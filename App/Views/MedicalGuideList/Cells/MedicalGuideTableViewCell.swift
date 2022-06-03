@@ -29,6 +29,26 @@ class MedicalGuideTableViewCell: UITableViewCell {
     @IBOutlet weak var descriptionLabel: UILabel!
     @IBOutlet weak var qualificationsHeightConstraint: NSLayoutConstraint!
     
+    @IBOutlet private weak var phoneStackView: UIStackView!
+    
+    @IBOutlet private weak var phone1StackView: UIStackView!
+    @IBOutlet private weak var phone1NumberLabel: UILabel!
+    @IBOutlet private weak var phone1WhatsAppIcon: UIImageView!
+    
+    @IBOutlet private weak var phone2StackView: UIStackView!
+    @IBOutlet private weak var phone2NumberLabel: UILabel!
+    @IBOutlet private weak var phone2WhatsAppIcon: UIImageView!
+    
+    private var phones: [MedicalGuideDetailPhone] = []
+    
+    private var phone1: MedicalGuideDetailPhone? {
+        return phones[safe: 0]
+    }
+    
+    private var phone2: MedicalGuideDetailPhone? {
+        return phones[safe: 1]
+    }
+
     var qualifications: [QualificationGuide] = []
     
     override func awakeFromNib() {
@@ -36,6 +56,18 @@ class MedicalGuideTableViewCell: UITableViewCell {
         self.qualificationsCollectionView.delegate = self
         self.qualificationsCollectionView.dataSource = self
         self.qualificationsCollectionView.registerNib(named: CELL_QUALIFICATION_IDENTIFIER)
+        
+        phone1NumberLabel.isUserInteractionEnabled = true
+        phone1NumberLabel.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(didTapPhone1Number)))
+
+        phone2NumberLabel.isUserInteractionEnabled = true
+        phone2NumberLabel.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(didTapPhone2Number)))
+        
+        phone1WhatsAppIcon.isUserInteractionEnabled = true
+        phone1WhatsAppIcon.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(didTapPhone1WhatsApp)))
+        
+        phone2WhatsAppIcon.isUserInteractionEnabled = true
+        phone2WhatsAppIcon.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(didTapPhone2WhatsApp)))
     }
     
     func setup(medicalGuide: MedicalGuideModel) {
@@ -68,6 +100,43 @@ class MedicalGuideTableViewCell: UITableViewCell {
             self.qualificationsHeightConstraint.constant = 0
         }
         self.qualificationsCollectionView.reloadData()
+        
+        var phonesArray: [MedicalGuideDetailPhone] = []
+        if let phone1 = medicalGuide.phone1, phone1 != "" {
+            phonesArray.append(
+                MedicalGuideDetailPhone(phone: phone1, isWhatsApp: medicalGuide.phone1Type == "2")
+            )
+        }
+        
+        if let phone2 = medicalGuide.phone2, phone2 != "" {
+            phonesArray.append(
+                MedicalGuideDetailPhone(phone: phone2, isWhatsApp: medicalGuide.phone2Type == "2")
+            )
+        }
+        
+        setup(phones: phonesArray)
+    }
+    
+    private func setup(phones: [MedicalGuideDetailPhone]) {
+        self.phones = phones
+        
+        guard phones.isEmpty == false else {
+            self.phoneStackView.isHidden = true
+            return
+        }
+        self.phoneStackView.isHidden = false
+        
+        guard let phone1 = self.phone1 else { return }
+        phone1NumberLabel.text = phone1.phone
+        phone1WhatsAppIcon.isHidden = !phone1.isWhatsApp
+        
+        guard let phone2 = self.phone2 else {
+            phone2StackView.isHidden = true
+            return
+        }
+        phone2StackView.isHidden = false
+        phone2NumberLabel.text = phone2.phone
+        phone2WhatsAppIcon.isHidden = !phone2.isWhatsApp
     }
     
 }
@@ -98,4 +167,41 @@ extension MedicalGuideTableViewCell: UICollectionViewDelegate, UICollectionViewD
     }
     
     
+}
+
+extension MedicalGuideTableViewCell {
+
+    @objc private func didTapPhone1Number() {
+        guard let phone = self.phone1 else { return }
+        call(to: phone.phone)
+    }
+    
+    @objc private func didTapPhone2Number() {
+        guard let phone = self.phone2 else { return }
+        call(to: phone.phone)
+    }
+    
+    @objc private func didTapPhone1WhatsApp() {
+        guard let phone = self.phone1 else { return }
+        openWhatsApp(with: phone.phone)
+    }
+    
+    @objc private func didTapPhone2WhatsApp() {
+        guard let phone = self.phone2 else { return }
+        openWhatsApp(with: phone.phone)
+    }
+    
+    // MARK: Helpers
+
+    private func call(to number: String) {
+        guard let url = URL(string: "tel://\(number.cleanPhone)") else { return }
+        UIApplication.shared.open(url)
+    }
+    
+    private func openWhatsApp(with number: String) {
+        guard let url = URL(string: "https://wa.me/+55\(number.cleanPhone)") else {
+            return
+        }
+        UIApplication.shared.open(url)
+    }
 }
