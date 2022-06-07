@@ -10,6 +10,7 @@ import Foundation
 import EVReflection
 
 class ErrorResponse: CataoModel {
+    var codAcao: String?
     var msgExterna: String?
     var msgInterna: String?
 }

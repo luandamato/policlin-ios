@@ -74,6 +74,10 @@
 	<string>Precisamos da sua localização para informar a distância</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>Precisamos acessar a sua galeria para você escolher a sua foto</string>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>remote-notification</string>
+	</array>
 	<key>UILaunchStoryboardName</key>
 	<string>LaunchScreen</string>
 	<key>UIRequiredDeviceCapabilities</key>

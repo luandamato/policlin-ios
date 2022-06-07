@@ -8,7 +8,11 @@
 
 import Foundation
 
+#if PROD_ENVEIRONMENT
 let API_URL = "http://policlinsaude.com.br/mapp/api"
+#else
+let API_URL = "http://policlinsaude.com.br/mapp2/api"
+#endif
 
 // Login
 let POST_LOGIN = "/MAPP_Login"

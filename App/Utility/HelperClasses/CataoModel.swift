@@ -11,6 +11,8 @@ import EVReflection
 
 class CataoModel: EVNetworkingObject {
     
+    let plataforma: String = "I"
+    let versao: String? = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String
     var token: String? = UserDefaults.standard.string(forKey: KEY_USER_TOKEN)
     
     override func skipPropertyValue(_ value: Any, key: String) -> Bool {

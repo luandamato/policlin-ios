@@ -16,6 +16,11 @@ class APIManager {
     class var isConnectedToInternet:Bool {
         return NetworkReachabilityManager()!.isReachable
     }
+    
+    private static var headers: HTTPHeaders? {
+        let versao = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as! String
+        return ["plataforma": "I", "versao": versao]
+    }
  
     static func postToAPIService(baseURL: String? = nil, service: String, params: [String: Any]?, success: ((String) -> Void)? , error: ((String, Int) -> Void)? ){
         
@@ -26,8 +31,14 @@ class APIManager {
             } else if let token = UserDefaults.standard.string(forKey: KEY_USER_TOKEN) {
                 parameters["token"] = token
             }
-            Alamofire.request((baseURL == nil) ? API_URL + service : baseURL! + service, method: .post, parameters: parameters, encoding:
-                JSONEncoding.default).responseString(completionHandler: { (response) in
+
+            Alamofire.request(
+                (baseURL == nil) ? API_URL + service : baseURL! + service,
+                method: .post,
+                parameters: parameters,
+                encoding: JSONEncoding.default,
+                headers: headers
+            ).responseString(completionHandler: { (response) in
                     self.responseBlock(response: response, success: { (data) in
                         success?(data)
                     }, error: { (errorMessage, status) in
@@ -52,7 +63,12 @@ class APIManager {
             } else if let token = UserDefaults.standard.string(forKey: KEY_USER_TOKEN) {
                 parameters["token"] = token
             }
-            Alamofire.request(API_URL + service, method:.get, parameters: parameters).responseString { response in
+            Alamofire.request(
+                API_URL + service,
+                method:.get,
+                parameters: parameters,
+                headers: headers
+            ).responseString { response in
                 
                 self.responseBlock(response: response, success: { (data) in
                     success?(data)
@@ -75,7 +91,13 @@ class APIManager {
         
         if(isConnectedToInternet){
             
-            Alamofire.request(API_URL + service, method: .put, parameters: params, encoding: JSONEncoding.default).responseString(completionHandler: { (response) in
+            Alamofire.request(
+                API_URL + service,
+                method: .put,
+                parameters: params,
+                encoding: JSONEncoding.default,
+                headers: headers
+            ).responseString(completionHandler: { (response) in
                 
                 self.responseBlock(response: response, success: { (data) in
                     success?(data)
@@ -99,7 +121,13 @@ class APIManager {
         
         if(isConnectedToInternet){
             
-            Alamofire.request(API_URL + service, method: .delete, parameters: params, encoding: JSONEncoding.default).responseString(completionHandler: { (response) in
+            Alamofire.request(
+                API_URL + service,
+                method: .delete,
+                parameters: params,
+                encoding: JSONEncoding.default,
+                headers: headers
+            ).responseString(completionHandler: { (response) in
                 
                 self.responseBlock(response: response, success: { (data) in
                     success?(data)
@@ -150,7 +178,7 @@ class APIManager {
                     }
                 }
                 
-            }, to: API_URL + service )
+            }, to: API_URL + service, headers: headers)
             { (result) in
                 switch result {
                 case .success(let upload, _, _):
@@ -195,32 +223,38 @@ class APIManager {
             if let statusCode = response.response?.statusCode, (statusCode < 200 || statusCode >= 300) {
                 if let errorBlock = error {
                     let errorJson = ErrorResponse(json: data)
-                    if let resp = response.response {
-                        if(resp.statusCode == 401){
-                            if(response.request?.url?.absoluteString.contains("/auth") == true) {
-                                errorBlock(errorJson.msgExterna ?? ERROR_UNKNOW, resp.statusCode)
-                            } else {
-                                if let nav = UIApplication.shared.windows.first?.rootViewController as? UINavigationController {
-                                    if nav.viewControllers.first is LoginViewController == false {
+                    if errorJson.codAcao == "450" { // atualizar app
+                        openUpdateAppModal(message: errorJson.msgExterna)
+                    } else {
+                        if let resp = response.response {
+                            if(resp.statusCode == 401) {
+                                if(response.request?.url?.absoluteString.contains("/auth") == true) {
+                                    errorBlock(errorJson.msgExterna ?? ERROR_UNKNOW, resp.statusCode)
+                                } else {
+                                    if let nav = UIApplication.shared.windows.first?.rootViewController as? UINavigationController {
+                                        if nav.viewControllers.first is LoginViewController == false {
+                                            AppDelegate.logoff()
+                                        }
+                                    } else {
                                         AppDelegate.logoff()
                                     }
-                                } else {
-                                    AppDelegate.logoff()
                                 }
+                            } else if(data != "") {
+                                errorBlock(errorJson.msgExterna ?? ERROR_UNKNOW, resp.statusCode)
+                            } else {
+                                errorBlock(errorJson.msgExterna ?? ERROR_UNKNOW, resp.statusCode)
                             }
-                        } else if(data != ""){
-                            errorBlock(errorJson.msgExterna ?? ERROR_UNKNOW, resp.statusCode)
                         } else {
-                            errorBlock(errorJson.msgExterna ?? ERROR_UNKNOW, resp.statusCode)
+                            errorBlock(errorJson.msgExterna ?? ERROR_UNKNOW, 400)
                         }
-                    } else {
-                        errorBlock(errorJson.msgExterna ?? ERROR_UNKNOW, 400)
                     }
                 }
             }
             else if let successBlock = success {
                 let errorJson = ErrorResponse(json: data)
-                if errorJson.msgExterna != nil && errorJson.msgExterna != "" {
+                if errorJson.codAcao == "450" { // atualizar app
+                    openUpdateAppModal(message: errorJson.msgExterna)
+                } else if errorJson.msgExterna != nil && errorJson.msgExterna != "" {
                     error?(errorJson.msgExterna!, 400)
                 } else {
                     successBlock(data)
@@ -246,4 +280,51 @@ class APIManager {
         }
     }
     
+    private static func openUpdateAppModal(message: String?) {
+        guard let controller = UIApplication.topViewController() else { return }
+        
+        let msg: String
+        if message.isNullOrEmpty() {
+            msg = "É necessário atualizar o aplicativo para continuar usando"
+        } else {
+            msg = message!
+        }
+
+        let alert = UIAlertController(
+            title: "Atualização necessária",
+            message: msg,
+            preferredStyle: .alert
+        )
+        
+        let ok = UIAlertAction(title: "Ok", style: .default) { (action) in
+            if let url = URL(string: "itms-apps://apple.com/app/id1450431580") {
+                UIApplication.shared.open(url)
+            }
+        }
+        
+        alert.addAction(ok)
+        
+        controller.hideLoader()
+        controller.present(alert, animated: true, completion: nil)
+    }
+    
+}
+
+
+
+extension UIApplication {
+    class func topViewController(controller: UIViewController? = UIApplication.shared.keyWindow?.rootViewController) -> UIViewController? {
+        if let navigationController = controller as? UINavigationController {
+            return topViewController(controller: navigationController.visibleViewController)
+        }
+        if let tabController = controller as? UITabBarController {
+            if let selected = tabController.selectedViewController {
+                return topViewController(controller: selected)
+            }
+        }
+        if let presented = controller?.presentedViewController {
+            return topViewController(controller: presented)
+        }
+        return controller
+    }
 }

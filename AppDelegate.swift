@@ -20,6 +20,14 @@ import GooglePlaces
 @UIApplicationMain
 class AppDelegate: UIResponder, UIApplicationDelegate, UNUserNotificationCenterDelegate {
 
+    static var isProdApp: Bool {
+        #if PROD_ENVEIRONMENT
+        return true
+        #else
+        return false
+        #endif
+    }
+    
     var window: UIWindow?
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplicationLaunchOptionsKey: Any]?) -> Bool {
@@ -28,7 +36,8 @@ class AppDelegate: UIResponder, UIApplicationDelegate, UNUserNotificationCenterD
         setupCrashlytics()
         GMSServices.provideAPIKey("AIzaSyDMr11bJnB7fTNb2fBgKHqjB9n5DLVr7I4")
         GMSPlacesClient.provideAPIKey("AIzaSyDMr11bJnB7fTNb2fBgKHqjB9n5DLVr7I4")
-//        setupFirebaseNotifications(app: application)
+        setupFirebaseNotifications(app: application)
+        
         return true
     }
    
@@ -60,7 +69,13 @@ class AppDelegate: UIResponder, UIApplicationDelegate, UNUserNotificationCenterD
     
     // MARK: - Firebase
     func setupFirebase(){
-        FirebaseApp.configure()
+        if AppDelegate.isProdApp {
+            FirebaseApp.configure()
+        } else {
+            //GoogleService-Info-DEV
+            let file = Bundle.main.path(forResource: "GoogleService-Info-DEV", ofType: "plist")
+            FirebaseApp.configure(options: FirebaseOptions(contentsOfFile: file!)!)
+        }
     }
     
     // MARK: - Crashlytics
@@ -154,13 +169,18 @@ class AppDelegate: UIResponder, UIApplicationDelegate, UNUserNotificationCenterD
     
     func application(_ application: UIApplication, didReceiveRemoteNotification userInfo: [AnyHashable : Any], fetchCompletionHandler completionHandler: @escaping (UIBackgroundFetchResult) -> Void) {
         print(userInfo)
+        if let notificationType = userInfo["notification_type"] as? String {
+            if notificationType == "update_appstore", let url = URL(string: "itms-apps://apple.com/app/id1450431580") {
+                UIApplication.shared.open(url)
+            }
+        }
         completionHandler(UIBackgroundFetchResult.newData)
         
     }
     
-    func application(_ application: UIApplication, didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data) {
-        Messaging.messaging().apnsToken = deviceToken
-    }
+//    func application(_ application: UIApplication, didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data) {
+//        Messaging.messaging().apnsToken = deviceToken
+//    }
     
     // This method will be called when app received push notifications in foreground
     func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification, withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void)
@@ -172,7 +192,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate, UNUserNotificationCenterD
 
 extension AppDelegate : MessagingDelegate {
     func application(received remoteMessage: MessagingRemoteMessage) {
-        
+        print("received")
     }
     
     // [START refresh_token]
