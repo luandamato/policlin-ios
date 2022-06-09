@@ -79,6 +79,8 @@ class FavoritesViewModel {
         model.phone = "\(guide.telefone1 ?? "") \(guide.telefone2 ?? "")"
         model.phone1 = guide.telefone1
         model.phone2 = guide.telefone2
+        model.phone1Type = guide.tipoTelefone1
+        model.phone2Type = guide.tipoTelefone2
         model.cityDetail = "\(guide.cidade ?? "") - \(guide.uf ?? "")"
         model.lat = guide.latitude
         model.long = guide.longitude

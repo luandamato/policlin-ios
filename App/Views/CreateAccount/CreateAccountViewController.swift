@@ -158,7 +158,7 @@ class CreateAccountViewController: UIViewController {
     @IBAction func didTapNext(_ sender: Any) {
         
         if(self.viewModel.currentStep == .STEP_1) {
-            self.viewModel.onClickNext(stepTextFields: [step1NameTextField, step1CPFTextField, step1MailTextField, step1ConfirmMailTextField, step1BirthdayTextField, step1PhoneTextField, step1MothersNameTextField])
+            self.viewModel.onClickNext(stepTextFields: [step1NameTextField, step1CPFTextField, step1MailTextField, step1ConfirmMailTextField, step1BirthdayTextField, step1PhoneTextField])
         } else if(self.viewModel.currentStep == .STEP_2) {
             if(self.termsCheckbox.isSelected == false) {
                 self.showErrorAlert(message: "É necessário concordar com os Termos de uso antes de prosseguir.")
