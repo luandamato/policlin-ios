@@ -9,7 +9,7 @@
 import UIKit
 import LGSideMenuController
 
-class HomeViewController: UIViewController {
+class HomeViewController: LGSideMenuController {
 
     let BANNER_CELL_IDENTIFIER = "BannerCollectionViewCell"
     
@@ -22,6 +22,7 @@ class HomeViewController: UIViewController {
     @IBOutlet weak var favoritesImageView: UIImageView!
     @IBOutlet weak var healthInsuranceImageView: UIImageView!
     @IBOutlet weak var loaderBanners: UIActivityIndicatorView!
+    @IBOutlet weak var barcode: UIImageView!
     
     var carouselStarted = false
     let viewModel = HomeViewModel()
@@ -112,7 +113,7 @@ class HomeViewController: UIViewController {
     }
     
     @objc func didtapSide() {
-        self.showLeftViewAnimated(nil)
+        self.showLeftViewAnimated(sender: nil)
     }
     
     func setupBannersCollection() {
@@ -134,6 +135,9 @@ class HomeViewController: UIViewController {
         
         let healthTap = UITapGestureRecognizer(target: self, action: #selector(didTapHealthInsurance))
         healthInsuranceImageView.addGestureRecognizer(healthTap)
+        
+        let barCodeTap = UITapGestureRecognizer(target: self, action: #selector(didTapBarCode))
+        barcode.addGestureRecognizer(barCodeTap)
     }
     
     func downloadData() {
@@ -166,6 +170,12 @@ class HomeViewController: UIViewController {
     @objc func didTapHealthInsurance() {
         self.verifyUserLoggedAlert {
             self.navigationController?.pushViewController(HealthInsuranceViewController(), animated: true)
+        }
+    }
+    
+    @objc func didTapBarCode() {
+        self.verifyUserLoggedAlert {
+            self.navigationController?.pushViewController(barcodeVC(), animated: true)
         }
     }
     

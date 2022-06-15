@@ -201,4 +201,20 @@ class MAPPManager: APIManager {
         }
     }
     
+    static func getBoletos(params: [String: Any]?, success: ((ListaBoletos) -> Void)?, error: ((String, Int) -> Void)? ){
+        postToAPIService(baseURL: "http://policlinsaude.com.br/apiapp_prot/rest", service: GET_BOLETOS, params: params, success: { (response) in
+            success?(ListaBoletos(json: response))
+        }) { (err, statusCode) in
+            error?(err, statusCode)
+        }
+    }
+    
+    static func getPermissao(success: ((acessoBotoes) -> Void)?, error: ((String, Int) -> Void)? ){
+        postToAPIService(baseURL: "http://policlinsaude.com.br/apiapp_prot/rest", service: GET_PERMISSAO, params: nil, success: { (response) in
+            success?(acessoBotoes(json: response))
+        }) { (err, statusCode) in
+            error?(err, statusCode)
+        }
+    }
+    
 }

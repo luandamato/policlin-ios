@@ -11,7 +11,7 @@ import Crashlytics
 import Fabric
 import Firebase
 import UserNotifications
-import FirebaseInstanceID
+//import FirebaseInstanceID
 import FirebaseMessaging
 import LGSideMenuController
 import GoogleMaps
@@ -96,7 +96,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate, UNUserNotificationCenterD
             UNUserNotificationCenter.current().requestAuthorization(
                 options: authOptions,
                 completionHandler: {_, _ in })
-            Messaging.messaging().delegate = self
+//            Messaging.messaging().delegate = self
         } else {
             let settings: UIUserNotificationSettings =
                 UIUserNotificationSettings(types: [.alert, .badge, .sound], categories: nil)
@@ -190,16 +190,16 @@ class AppDelegate: UIResponder, UIApplicationDelegate, UNUserNotificationCenterD
 
 }
 
-extension AppDelegate : MessagingDelegate {
-    func application(received remoteMessage: MessagingRemoteMessage) {
-        print("received")
-    }
-    
-    // [START refresh_token]
-    func messaging(_ messaging: Messaging, didReceiveRegistrationToken fcmToken: String) {
-        print("Firebase registration token: \(fcmToken)")
-//        AccountManager.registerToken()
-    }
-    
-}
+//extension AppDelegate : MessagingDelegate {
+//    func application(received remoteMessage: MessagingRemoteMessage) {
+//        print("received")
+//    }
+//
+//    // [START refresh_token]
+//    func messaging(_ messaging: Messaging, didReceiveRegistrationToken fcmToken: String) {
+//        print("Firebase registration token: \(fcmToken)")
+////        AccountManager.registerToken()
+//    }
+//
+//}
 

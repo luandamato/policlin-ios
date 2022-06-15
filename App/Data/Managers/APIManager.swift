@@ -31,7 +31,8 @@ class APIManager {
             } else if let token = UserDefaults.standard.string(forKey: KEY_USER_TOKEN) {
                 parameters["token"] = token
             }
-
+            print("\n\n\n\nPOST \((baseURL == nil) ? API_URL + service : baseURL! + service)")
+            print(parameters as Any)
             Alamofire.request(
                 (baseURL == nil) ? API_URL + service : baseURL! + service,
                 method: .post,
@@ -39,6 +40,7 @@ class APIManager {
                 encoding: JSONEncoding.default,
                 headers: headers
             ).responseString(completionHandler: { (response) in
+                    print(response)
                     self.responseBlock(response: response, success: { (data) in
                         success?(data)
                     }, error: { (errorMessage, status) in
@@ -63,6 +65,8 @@ class APIManager {
             } else if let token = UserDefaults.standard.string(forKey: KEY_USER_TOKEN) {
                 parameters["token"] = token
             }
+//            print("\n\n\n\GET \(API_URL + service)")
+//            print(parameters as Any)
             Alamofire.request(
                 API_URL + service,
                 method:.get,
@@ -220,6 +224,7 @@ class APIManager {
         switch response.result {
         case .success (let data):
 //            print(data)
+            print(response.response?.statusCode)
             if let statusCode = response.response?.statusCode, (statusCode < 200 || statusCode >= 300) {
                 if let errorBlock = error {
                     let errorJson = ErrorResponse(json: data)

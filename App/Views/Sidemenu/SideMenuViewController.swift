@@ -9,7 +9,7 @@
 import UIKit
 import LGSideMenuController
 
-class SideMenuViewController: UIViewController {
+class SideMenuViewController: LGSideMenuController {
 
     // MARK: - Outlets
     @IBOutlet weak var userPictureImageView: CataoUIImageView!
@@ -64,7 +64,7 @@ class SideMenuViewController: UIViewController {
     }
     
     @objc func didTapHome() {
-        self.hideLeftViewAnimated(nil)
+        self.hideLeftViewAnimated(sender: nil)
     }
     
     @objc func didTapProfile() {
