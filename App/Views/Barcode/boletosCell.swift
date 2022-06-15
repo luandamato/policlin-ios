@@ -26,7 +26,7 @@ class boletosCell: UITableViewCell {
         arredondar0.layer.cornerRadius = 10
         
         self.lblData.text = boleto.vencimento?.dateToMonthYear()
-        self.lblBalor.text = "Valor"
+        self.lblBalor.text = formatCurrency(value: Double((boleto.valor)!), moeda: "R$")
     }
 
     override func setSelected(_ selected: Bool, animated: Bool) {

@@ -13,6 +13,7 @@ class HomeViewController: LGSideMenuController {
 
     let BANNER_CELL_IDENTIFIER = "BannerCollectionViewCell"
     
+    @IBOutlet weak var viewBlockBoleto: UIView!
     @IBOutlet weak var userInfosLabel: UILabel!
     @IBOutlet weak var bannersCollectionView: UICollectionView!
     @IBOutlet weak var bannersPageControl: UIPageControl!
@@ -23,6 +24,8 @@ class HomeViewController: LGSideMenuController {
     @IBOutlet weak var healthInsuranceImageView: UIImageView!
     @IBOutlet weak var loaderBanners: UIActivityIndicatorView!
     @IBOutlet weak var barcode: UIImageView!
+    @IBOutlet weak var coparticipacao: UIImageView!
+    @IBOutlet weak var extratoCop: UIImageView!
     
     var carouselStarted = false
     let viewModel = HomeViewModel()
@@ -32,6 +35,18 @@ class HomeViewController: LGSideMenuController {
         super.viewDidLoad()
         downloadData()
         setup()
+        verificaBoleto()
+    }
+    
+    func verificaBoleto(){
+        MAPPManager.getPermissao(success: { (network) in
+            let permite = network.boleto?.toBool() ?? false
+            self.viewBlockBoleto.isHidden = permite
+            self.hideLoader()
+        }) { (msg, status) in
+            self.hideLoader()
+            self.showErrorAlert(message: msg)
+        }
     }
     
     override func viewWillAppear(_ animated: Bool) {
@@ -138,6 +153,12 @@ class HomeViewController: LGSideMenuController {
         
         let barCodeTap = UITapGestureRecognizer(target: self, action: #selector(didTapBarCode))
         barcode.addGestureRecognizer(barCodeTap)
+        
+        let copTap = UITapGestureRecognizer(target: self, action: #selector(didTapCoparticipacao))
+        coparticipacao.addGestureRecognizer(copTap)
+        
+        let extrato = UITapGestureRecognizer(target: self, action: #selector(didTapExtrato))
+        extratoCop.addGestureRecognizer(extrato)
     }
     
     func downloadData() {
@@ -176,6 +197,18 @@ class HomeViewController: LGSideMenuController {
     @objc func didTapBarCode() {
         self.verifyUserLoggedAlert {
             self.navigationController?.pushViewController(barcodeVC(), animated: true)
+        }
+    }
+    
+    @objc func didTapCoparticipacao() {
+        self.verifyUserLoggedAlert {
+            self.navigationController?.pushViewController(pesquiserCoop(), animated: true)
+        }
+    }
+    
+    @objc func didTapExtrato() {
+        self.verifyUserLoggedAlert {
+            self.navigationController?.pushViewController(filtroValoresCopVC(), animated: true)
         }
     }
     

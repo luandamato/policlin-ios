@@ -7,10 +7,15 @@
 //
 
 import UIKit
+import ActionSheetPicker_3_0
 
 class barcodeVC: UIViewController {
 
     @IBOutlet weak var viewFiltro: UIView!
+    @IBOutlet weak var viewPopUpFiltro: UIView!
+    @IBOutlet weak var viewFiltroEmAberto: UIView!
+    @IBOutlet weak var viewFiltroAnoMes: UIView!
+    @IBOutlet weak var viewFiltroAno: UIView!
     
     
     @IBOutlet weak var btnDetalhe: CataoUIButton!
@@ -34,7 +39,6 @@ class barcodeVC: UIViewController {
         self.title = "2º VIA BOLETO"
         self.setup()
         self.setupTableView()
-        self.getPermisao()
         self.getBoletos()
     }
     
@@ -51,6 +55,69 @@ class barcodeVC: UIViewController {
         viewArredondar3.clipsToBounds = true
         viewArredondar3.layer.cornerRadius = 20
         
+        let copTap = UITapGestureRecognizer(target: self, action: #selector(filtrarAberto))
+        self.viewFiltroEmAberto.addGestureRecognizer(copTap)
+        
+        let copAno = UITapGestureRecognizer(target: self, action: #selector(filtrarAno))
+        self.viewFiltroAno.addGestureRecognizer(copAno)
+        
+        let copMes = UITapGestureRecognizer(target: self, action: #selector(filtrarAnoMes))
+        self.viewFiltroAnoMes.addGestureRecognizer(copMes)
+        
+    }
+    
+    @objc func filtrarAberto() {
+        self.viewPopUpFiltro.isHidden = true
+        self.getBoletos(opcao: 1)
+    }
+    
+    @objc func filtrarAno() {
+        self.viewPopUpFiltro.isHidden = true
+        let year = Calendar.current.component(.year, from: Date())
+        var anos: [Int] = []
+        
+        for ano in (year - 5)...year{
+            anos.append(ano)
+        }
+        
+        ActionSheetStringPicker.show(
+            withTitle: "Ano",
+            rows: anos ,
+            initialSelection: 5,
+            doneBlock: { (picker, index, str) in
+                self.getBoletos(opcao: 3, pAno: anos[index])
+            },
+            cancel: { (picker) in },
+            origin: self.viewPopUpFiltro)
+    }
+    
+    @objc func filtrarAnoMes() {
+        self.viewPopUpFiltro.isHidden = true
+        let year = Calendar.current.component(.year, from: Date())
+        var anos: [Int] = []
+        
+        for ano in (year - 5)...year{
+            anos.append(ano)
+        }
+        
+        ActionSheetStringPicker.show(
+            withTitle: "Ano",
+            rows: anos ,
+            initialSelection: 5,
+            doneBlock: { (picker, indexAno, str) in
+                let meses = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+                ActionSheetStringPicker.show(
+                    withTitle: "Mês",
+                    rows:  meses,
+                    initialSelection: 0,
+                    doneBlock: { (picker, index, str) in
+                        self.getBoletos(opcao: 2, pAno: anos[indexAno], mes: meses[index])
+                    },
+                    cancel: { (picker) in },
+                    origin: self.viewPopUpFiltro)
+            },
+            cancel: { (picker) in },
+            origin: self.viewPopUpFiltro)
     }
     
     func setupTableView() {
@@ -59,33 +126,21 @@ class barcodeVC: UIViewController {
         self.tableView.dataSource = self
     }
     
-    func getPermisao(){
-        MAPPManager.getPermissao(success: { (network) in
-            let b = network.boleto?.toBool() ?? false
-            self.permiteDetalhe = b
-            self.setupButton()
-            self.hideLoader()
-        }) { (msg, status) in
-            self.hideLoader()
-            self.showErrorAlert(message: msg)
+    func getBoletos(opcao: Int = 3, pAno: Int = 0, mes: Int = 0){
+        let year = Calendar.current.component(.year, from: Date())
+        var ano = pAno
+        
+        if ano == 0{
+            ano = year
         }
-    }
-    
-    func setupButton(){
-        if !self.permiteDetalhe{
-            self.btnDetalhe.backgroundColor = .gray
-        }
-    }
-    
-    func getBoletos(){
         self.showLoader()
         var p: [String: Any] = [:]
         if let token = UserDefaults.standard.string(forKey: KEY_USER_TOKEN) {
             p["token"] = token
         }
-        p["opcao"] = 3
-        p["ano"] = 2022
-        p["mes"] = 3
+        p["opcao"] = opcao
+        p["ano"] = ano
+        p["mes"] = mes
         MAPPManager.getBoletos(params: p, success: { (network) in
             self.boletos = network.sdtBoleto ?? []
             self.hideLoader()
@@ -98,14 +153,18 @@ class barcodeVC: UIViewController {
     }
     
     func preencherBoleto(){
-        let boleto = self.boletos[0]
-        self.lblData1.text = boleto.vencimento?.dateToMonthYear()
-        self.lblData2.text = boleto.vencimento?.toDateBR()
+        let boleto = self.boletos.last
+        self.lblData1.text = boleto!.vencimento?.dateToMonthYear()
+        self.lblData2.text = boleto!.vencimento?.toDateBR()
+        self.lblValor.text = formatCurrency(value: Double((boleto?.valor)!), moeda: "R$")
     }
-
+    @IBAction func abrirFiltros(_ sender: Any) {
+        self.viewPopUpFiltro.isHidden = !self.viewPopUpFiltro.isHidden
+    }
+    
     @IBAction func verDetalhe(_ sender: Any) {
         let vc = boletoDetalheVC()
-        vc.boleto = self.boletos[0]
+        vc.boleto = self.boletos.last
         self.navigationController?.pushViewController(vc, animated: true)
     }
     
@@ -127,8 +186,10 @@ extension barcodeVC: UITableViewDelegate, UITableViewDataSource {
         return cell
     }
     
-//    func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
-//        self.navigationController?.pushViewController(MedicalGuideDetailViewController(medicalGuide: self.viewModel.getMedicalGuide(index: indexPath.item) ?? MedicalGuideModel()), animated: true)
-//    }
+    func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+        let vc = boletoDetalheVC()
+        vc.boleto = self.boletos[indexPath.row]
+        self.navigationController?.pushViewController(vc, animated: true)
+    }
     
 }

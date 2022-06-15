@@ -51,6 +51,15 @@
 		EE80A25F2859239800CB4BD6 /* BoletosResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE80A25E2859239800CB4BD6 /* BoletosResponse.swift */; };
 		EE80A262285957FD00CB4BD6 /* boletoDetalheVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE80A260285957FD00CB4BD6 /* boletoDetalheVC.swift */; };
 		EE80A263285957FD00CB4BD6 /* boletoDetalheVC.xib in Resources */ = {isa = PBXBuildFile; fileRef = EE80A261285957FD00CB4BD6 /* boletoDetalheVC.xib */; };
+		EEA403F8285A102A00ECEAEF /* pesquiserCoop.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEA403F6285A102A00ECEAEF /* pesquiserCoop.swift */; };
+		EEA403F9285A102A00ECEAEF /* pesquiserCoop.xib in Resources */ = {isa = PBXBuildFile; fileRef = EEA403F7285A102A00ECEAEF /* pesquiserCoop.xib */; };
+		EEA403FB285A1A1E00ECEAEF /* ComboRsponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEA403FA285A1A1E00ECEAEF /* ComboRsponse.swift */; };
+		EEA403FE285A240E00ECEAEF /* ListaValoresCopVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEA403FC285A240E00ECEAEF /* ListaValoresCopVC.swift */; };
+		EEA403FF285A240E00ECEAEF /* ListaValoresCopVC.xib in Resources */ = {isa = PBXBuildFile; fileRef = EEA403FD285A240E00ECEAEF /* ListaValoresCopVC.xib */; };
+		EEA40403285A248800ECEAEF /* valorCopCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEA40401285A248800ECEAEF /* valorCopCell.swift */; };
+		EEA40404285A248800ECEAEF /* valorCopCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = EEA40402285A248800ECEAEF /* valorCopCell.xib */; };
+		EEA40408285A7FD600ECEAEF /* filtroValoresCopVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEA40406285A7FD600ECEAEF /* filtroValoresCopVC.swift */; };
+		EEA40409285A7FD600ECEAEF /* filtroValoresCopVC.xib in Resources */ = {isa = PBXBuildFile; fileRef = EEA40407285A7FD600ECEAEF /* filtroValoresCopVC.xib */; };
 		EFAFB63320B368F90079087E /* ExtensionCollectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EFAFB63220B368F90079087E /* ExtensionCollectionView.swift */; };
 		EFDD2884206D9C53007D0E11 /* Policlin-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = EFDD2883206D9C53007D0E11 /* Policlin-Info.plist */; };
 		FC08258E21D8F6EF0026C063 /* CreateAccountViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC08258C21D8F6EF0026C063 /* CreateAccountViewController.swift */; };
@@ -336,6 +345,15 @@
 		EE80A25E2859239800CB4BD6 /* BoletosResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BoletosResponse.swift; sourceTree = "<group>"; };
 		EE80A260285957FD00CB4BD6 /* boletoDetalheVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = boletoDetalheVC.swift; sourceTree = "<group>"; };
 		EE80A261285957FD00CB4BD6 /* boletoDetalheVC.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = boletoDetalheVC.xib; sourceTree = "<group>"; };
+		EEA403F6285A102A00ECEAEF /* pesquiserCoop.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = pesquiserCoop.swift; sourceTree = "<group>"; };
+		EEA403F7285A102A00ECEAEF /* pesquiserCoop.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = pesquiserCoop.xib; sourceTree = "<group>"; };
+		EEA403FA285A1A1E00ECEAEF /* ComboRsponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComboRsponse.swift; sourceTree = "<group>"; };
+		EEA403FC285A240E00ECEAEF /* ListaValoresCopVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListaValoresCopVC.swift; sourceTree = "<group>"; };
+		EEA403FD285A240E00ECEAEF /* ListaValoresCopVC.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = ListaValoresCopVC.xib; sourceTree = "<group>"; };
+		EEA40401285A248800ECEAEF /* valorCopCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = valorCopCell.swift; sourceTree = "<group>"; };
+		EEA40402285A248800ECEAEF /* valorCopCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = valorCopCell.xib; sourceTree = "<group>"; };
+		EEA40406285A7FD600ECEAEF /* filtroValoresCopVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = filtroValoresCopVC.swift; sourceTree = "<group>"; };
+		EEA40407285A7FD600ECEAEF /* filtroValoresCopVC.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = filtroValoresCopVC.xib; sourceTree = "<group>"; };
 		EFAFB63220B368F90079087E /* ExtensionCollectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExtensionCollectionView.swift; sourceTree = "<group>"; };
 		EFDD2883206D9C53007D0E11 /* Policlin-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Policlin-Info.plist"; sourceTree = "<group>"; };
 		EFDD2895206D9D23007D0E11 /* pt-BR */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "pt-BR"; path = "pt-BR.lproj/LaunchScreen.strings"; sourceTree = "<group>"; };
@@ -550,6 +568,8 @@
 		3E6622241FE7EB2600736C9B /* Views */ = {
 			isa = PBXGroup;
 			children = (
+				EEA40405285A7FB300ECEAEF /* valoresCoparticipacao */,
+				EEA403F5285A0FFB00ECEAEF /* Cooparticipacao */,
 				EE7AEB0F2857B0B100EB7C76 /* Barcode */,
 				FCBC680521ED6E24003EE493 /* ChangeData */,
 				FC1675B421ED326700D0E085 /* Profile */,
@@ -663,6 +683,7 @@
 				FCBC680321ED66F4003EE493 /* ProfileResponse.swift */,
 				FCBC4E642842DA4C009D2C9A /* CheckSessionResponse.swift */,
 				EE80A25E2859239800CB4BD6 /* BoletosResponse.swift */,
+				EEA403FA285A1A1E00ECEAEF /* ComboRsponse.swift */,
 			);
 			path = Response;
 			sourceTree = "<group>";
@@ -743,6 +764,36 @@
 				EE80A261285957FD00CB4BD6 /* boletoDetalheVC.xib */,
 			);
 			name = cell;
+			sourceTree = "<group>";
+		};
+		EEA403F5285A0FFB00ECEAEF /* Cooparticipacao */ = {
+			isa = PBXGroup;
+			children = (
+				EEA40400285A246A00ECEAEF /* Cell */,
+				EEA403F6285A102A00ECEAEF /* pesquiserCoop.swift */,
+				EEA403F7285A102A00ECEAEF /* pesquiserCoop.xib */,
+				EEA403FC285A240E00ECEAEF /* ListaValoresCopVC.swift */,
+				EEA403FD285A240E00ECEAEF /* ListaValoresCopVC.xib */,
+			);
+			path = Cooparticipacao;
+			sourceTree = "<group>";
+		};
+		EEA40400285A246A00ECEAEF /* Cell */ = {
+			isa = PBXGroup;
+			children = (
+				EEA40401285A248800ECEAEF /* valorCopCell.swift */,
+				EEA40402285A248800ECEAEF /* valorCopCell.xib */,
+			);
+			path = Cell;
+			sourceTree = "<group>";
+		};
+		EEA40405285A7FB300ECEAEF /* valoresCoparticipacao */ = {
+			isa = PBXGroup;
+			children = (
+				EEA40406285A7FD600ECEAEF /* filtroValoresCopVC.swift */,
+				EEA40407285A7FD600ECEAEF /* filtroValoresCopVC.xib */,
+			);
+			path = valoresCoparticipacao;
 			sourceTree = "<group>";
 		};
 		EFAFB63820B369720079087E /* Data */ = {
@@ -1131,21 +1182,25 @@
 				FCC7296821E9EFC3005A8894 /* QualificationLabelTableViewCell.xib in Resources */,
 				EFDD2884206D9C53007D0E11 /* Policlin-Info.plist in Resources */,
 				FC0825A721D9A4BE0026C063 /* BannerCollectionViewCell.xib in Resources */,
+				EEA40404285A248800ECEAEF /* valorCopCell.xib in Resources */,
 				FC91C26621E8195E00F05125 /* FavoriteTableViewCell.xib in Resources */,
 				FC0C6DE821E5509A007D2671 /* ImageCollectionViewCell.xib in Resources */,
 				FC16D11221EA7A7D007943DD /* PreferencesViewController.xib in Resources */,
 				FC0B028C21DBAD3A00AFEBB9 /* QualificationCollectionViewCell.xib in Resources */,
 				FCC7296C21E9F23B005A8894 /* ImageDescTableViewCell.xib in Resources */,
+				EEA40409285A7FD600ECEAEF /* filtroValoresCopVC.xib in Resources */,
 				EE80A25C28591AFD00CB4BD6 /* boletosCell.xib in Resources */,
 				FC17C88F21E7F8F10026A401 /* MapViewController.xib in Resources */,
 				FC1675B321ED2EDF00D0E085 /* PoliclinUnitsViewController.xib in Resources */,
 				FCF9F2AD21DD4B96002588F6 /* Assets.xcassets in Resources */,
 				BEB1E595207FBF880090D3C4 /* BaseModalViewController.xib in Resources */,
+				EEA403F9285A102A00ECEAEF /* pesquiserCoop.xib in Resources */,
 				FC16D12121EACA55007943DD /* SelectLabelCollectionViewCell.xib in Resources */,
 				3E8BB3572012507B00E05464 /* LoginViewController.xib in Resources */,
 				3E8BB35A2012507B00E05464 /* LaunchScreen.storyboard in Resources */,
 				FC9828B321E6C203006B4636 /* InformationTableViewCell.xib in Resources */,
 				FC0CB813284CDF5B00B4DAEF /* Policlin-DEV-Info.plist in Resources */,
+				EEA403FF285A240E00ECEAEF /* ListaValoresCopVC.xib in Resources */,
 				FC16D12821EAD62D007943DD /* HealthInsuranceViewController.xib in Resources */,
 				FC73F18221DEABF600803B84 /* SideMenuViewController.xib in Resources */,
 				FC0F895621EC004800045ACD /* MedicalGuidePhotoTableViewCell.xib in Resources */,
@@ -1376,9 +1431,11 @@
 				FC91C26521E8195E00F05125 /* FavoriteTableViewCell.swift in Sources */,
 				FC73F18121DEABF600803B84 /* SideMenuViewController.swift in Sources */,
 				FC0B028021DAB54400AFEBB9 /* MedicalGuideViewController.swift in Sources */,
+				EEA40408285A7FD600ECEAEF /* filtroValoresCopVC.swift in Sources */,
 				FC1675B821ED327D00D0E085 /* ProfileViewController.swift in Sources */,
 				FC1770E221E6B782005E3DA9 /* MedicalGuideDetailViewController.swift in Sources */,
 				FC16D11821EAC5D4007943DD /* OwnNetworkViewModel.swift in Sources */,
+				EEA403FE285A240E00ECEAEF /* ListaValoresCopVC.swift in Sources */,
 				FC17C88D21E7F8F10026A401 /* MapViewController.swift in Sources */,
 				3E8BB3382012507B00E05464 /* HomeViewModel.swift in Sources */,
 				FC73F18421DEC97B00803B84 /* RecoverPasswordRequest.swift in Sources */,
@@ -1432,6 +1489,7 @@
 				FC16D11121EA7A7D007943DD /* PreferencesViewModel.swift in Sources */,
 				3E8BB3492012507B00E05464 /* AppDelegate.swift in Sources */,
 				EE80A262285957FD00CB4BD6 /* boletoDetalheVC.swift in Sources */,
+				EEA403F8285A102A00ECEAEF /* pesquiserCoop.swift in Sources */,
 				3E8BB34A2012507B00E05464 /* ExtensionImageView.swift in Sources */,
 				3E8BB34C2012507B00E05464 /* ExtensionString.swift in Sources */,
 				FC1675B221ED2EDF00D0E085 /* PoliclinUnitsViewModel.swift in Sources */,
@@ -1445,9 +1503,11 @@
 				FC91C26021E8168100F05125 /* FavoritesViewModel.swift in Sources */,
 				FC6792F721E18640006B85D7 /* MedicalGuideFilterResponse.swift in Sources */,
 				FC0B028921DBAD3A00AFEBB9 /* QualificationSelectCollectionViewCell.swift in Sources */,
+				EEA40403285A248800ECEAEF /* valorCopCell.swift in Sources */,
 				FC9828B221E6C203006B4636 /* InformationTableViewCell.swift in Sources */,
 				3E8BB34F2012507B00E05464 /* ExtensionViewController.swift in Sources */,
 				FC16D11721EAC5D4007943DD /* OwnNetworkViewController.swift in Sources */,
+				EEA403FB285A1A1E00ECEAEF /* ComboRsponse.swift in Sources */,
 				FC16D11021EA7A7D007943DD /* PreferencesViewController.swift in Sources */,
 				FC1675B921ED327D00D0E085 /* ProfileViewModel.swift in Sources */,
 				FC0B027A21DA931000AFEBB9 /* CheckboxButton.swift in Sources */,

@@ -39,9 +39,16 @@ class boletoDetalheVC: UIViewController {
         self.viewArredondar.layer.cornerRadius = 8
         
         self.lblData.text = self.boleto?.vencimento?.dateToMonthYear()
-        self.lblValor.text = "Valor"
+        
+        self.lblValor.text = formatCurrency(value: Double((boleto?.valor)!), moeda: "R$")
         self.lblVencimento.text = "Vencimento \(self.boleto?.vencimento?.toDateBR() ?? "")"
+        
         self.lblLinhaDIgitavel.text = self.boleto?.linhaDigitavel
+        if ((self.boleto?.linhaDigitavel?.isEmpty) != nil){
+            self.lblLinhaDIgitavel.text = self.boleto?.informacoes
+            self.btnCopiar.isHidden = true
+            self.btnPdf.isHidden = true
+        }
     }
 
     @IBAction func copiarCodigo(_ sender: Any) {

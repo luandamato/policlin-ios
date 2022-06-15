@@ -53,3 +53,5 @@ let POST_VALIDA_BENEFICIARIO = "/MAPP_ValidaBeneficiario"
 
 let GET_BOLETOS = "/apiBoletos"
 let GET_PERMISSAO = "/apiAcessoBotoes"
+let GET_COMBOS = "/APIValoresCopartCombos"
+let GET_VALORES_COPARTICIPACAO = "/apiValoresCopart"

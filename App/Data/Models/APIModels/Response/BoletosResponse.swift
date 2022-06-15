@@ -14,6 +14,7 @@ class BoletosResponse: CataoModel {
     var informacoes: String?
     var linhaDigitavel: String?
     var link: String?
+    var valor: String?
 }
 
 
