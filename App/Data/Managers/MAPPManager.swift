@@ -253,7 +253,7 @@ class MAPPManager: APIManager {
     }
     
     static func getExtratoCoparticipacao(params: [String: Any]?, success: ((ListaExtratoCopart) -> Void)?, error: ((String, Int) -> Void)? ){
-        postToAPIService(baseURL: "http://policlinsaude.com.br/apiapp_prot/rest", service: "apiExtratoCoparticipacao", params: params, success: { (response) in
+        postToAPIService(baseURL: "http://policlinsaude.com.br/apiapp_prot/rest", service: "/apiExtratoCoparticipacao", params: params, success: { (response) in
             success?(ListaExtratoCopart(json: response))
         }) { (err, statusCode) in
             error?(err, statusCode)

@@ -102,21 +102,21 @@
                                                 <constraint firstAttribute="height" constant="128" id="wN0-Xt-AUV"/>
                                             </constraints>
                                         </stackView>
-                                        <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" spacing="20" translatesAutoresizingMaskIntoConstraints="NO" id="Mt6-cG-yRH">
+                                        <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" spacing="50" translatesAutoresizingMaskIntoConstraints="NO" id="Mt6-cG-yRH">
                                             <rect key="frame" x="0.0" y="290" width="365" height="128"/>
                                             <subviews>
                                                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="LCe-yO-lVg">
-                                                    <rect key="frame" x="0.0" y="0.0" width="172.5" height="128"/>
+                                                    <rect key="frame" x="0.0" y="0.0" width="157.5" height="128"/>
                                                     <subviews>
                                                         <imageView contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="clock" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="Ul6-bP-PLR">
-                                                            <rect key="frame" x="56.5" y="34.5" width="60" height="59"/>
+                                                            <rect key="frame" x="49" y="34.5" width="60" height="59"/>
                                                             <constraints>
                                                                 <constraint firstAttribute="height" constant="60" id="18J-ZC-EDI"/>
                                                                 <constraint firstAttribute="width" constant="60" id="bVE-Jj-JXx"/>
                                                             </constraints>
                                                         </imageView>
                                                         <view hidden="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="MlA-r9-EEl">
-                                                            <rect key="frame" x="10" y="10" width="152.5" height="108"/>
+                                                            <rect key="frame" x="10" y="10" width="137.5" height="108"/>
                                                             <color key="backgroundColor" red="0.0" green="0.0" blue="0.0" alpha="0.52551441318941428" colorSpace="custom" customColorSpace="calibratedRGB"/>
                                                         </view>
                                                     </subviews>
@@ -131,7 +131,7 @@
                                                     </constraints>
                                                 </view>
                                                 <imageView contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="clock" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="aSg-Qb-D3H">
-                                                    <rect key="frame" x="192.5" y="0.5" width="172.5" height="127"/>
+                                                    <rect key="frame" x="207.5" y="0.5" width="157.5" height="127"/>
                                                 </imageView>
                                             </subviews>
                                             <constraints>
@@ -140,21 +140,21 @@
                                                 <constraint firstAttribute="height" constant="128" id="ZW5-By-MvP"/>
                                             </constraints>
                                         </stackView>
-                                        <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" spacing="20" translatesAutoresizingMaskIntoConstraints="NO" id="c9c-QO-x7Y">
+                                        <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" spacing="50" translatesAutoresizingMaskIntoConstraints="NO" id="c9c-QO-x7Y">
                                             <rect key="frame" x="0.0" y="435" width="365" height="128"/>
                                             <subviews>
                                                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Qd1-HJ-Gyg">
-                                                    <rect key="frame" x="0.0" y="0.0" width="172.5" height="128"/>
+                                                    <rect key="frame" x="0.0" y="0.0" width="157.5" height="128"/>
                                                     <subviews>
                                                         <imageView contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="clock" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="Orb-kZ-r61">
-                                                            <rect key="frame" x="56.5" y="34.5" width="60" height="59"/>
+                                                            <rect key="frame" x="49" y="34.5" width="60" height="59"/>
                                                             <constraints>
                                                                 <constraint firstAttribute="width" constant="60" id="iwF-dT-uHI"/>
                                                                 <constraint firstAttribute="height" constant="60" id="tJD-PA-Wcz"/>
                                                             </constraints>
                                                         </imageView>
                                                         <view hidden="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="uZ2-ie-8CI">
-                                                            <rect key="frame" x="10" y="10" width="152.5" height="108"/>
+                                                            <rect key="frame" x="10" y="10" width="137.5" height="108"/>
                                                             <color key="backgroundColor" red="0.0" green="0.0" blue="0.0" alpha="0.52551441320000003" colorSpace="custom" customColorSpace="calibratedRGB"/>
                                                         </view>
                                                     </subviews>
@@ -169,7 +169,7 @@
                                                     </constraints>
                                                 </view>
                                                 <imageView contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="clock" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="zka-wv-j9j">
-                                                    <rect key="frame" x="192.5" y="0.5" width="172.5" height="127"/>
+                                                    <rect key="frame" x="207.5" y="0.5" width="157.5" height="127"/>
                                                 </imageView>
                                             </subviews>
                                             <constraints>

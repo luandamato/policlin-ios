@@ -36,7 +36,7 @@ class filtroValoresCopVC: UIViewController {
             initialSelection: 5,
             doneBlock: { (picker, index, str) in
                     self.ano = anos[index]
-                    self.lblMes.text = str as? String
+                    self.lblAno.text = "\(str!)"
             },
             cancel: { (picker) in },
             origin: sender)
@@ -50,7 +50,7 @@ class filtroValoresCopVC: UIViewController {
             initialSelection: 0,
             doneBlock: { (picker, index, str) in
                 self.mes = meses[index]
-                self.lblMes.text = str as? String
+                self.lblMes.text = "\(str!)"
             },
             cancel: { (picker) in },
             origin: sender)
