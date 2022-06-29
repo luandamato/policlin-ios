@@ -32,13 +32,9 @@ class boletoDetalheVC: UIViewController {
     }
     
     func setup(){
-        self.viewBorda.layer.borderColor = Colors.hexStringToUIColor(hex: "#999494").cgColor
-        self.viewBorda.layer.cornerRadius = 1
-        self.viewBorda.layer.borderWidth = 1
+        self.viewBorda.layer.cornerRadius = 8
         
         self.viewArredondar.layer.cornerRadius = 8
-        
-        self.lblData.text = self.boleto?.vencimento?.dateToMonthYear()
         
         self.lblValor.text = formatCurrency(value: Double((boleto?.valor)!), moeda: "R$")
         self.lblVencimento.text = "Vencimento \(self.boleto?.vencimento?.toDateBR() ?? "")"
@@ -53,6 +49,8 @@ class boletoDetalheVC: UIViewController {
 
     @IBAction func copiarCodigo(_ sender: Any) {
         UIPasteboard.general.string = self.lblLinhaDIgitavel.text
+        self.btnCopiar.setTitle("Código Copiado", for: .normal)
+        self.btnCopiar.backgroundColor = Colors.hexStringToUIColor(hex: "#31C719")
     }
     
     @IBAction func verPdf(_ sender: Any) {

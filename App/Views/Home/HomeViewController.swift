@@ -41,7 +41,7 @@ class HomeViewController: LGSideMenuController {
     func verificaBoleto(){
         MAPPManager.getPermissao(success: { (network) in
             let permite = network.boleto?.toBool() ?? false
-            self.viewBlockBoleto.isHidden = permite
+            //self.viewBlockBoleto.isHidden = permite
             self.hideLoader()
         }) { (msg, status) in
             self.hideLoader()

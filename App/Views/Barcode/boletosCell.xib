@@ -12,16 +12,16 @@
         <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
         <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
         <tableViewCell contentMode="scaleToFill" selectionStyle="default" indentationWidth="10" id="KGk-i7-Jjw" customClass="boletosCell" customModule="Policlin" customModuleProvider="target">
-            <rect key="frame" x="0.0" y="0.0" width="320" height="68"/>
+            <rect key="frame" x="0.0" y="0.0" width="320" height="85"/>
             <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
             <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="KGk-i7-Jjw" id="H2p-sc-9uM">
-                <rect key="frame" x="0.0" y="0.0" width="320" height="68"/>
+                <rect key="frame" x="0.0" y="0.0" width="320" height="85"/>
                 <autoresizingMask key="autoresizingMask"/>
                 <subviews>
                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="w6m-aK-h6S">
-                        <rect key="frame" x="20" y="0.0" width="280" height="65"/>
+                        <rect key="frame" x="20" y="10" width="280" height="65"/>
                         <subviews>
-                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="Check Document" translatesAutoresizingMaskIntoConstraints="NO" id="CpZ-GV-oHq">
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="ic_boleto" translatesAutoresizingMaskIntoConstraints="NO" id="CpZ-GV-oHq">
                                 <rect key="frame" x="0.0" y="15" width="40" height="35"/>
                                 <constraints>
                                     <constraint firstAttribute="width" constant="40" id="XRq-1c-eO0"/>
@@ -29,22 +29,15 @@
                             </imageView>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="05/2022" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="mBw-DT-6ys">
                                 <rect key="frame" x="50" y="10" width="220" height="15"/>
-                                <fontDescription key="fontDescription" type="boldSystem" pointSize="15"/>
-                                <color key="textColor" red="0.94901960784313721" green="0.24705882352941178" blue="0.24705882352941178" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="13"/>
+                                <color key="textColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 <nil key="highlightedColor"/>
                             </label>
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="LXK-1j-2le">
                                 <rect key="frame" x="50" y="35" width="100" height="20"/>
                                 <subviews>
-                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="Vector" translatesAutoresizingMaskIntoConstraints="NO" id="Gix-Fu-T3S">
-                                        <rect key="frame" x="5" y="3" width="15" height="15"/>
-                                        <constraints>
-                                            <constraint firstAttribute="width" constant="15" id="EaL-fv-GTc"/>
-                                            <constraint firstAttribute="height" constant="15" id="nCo-OD-hsQ"/>
-                                        </constraints>
-                                    </imageView>
-                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="VER DETLAHE" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="7Dp-Wr-KeF">
-                                        <rect key="frame" x="25" y="5" width="70" height="10"/>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="VER DETLAHE" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="7Dp-Wr-KeF">
+                                        <rect key="frame" x="10" y="5" width="80" height="10"/>
                                         <fontDescription key="fontDescription" type="boldSystem" pointSize="9"/>
                                         <color key="textColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
                                         <nil key="highlightedColor"/>
@@ -52,26 +45,23 @@
                                 </subviews>
                                 <color key="backgroundColor" red="0.98039215686274506" green="0.058823529411764705" blue="0.054901960784313725" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
                                 <constraints>
-                                    <constraint firstItem="Gix-Fu-T3S" firstAttribute="top" secondItem="LXK-1j-2le" secondAttribute="top" constant="3" id="CUi-GU-VYy"/>
                                     <constraint firstAttribute="width" constant="100" id="Phc-Ap-XqB"/>
-                                    <constraint firstAttribute="bottom" secondItem="Gix-Fu-T3S" secondAttribute="bottom" constant="2" id="QPM-Kv-WUy"/>
-                                    <constraint firstAttribute="trailing" secondItem="7Dp-Wr-KeF" secondAttribute="trailing" constant="5" id="R7S-IC-o2F"/>
+                                    <constraint firstAttribute="trailing" secondItem="7Dp-Wr-KeF" secondAttribute="trailing" constant="10" id="R7S-IC-o2F"/>
+                                    <constraint firstItem="7Dp-Wr-KeF" firstAttribute="leading" secondItem="LXK-1j-2le" secondAttribute="leading" constant="10" id="dw4-4a-hWW"/>
                                     <constraint firstItem="7Dp-Wr-KeF" firstAttribute="top" secondItem="LXK-1j-2le" secondAttribute="top" constant="5" id="j4o-iW-Ma9"/>
                                     <constraint firstAttribute="bottom" secondItem="7Dp-Wr-KeF" secondAttribute="bottom" constant="5" id="lDc-O2-clG"/>
-                                    <constraint firstItem="7Dp-Wr-KeF" firstAttribute="leading" secondItem="Gix-Fu-T3S" secondAttribute="trailing" constant="5" id="qq3-V2-8ie"/>
-                                    <constraint firstItem="Gix-Fu-T3S" firstAttribute="leading" secondItem="LXK-1j-2le" secondAttribute="leading" constant="5" id="vTE-6x-FWy"/>
                                     <constraint firstAttribute="height" constant="20" id="w70-gK-7XR"/>
                                 </constraints>
                             </view>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="R$ 241,61" textAlignment="right" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Jm6-LT-84Y">
-                                <rect key="frame" x="160" y="35.5" width="100" height="19.5"/>
-                                <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="16"/>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="0000" textAlignment="right" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Jm6-LT-84Y">
+                                <rect key="frame" x="160" y="23.5" width="100" height="18"/>
+                                <fontDescription key="fontDescription" type="system" weight="medium" pointSize="15"/>
                                 <color key="textColor" red="0.18431372549019609" green="0.52549019607843139" blue="0.18431372549019609" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
                                 <nil key="highlightedColor"/>
                             </label>
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="LXK-SI-q5d">
                                 <rect key="frame" x="0.0" y="64" width="280" height="1"/>
-                                <color key="backgroundColor" systemColor="opaqueSeparatorColor"/>
+                                <color key="backgroundColor" red="0.96862745098039216" green="0.96862745098039216" blue="0.96862745098039216" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
                                 <constraints>
                                     <constraint firstAttribute="height" constant="1" id="r7n-4Z-aNS"/>
                                 </constraints>
@@ -81,7 +71,6 @@
                         <constraints>
                             <constraint firstItem="LXK-1j-2le" firstAttribute="top" secondItem="mBw-DT-6ys" secondAttribute="bottom" constant="10" id="4ej-ua-son"/>
                             <constraint firstItem="LXK-SI-q5d" firstAttribute="leading" secondItem="w6m-aK-h6S" secondAttribute="leading" id="5SW-5Q-xbQ"/>
-                            <constraint firstAttribute="bottom" secondItem="Jm6-LT-84Y" secondAttribute="bottom" constant="10" id="5bL-of-BLv"/>
                             <constraint firstAttribute="trailing" secondItem="mBw-DT-6ys" secondAttribute="trailing" constant="10" id="BzC-cS-3e0"/>
                             <constraint firstAttribute="bottom" secondItem="CpZ-GV-oHq" secondAttribute="bottom" constant="15" id="DEC-G3-3as"/>
                             <constraint firstAttribute="bottom" secondItem="LXK-SI-q5d" secondAttribute="bottom" id="EnZ-F5-rHj"/>
@@ -94,14 +83,15 @@
                             <constraint firstItem="CpZ-GV-oHq" firstAttribute="top" secondItem="w6m-aK-h6S" secondAttribute="top" constant="15" id="cHw-yM-pfR"/>
                             <constraint firstAttribute="bottom" secondItem="LXK-1j-2le" secondAttribute="bottom" constant="10" id="mXY-V6-Q5R"/>
                             <constraint firstAttribute="trailing" secondItem="Jm6-LT-84Y" secondAttribute="trailing" constant="20" id="szQ-jx-Zwp"/>
+                            <constraint firstItem="Jm6-LT-84Y" firstAttribute="centerY" secondItem="w6m-aK-h6S" secondAttribute="centerY" id="tmY-tc-4jx"/>
                             <constraint firstItem="mBw-DT-6ys" firstAttribute="top" secondItem="w6m-aK-h6S" secondAttribute="top" constant="10" id="wy9-AG-19J"/>
                         </constraints>
                     </view>
                 </subviews>
                 <constraints>
-                    <constraint firstAttribute="bottom" secondItem="w6m-aK-h6S" secondAttribute="bottom" constant="3" id="7yT-Nn-6wT"/>
+                    <constraint firstAttribute="bottom" secondItem="w6m-aK-h6S" secondAttribute="bottom" constant="10" id="7yT-Nn-6wT"/>
                     <constraint firstAttribute="trailing" secondItem="w6m-aK-h6S" secondAttribute="trailing" constant="20" id="JoU-0Q-m24"/>
-                    <constraint firstItem="w6m-aK-h6S" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="top" id="MMW-Y8-BWk"/>
+                    <constraint firstItem="w6m-aK-h6S" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="top" constant="10" id="MMW-Y8-BWk"/>
                     <constraint firstItem="w6m-aK-h6S" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" constant="20" id="vUk-j5-ZfV"/>
                 </constraints>
             </tableViewCellContentView>
@@ -115,11 +105,7 @@
         </tableViewCell>
     </objects>
     <resources>
-        <image name="Check Document" width="96" height="96"/>
-        <image name="Vector" width="34" height="36"/>
-        <systemColor name="opaqueSeparatorColor">
-            <color red="0.77647058823529413" green="0.77647058823529413" blue="0.78431372549019607" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-        </systemColor>
+        <image name="ic_boleto" width="35" height="35"/>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </systemColor>

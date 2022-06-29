@@ -69,7 +69,7 @@ class SideMenuViewController: LGSideMenuController {
     
     @objc func didTapProfile() {
         self.verifyUserLoggedAlert {
-            self.hideLeftViewAnimated(nil)
+            self.hideLeftViewAnimated(sender: nil)
             let nav = ((UIApplication.shared.windows.first?.rootViewController as? LGSideMenuController)?.rootViewController as? UINavigationController)
             nav?.pushViewController(ProfileViewController(), animated: true)
         }
@@ -77,26 +77,26 @@ class SideMenuViewController: LGSideMenuController {
     
     @objc func didTapPreferences() {
         self.verifyUserLoggedAlert {
-            self.hideLeftViewAnimated(nil)
+            self.hideLeftViewAnimated(sender: nil)
             let nav = ((UIApplication.shared.windows.first?.rootViewController as? LGSideMenuController)?.rootViewController as? UINavigationController)
             nav?.pushViewController(PreferencesViewController(), animated: true)
         }
     }
     
     @objc func didTapInformations() {
-        self.hideLeftViewAnimated(nil)
+        self.hideLeftViewAnimated(sender: nil)
         let nav = ((UIApplication.shared.windows.first?.rootViewController as? LGSideMenuController)?.rootViewController as? UINavigationController)
         nav?.pushViewController(InformationsViewController(), animated: true)
     }
     
     @objc func didTapUnits() {
-        self.hideLeftViewAnimated(nil)
+        self.hideLeftViewAnimated(sender: nil)
         let nav = ((UIApplication.shared.windows.first?.rootViewController as? LGSideMenuController)?.rootViewController as? UINavigationController)
         nav?.pushViewController(PoliclinUnitsViewController(), animated: true)
     }
     
     @objc func didTapLinks() {
-        self.hideLeftViewAnimated(nil)
+        self.hideLeftViewAnimated(sender: nil)
         let nav = ((UIApplication.shared.windows.first?.rootViewController as? LGSideMenuController)?.rootViewController as? UINavigationController)
         nav?.pushViewController(LinksViewController(), animated: true)
     }

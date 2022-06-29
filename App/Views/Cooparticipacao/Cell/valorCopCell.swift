@@ -25,7 +25,7 @@ class valorCopCell: UITableViewCell {
         self.lblCodigo.text = model.tussCod
         self.lblDescricao.text = "\(model.copartCod ?? "-") - \(model.copartDes ?? "-")"
         self.lblProcedimento.text = model.tussDes
-        self.lblValor.text = model.valor
+        self.lblValor.text = "R$ \(model.valor ?? "0,00")"
     }
     
     
@@ -33,7 +33,7 @@ class valorCopCell: UITableViewCell {
         self.lblCodigo.text = model.codigo
         self.lblDescricao.text = "\(model.copartCod ?? "-") - \(model.copartDes ?? "-")"
         self.lblProcedimento.text = model.descricao
-        self.lblValor.text = model.valor
+        self.lblValor.text = "R$ \(model.valor ?? "0,00")"
     }
 
     override func setSelected(_ selected: Bool, animated: Bool) {

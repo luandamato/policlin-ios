@@ -21,6 +21,10 @@ class ListaValoresCopVC: UIViewController, UITableViewDelegate, UITableViewDataS
         super.viewDidLoad()
         if pesquisa{
             self.title = "VALORES DE COPARTICIPAÇÃO"
+
+            var image = UIImage(named: "ic_nav_filtrar")
+            image = image?.withRenderingMode(.alwaysOriginal)
+            self.navigationItem.rightBarButtonItem = UIBarButtonItem(image: image, style:.plain, target: self, action: #selector(self.filtrar))
         }
         else{
             self.title = "EXTRATO FATOR COPARTICIPAÇÃO"
@@ -31,6 +35,10 @@ class ListaValoresCopVC: UIViewController, UITableViewDelegate, UITableViewDataS
         self.tableView.reloadData()
 
         // Do any additional setup after loading the view.
+    }
+    
+    @objc func filtrar(){
+        self.navigationController?.popViewController(animated: false)
     }
     
     func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {

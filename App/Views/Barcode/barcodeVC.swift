@@ -12,23 +12,15 @@ import ActionSheetPicker_3_0
 class barcodeVC: UIViewController {
 
     @IBOutlet weak var viewFiltro: UIView!
-    @IBOutlet weak var viewPopUpFiltro: UIView!
-    @IBOutlet weak var viewFiltroEmAberto: UIView!
-    @IBOutlet weak var viewFiltroAnoMes: UIView!
-    @IBOutlet weak var viewFiltroAno: UIView!
+    @IBOutlet weak var lblAnoMEs: UILabel!
+    @IBOutlet weak var lblAno: UILabel!
+    @IBOutlet weak var btnFiltrarAberto: CataoUIButton!
     
     
-    @IBOutlet weak var btnDetalhe: CataoUIButton!
-    @IBOutlet weak var viewArredondar0: UIView!
-    @IBOutlet weak var viewArredondar1: UIView!
-    @IBOutlet weak var viewArredondar2: UIView!
     
     @IBOutlet weak var viewArredondar3: UIView!
     @IBOutlet weak var tableView: UITableView!
     
-    @IBOutlet weak var lblData1: UILabel!
-    @IBOutlet weak var lblValor: UILabel!
-    @IBOutlet weak var lblData2: UILabel!
     
     
     private var boletos: [BoletosResponse] = []
@@ -43,36 +35,13 @@ class barcodeVC: UIViewController {
     }
     
     func setup(){
-        viewArredondar0.clipsToBounds = true
-        viewArredondar0.layer.cornerRadius = 20
-        
-        viewArredondar1.clipsToBounds = true
-        viewArredondar1.layer.cornerRadius = 5
-        
-        viewArredondar2.clipsToBounds = true
-        viewArredondar2.layer.cornerRadius = 5
     
         viewArredondar3.clipsToBounds = true
         viewArredondar3.layer.cornerRadius = 20
         
-        let copTap = UITapGestureRecognizer(target: self, action: #selector(filtrarAberto))
-        self.viewFiltroEmAberto.addGestureRecognizer(copTap)
-        
-        let copAno = UITapGestureRecognizer(target: self, action: #selector(filtrarAno))
-        self.viewFiltroAno.addGestureRecognizer(copAno)
-        
-        let copMes = UITapGestureRecognizer(target: self, action: #selector(filtrarAnoMes))
-        self.viewFiltroAnoMes.addGestureRecognizer(copMes)
-        
     }
     
-    @objc func filtrarAberto() {
-        self.viewPopUpFiltro.isHidden = true
-        self.getBoletos(opcao: 1)
-    }
-    
-    @objc func filtrarAno() {
-        self.viewPopUpFiltro.isHidden = true
+    @IBAction func filtrarAno(_ sender: Any) {
         let year = Calendar.current.component(.year, from: Date())
         var anos: [Int] = []
         
@@ -88,11 +57,10 @@ class barcodeVC: UIViewController {
                 self.getBoletos(opcao: 3, pAno: anos[index])
             },
             cancel: { (picker) in },
-            origin: self.viewPopUpFiltro)
+            origin: self.btnFiltrarAberto)
     }
     
-    @objc func filtrarAnoMes() {
-        self.viewPopUpFiltro.isHidden = true
+    @IBAction func filtrarAnoMes(_ sender: Any) {
         let year = Calendar.current.component(.year, from: Date())
         var anos: [Int] = []
         
@@ -114,10 +82,14 @@ class barcodeVC: UIViewController {
                         self.getBoletos(opcao: 2, pAno: anos[indexAno], mes: meses[index])
                     },
                     cancel: { (picker) in },
-                    origin: self.viewPopUpFiltro)
+                    origin: self.btnFiltrarAberto)
             },
             cancel: { (picker) in },
-            origin: self.viewPopUpFiltro)
+            origin: self.btnFiltrarAberto)
+    }
+    
+    @IBAction func filtrarAberto(_ sender: Any) {
+        self.getBoletos(opcao: 1)
     }
     
     func setupTableView() {
@@ -144,29 +116,14 @@ class barcodeVC: UIViewController {
         MAPPManager.getBoletos(params: p, success: { (network) in
             self.boletos = network.sdtBoleto ?? []
             self.hideLoader()
-            self.preencherBoleto()
             self.tableView.reloadData()
         }) { (msg, status) in
             self.hideLoader()
             self.showErrorAlert(message: msg)
         }
     }
+
     
-    func preencherBoleto(){
-        let boleto = self.boletos.last
-        self.lblData1.text = boleto!.vencimento?.dateToMonthYear()
-        self.lblData2.text = boleto!.vencimento?.toDateBR()
-        self.lblValor.text = formatCurrency(value: Double((boleto?.valor)!), moeda: "R$")
-    }
-    @IBAction func abrirFiltros(_ sender: Any) {
-        self.viewPopUpFiltro.isHidden = !self.viewPopUpFiltro.isHidden
-    }
-    
-    @IBAction func verDetalhe(_ sender: Any) {
-        let vc = boletoDetalheVC()
-        vc.boleto = self.boletos.last
-        self.navigationController?.pushViewController(vc, animated: true)
-    }
     
 }
 extension barcodeVC: UITableViewDelegate, UITableViewDataSource {

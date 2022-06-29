@@ -23,10 +23,19 @@ class boletosCell: UITableViewCell {
     
     func setup(boleto: BoletosResponse){
         arredondar0.clipsToBounds = true
-        arredondar0.layer.cornerRadius = 10
+        arredondar0.layer.cornerRadius = 4
         
         self.lblData.text = boleto.vencimento?.dateToMonthYear()
         self.lblBalor.text = formatCurrency(value: Double((boleto.valor)!), moeda: "R$")
+        
+        if boleto.linhaDigitavel?.isEmpty ?? true{
+            self.lblBalor.textColor = Colors.hexStringToUIColor(hex: "#31C719")
+            self.arredondar0.layer.backgroundColor = Colors.hexStringToUIColor(hex: "#31C719").cgColor
+        }
+        else{
+            self.lblBalor.textColor = Colors.hexStringToUIColor(hex: "#FB9E14")
+            self.arredondar0.layer.backgroundColor = Colors.hexStringToUIColor(hex: "#FB9E14").cgColor
+        }
     }
 
     override func setSelected(_ selected: Bool, animated: Bool) {
