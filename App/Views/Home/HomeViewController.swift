@@ -285,6 +285,18 @@ extension HomeViewController: UICollectionViewDataSource, UICollectionViewDelega
 }
 
 extension HomeViewController: LGSideMenuDelegate {
+    func didTransformRootView(sideMenuController: LGSideMenuController, percentage: CGFloat) {
+        print("didTransformRootView")
+    }
+    
+    func didTransformLeftView(sideMenuController: LGSideMenuController, percentage: CGFloat) {
+        print("didTransformLeftView")
+    }
+    
+    func didTransformRightView(sideMenuController: LGSideMenuController, percentage: CGFloat) {
+        print("didTransformRightView")
+    }
+    
     func didHideLeftView(_ leftView: UIView, sideMenuController: LGSideMenuController) {
         checkUserLogged()
     }
