@@ -54,6 +54,8 @@ class HomeViewController: LGSideMenuController {
         setupNavigation(disappear: false)
         checkUserLogged()
         (UIApplication.shared.windows.first?.rootViewController as? LGSideMenuController)?.isLeftViewSwipeGestureEnabled = true
+        (UIApplication.shared.windows.first?.rootViewController as?
+         LGSideMenuController)?.delegate = self
     }
     
     override func viewWillDisappear(_ animated: Bool) {
@@ -280,4 +282,10 @@ extension HomeViewController: UICollectionViewDataSource, UICollectionViewDelega
         }
     }
     
+}
+
+extension HomeViewController: LGSideMenuDelegate {
+    func didHideLeftView(_ leftView: UIView, sideMenuController: LGSideMenuController) {
+        checkUserLogged()
+    }
 }
