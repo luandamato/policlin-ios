@@ -28,7 +28,8 @@ class boletosCell: UITableViewCell {
         self.lblData.text = boleto.vencimento?.dateToMonthYear()
         self.lblBalor.text = formatCurrency(value: Double((boleto.valor)!), moeda: "R$")
         
-        if boleto.linhaDigitavel?.isEmpty ?? true{
+        //if boleto.linhaDigitavel?.isEmpty ?? true{
+        if !(boleto.informacoes?.contains("aberto") ?? true){
             self.lblBalor.textColor = Colors.hexStringToUIColor(hex: "#31C719")
             self.arredondar0.layer.backgroundColor = Colors.hexStringToUIColor(hex: "#31C719").cgColor
         }

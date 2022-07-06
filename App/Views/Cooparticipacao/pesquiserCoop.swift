@@ -56,7 +56,12 @@ class pesquiserCoop: UIViewController {
     
     func getCombo(combo: Int){
         self.showLoader()
-        let p: [String: Any] = ["combo": combo]
+        
+        var p: [String: Any] = [:]
+        if let token = UserDefaults.standard.string(forKey: KEY_USER_TOKEN) {
+            p["token"] = token
+        }
+        p["combo"] = combo
         
         MAPPManager.getCombos(params: p, success: { (network) in
             if combo == 1{

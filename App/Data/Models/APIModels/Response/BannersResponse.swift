@@ -17,3 +17,13 @@ class Banner: CataoModel {
     var imagem: String?
     var url: String?
 }
+
+class CellHome{
+    var id: Int?
+    var imagem: String?
+    
+    init(id: Int, img: String){
+        self.id = id
+        self.imagem = img
+    }
+}

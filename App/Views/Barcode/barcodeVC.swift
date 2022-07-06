@@ -54,6 +54,8 @@ class barcodeVC: UIViewController {
             rows: anos ,
             initialSelection: 5,
             doneBlock: { (picker, index, str) in
+                self.lblAno.text = "\(anos[index])"
+                self.lblAnoMEs.text = "Ano/Mês"
                 self.getBoletos(opcao: 3, pAno: anos[index])
             },
             cancel: { (picker) in },
@@ -79,6 +81,8 @@ class barcodeVC: UIViewController {
                     rows:  meses,
                     initialSelection: 0,
                     doneBlock: { (picker, index, str) in
+                        self.lblAnoMEs.text = "\(meses[index])/\(anos[indexAno])"
+                        self.lblAno.text = "Ano"
                         self.getBoletos(opcao: 2, pAno: anos[indexAno], mes: meses[index])
                     },
                     cancel: { (picker) in },
@@ -89,7 +93,9 @@ class barcodeVC: UIViewController {
     }
     
     @IBAction func filtrarAberto(_ sender: Any) {
-        self.getBoletos(opcao: 1)
+        self.getBoletos()
+        self.lblAno.text = "Ano"
+        self.lblAnoMEs.text = "Ano/Mês"
     }
     
     func setupTableView() {
@@ -98,7 +104,7 @@ class barcodeVC: UIViewController {
         self.tableView.dataSource = self
     }
     
-    func getBoletos(opcao: Int = 3, pAno: Int = 0, mes: Int = 0){
+    func getBoletos(opcao: Int = 1, pAno: Int = 0, mes: Int = 0){
         let year = Calendar.current.component(.year, from: Date())
         var ano = pAno
         

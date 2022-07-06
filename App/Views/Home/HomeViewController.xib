@@ -5,6 +5,7 @@
         <deployment identifier="iOS"/>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="20020"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <objects>
@@ -12,14 +13,8 @@
             <connections>
                 <outlet property="bannersCollectionView" destination="dsH-ed-ycl" id="svZ-EP-mF7"/>
                 <outlet property="bannersPageControl" destination="lQ7-up-R7E" id="n78-zV-FI7"/>
-                <outlet property="barcode" destination="hDX-56-xJ5" id="3kQ-lO-F1P"/>
-                <outlet property="coparticipacao" destination="Jvu-6L-11g" id="7ke-wv-Z8W"/>
-                <outlet property="extratoCop" destination="ii4-Yk-0IY" id="Pav-t0-qkQ"/>
-                <outlet property="favoritesImageView" destination="asz-ek-RHG" id="O0h-FT-s5h"/>
-                <outlet property="healthInsuranceImageView" destination="hGm-4P-oey" id="TUC-iu-g2n"/>
+                <outlet property="collection" destination="jKp-aI-bg5" id="nxH-TO-azr"/>
                 <outlet property="loaderBanners" destination="TkA-ZI-ifk" id="c3t-8m-dWC"/>
-                <outlet property="medicalGuideImageView" destination="ewG-G6-LDp" id="amF-nl-nfN"/>
-                <outlet property="ownNetworkImageView" destination="Zew-2j-DdY" id="exy-sB-xis"/>
                 <outlet property="userInfosLabel" destination="moB-c3-2gc" id="UUm-yS-sfO"/>
                 <outlet property="view" destination="i5M-Pr-FkT" id="sfx-zR-JGt"/>
             </connections>
@@ -70,80 +65,32 @@
                         <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="GIE-ye-sJT">
                             <rect key="frame" x="0.0" y="0.0" width="375" height="447"/>
                             <subviews>
-                                <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" spacing="17" translatesAutoresizingMaskIntoConstraints="NO" id="oRC-qs-BaI">
-                                    <rect key="frame" x="5" y="20" width="365" height="619"/>
-                                    <subviews>
-                                        <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" spacing="20" translatesAutoresizingMaskIntoConstraints="NO" id="kJO-sV-vTX">
-                                            <rect key="frame" x="0.0" y="0.0" width="365" height="128"/>
-                                            <subviews>
-                                                <imageView contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="medical_guide" translatesAutoresizingMaskIntoConstraints="NO" id="ewG-G6-LDp">
-                                                    <rect key="frame" x="0.0" y="0.0" width="172.5" height="128"/>
-                                                </imageView>
-                                                <imageView contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="own_network" translatesAutoresizingMaskIntoConstraints="NO" id="Zew-2j-DdY">
-                                                    <rect key="frame" x="192.5" y="0.0" width="172.5" height="128"/>
-                                                </imageView>
-                                            </subviews>
-                                            <constraints>
-                                                <constraint firstAttribute="height" constant="128" id="b5G-MR-X7J"/>
-                                            </constraints>
-                                        </stackView>
-                                        <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" spacing="20" translatesAutoresizingMaskIntoConstraints="NO" id="TPZ-W2-5Yu">
-                                            <rect key="frame" x="0.0" y="145" width="365" height="128"/>
-                                            <subviews>
-                                                <imageView contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="favorites" translatesAutoresizingMaskIntoConstraints="NO" id="asz-ek-RHG">
-                                                    <rect key="frame" x="0.0" y="0.0" width="172.5" height="128"/>
-                                                </imageView>
-                                                <imageView contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="health_insurance" translatesAutoresizingMaskIntoConstraints="NO" id="hGm-4P-oey">
-                                                    <rect key="frame" x="192.5" y="0.0" width="172.5" height="128"/>
-                                                </imageView>
-                                            </subviews>
-                                            <constraints>
-                                                <constraint firstAttribute="height" constant="128" id="wN0-Xt-AUV"/>
-                                            </constraints>
-                                        </stackView>
-                                        <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" spacing="20" translatesAutoresizingMaskIntoConstraints="NO" id="Eiq-du-Uoa">
-                                            <rect key="frame" x="0.0" y="290" width="365" height="128"/>
-                                            <subviews>
-                                                <imageView contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="home_boleto" translatesAutoresizingMaskIntoConstraints="NO" id="hDX-56-xJ5">
-                                                    <rect key="frame" x="0.0" y="0.0" width="172.5" height="128"/>
-                                                </imageView>
-                                                <imageView contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="pesquisa_valores_home" translatesAutoresizingMaskIntoConstraints="NO" id="Jvu-6L-11g">
-                                                    <rect key="frame" x="192.5" y="0.0" width="172.5" height="128"/>
-                                                </imageView>
-                                            </subviews>
-                                            <constraints>
-                                                <constraint firstAttribute="height" constant="128" id="Cqr-as-Byh"/>
-                                            </constraints>
-                                        </stackView>
-                                        <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" spacing="20" translatesAutoresizingMaskIntoConstraints="NO" id="J19-sx-xg6">
-                                            <rect key="frame" x="0.0" y="435" width="365" height="128"/>
-                                            <subviews>
-                                                <imageView contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="extrato_home" translatesAutoresizingMaskIntoConstraints="NO" id="ii4-Yk-0IY">
-                                                    <rect key="frame" x="0.0" y="0.0" width="172.5" height="128"/>
-                                                </imageView>
-                                                <imageView contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="autorizador_home" translatesAutoresizingMaskIntoConstraints="NO" id="toC-2Q-rWs">
-                                                    <rect key="frame" x="192.5" y="0.0" width="172.5" height="128"/>
-                                                </imageView>
-                                            </subviews>
-                                            <constraints>
-                                                <constraint firstAttribute="height" constant="128" id="98s-nd-ZrG"/>
-                                            </constraints>
-                                        </stackView>
-                                        <imageView userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="tarja" translatesAutoresizingMaskIntoConstraints="NO" id="xpI-rL-fbp">
-                                            <rect key="frame" x="122.5" y="580" width="120" height="39"/>
-                                            <constraints>
-                                                <constraint firstAttribute="height" constant="39" id="8RZ-r5-Eis"/>
-                                                <constraint firstAttribute="width" constant="120" id="wCg-GY-Xek"/>
-                                            </constraints>
-                                        </imageView>
-                                    </subviews>
-                                </stackView>
+                                <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" dataMode="none" translatesAutoresizingMaskIntoConstraints="NO" id="jKp-aI-bg5">
+                                    <rect key="frame" x="0.0" y="5" width="375" height="378"/>
+                                    <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                    <collectionViewFlowLayout key="collectionViewLayout" minimumLineSpacing="10" minimumInteritemSpacing="10" id="679-dS-rJ4">
+                                        <size key="itemSize" width="128" height="128"/>
+                                        <size key="headerReferenceSize" width="0.0" height="0.0"/>
+                                        <size key="footerReferenceSize" width="0.0" height="0.0"/>
+                                        <inset key="sectionInset" minX="10" minY="10" maxX="10" maxY="10"/>
+                                    </collectionViewFlowLayout>
+                                </collectionView>
+                                <imageView userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="tarja" translatesAutoresizingMaskIntoConstraints="NO" id="xpI-rL-fbp">
+                                    <rect key="frame" x="127.5" y="393" width="120" height="39"/>
+                                    <constraints>
+                                        <constraint firstAttribute="height" constant="39" id="8RZ-r5-Eis"/>
+                                        <constraint firstAttribute="width" constant="120" id="wCg-GY-Xek"/>
+                                    </constraints>
+                                </imageView>
                             </subviews>
                             <color key="backgroundColor" white="0.94999999999999996" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                             <constraints>
-                                <constraint firstItem="oRC-qs-BaI" firstAttribute="top" secondItem="GIE-ye-sJT" secondAttribute="top" constant="20" id="Gkv-T6-28Y"/>
-                                <constraint firstItem="oRC-qs-BaI" firstAttribute="leading" secondItem="GIE-ye-sJT" secondAttribute="leading" constant="5" id="T3c-FY-y6E"/>
-                                <constraint firstAttribute="trailing" secondItem="oRC-qs-BaI" secondAttribute="trailing" constant="5" id="qcf-df-aNz"/>
+                                <constraint firstItem="jKp-aI-bg5" firstAttribute="leading" secondItem="GIE-ye-sJT" secondAttribute="leading" id="7WL-AM-9rf"/>
+                                <constraint firstItem="jKp-aI-bg5" firstAttribute="top" secondItem="GIE-ye-sJT" secondAttribute="top" constant="5" id="GT1-Si-8uA"/>
+                                <constraint firstAttribute="bottom" secondItem="xpI-rL-fbp" secondAttribute="bottom" constant="15" id="JCK-Ez-wE6"/>
+                                <constraint firstAttribute="trailing" secondItem="jKp-aI-bg5" secondAttribute="trailing" id="jY3-Zd-Qwu"/>
+                                <constraint firstItem="xpI-rL-fbp" firstAttribute="centerX" secondItem="GIE-ye-sJT" secondAttribute="centerX" id="pVV-wt-ol7"/>
+                                <constraint firstItem="xpI-rL-fbp" firstAttribute="top" secondItem="jKp-aI-bg5" secondAttribute="bottom" constant="10" id="sTQ-2v-W4l"/>
                             </constraints>
                         </view>
                     </subviews>
@@ -185,14 +132,9 @@
         </view>
     </objects>
     <resources>
-        <image name="autorizador_home" width="201" height="153.5"/>
-        <image name="extrato_home" width="201" height="153.5"/>
-        <image name="favorites" width="688" height="568"/>
-        <image name="health_insurance" width="688" height="568"/>
-        <image name="home_boleto" width="201" height="153.5"/>
-        <image name="medical_guide" width="688" height="568"/>
-        <image name="own_network" width="688" height="568"/>
-        <image name="pesquisa_valores_home" width="201" height="153.5"/>
         <image name="tarja" width="480" height="96"/>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
     </resources>
 </document>

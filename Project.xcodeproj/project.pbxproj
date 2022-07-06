@@ -44,6 +44,10 @@
 		BEB1E592207FBF880090D3C4 /* BaseModalViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEB1E590207FBF880090D3C4 /* BaseModalViewController.swift */; };
 		BEB1E595207FBF880090D3C4 /* BaseModalViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = BEB1E591207FBF880090D3C4 /* BaseModalViewController.xib */; };
 		BEBFEE7320585C2F00E350AD /* ErrorResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEBFEE7220585C2F00E350AD /* ErrorResponse.swift */; };
+		EE2E16E4286F922600B3A027 /* HomeCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE2E16E2286F922600B3A027 /* HomeCell.swift */; };
+		EE2E16E5286F922600B3A027 /* HomeCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE2E16E2286F922600B3A027 /* HomeCell.swift */; };
+		EE2E16E6286F922600B3A027 /* HomeCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = EE2E16E3286F922600B3A027 /* HomeCell.xib */; };
+		EE2E16E7286F922600B3A027 /* HomeCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = EE2E16E3286F922600B3A027 /* HomeCell.xib */; };
 		EE7AEB122857B16A00EB7C76 /* barcodeVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE7AEB102857B16A00EB7C76 /* barcodeVC.swift */; };
 		EE7AEB132857B16A00EB7C76 /* barcodeVC.xib in Resources */ = {isa = PBXBuildFile; fileRef = EE7AEB112857B16A00EB7C76 /* barcodeVC.xib */; };
 		EE80A25B28591AFD00CB4BD6 /* boletosCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE80A25928591AFD00CB4BD6 /* boletosCell.swift */; };
@@ -60,6 +64,10 @@
 		EEA40404285A248800ECEAEF /* valorCopCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = EEA40402285A248800ECEAEF /* valorCopCell.xib */; };
 		EEA40408285A7FD600ECEAEF /* filtroValoresCopVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEA40406285A7FD600ECEAEF /* filtroValoresCopVC.swift */; };
 		EEA40409285A7FD600ECEAEF /* filtroValoresCopVC.xib in Resources */ = {isa = PBXBuildFile; fileRef = EEA40407285A7FD600ECEAEF /* filtroValoresCopVC.xib */; };
+		EECB62BF2874D387003A0DCD /* pesquisaCopCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = EECB62BD2874D387003A0DCD /* pesquisaCopCell.swift */; };
+		EECB62C02874D387003A0DCD /* pesquisaCopCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = EECB62BE2874D387003A0DCD /* pesquisaCopCell.xib */; };
+		EECB62C22874D663003A0DCD /* viewPesquisaCop.xib in Resources */ = {isa = PBXBuildFile; fileRef = EECB62C12874D663003A0DCD /* viewPesquisaCop.xib */; };
+		EECB62C42874D675003A0DCD /* viewPesquisaCop.swift in Sources */ = {isa = PBXBuildFile; fileRef = EECB62C32874D675003A0DCD /* viewPesquisaCop.swift */; };
 		EFAFB63320B368F90079087E /* ExtensionCollectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EFAFB63220B368F90079087E /* ExtensionCollectionView.swift */; };
 		EFDD2884206D9C53007D0E11 /* Policlin-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = EFDD2883206D9C53007D0E11 /* Policlin-Info.plist */; };
 		FC08258E21D8F6EF0026C063 /* CreateAccountViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC08258C21D8F6EF0026C063 /* CreateAccountViewController.swift */; };
@@ -338,6 +346,8 @@
 		BEBFEE7220585C2F00E350AD /* ErrorResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ErrorResponse.swift; sourceTree = "<group>"; };
 		C99A5BB3A6AE75BAD3F1FCD6 /* Pods_Policlin.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_Policlin.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		CA4D68DD2676FAF08C5F45F7 /* Pods-Policlin.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Policlin.debug.xcconfig"; path = "Target Support Files/Pods-Policlin/Pods-Policlin.debug.xcconfig"; sourceTree = "<group>"; };
+		EE2E16E2286F922600B3A027 /* HomeCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeCell.swift; sourceTree = "<group>"; };
+		EE2E16E3286F922600B3A027 /* HomeCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = HomeCell.xib; sourceTree = "<group>"; };
 		EE7AEB102857B16A00EB7C76 /* barcodeVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = barcodeVC.swift; sourceTree = "<group>"; };
 		EE7AEB112857B16A00EB7C76 /* barcodeVC.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = barcodeVC.xib; sourceTree = "<group>"; };
 		EE80A25928591AFD00CB4BD6 /* boletosCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = boletosCell.swift; sourceTree = "<group>"; };
@@ -354,6 +364,10 @@
 		EEA40402285A248800ECEAEF /* valorCopCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = valorCopCell.xib; sourceTree = "<group>"; };
 		EEA40406285A7FD600ECEAEF /* filtroValoresCopVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = filtroValoresCopVC.swift; sourceTree = "<group>"; };
 		EEA40407285A7FD600ECEAEF /* filtroValoresCopVC.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = filtroValoresCopVC.xib; sourceTree = "<group>"; };
+		EECB62BD2874D387003A0DCD /* pesquisaCopCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = pesquisaCopCell.swift; sourceTree = "<group>"; };
+		EECB62BE2874D387003A0DCD /* pesquisaCopCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = pesquisaCopCell.xib; sourceTree = "<group>"; };
+		EECB62C12874D663003A0DCD /* viewPesquisaCop.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = viewPesquisaCop.xib; sourceTree = "<group>"; };
+		EECB62C32874D675003A0DCD /* viewPesquisaCop.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = viewPesquisaCop.swift; sourceTree = "<group>"; };
 		EFAFB63220B368F90079087E /* ExtensionCollectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExtensionCollectionView.swift; sourceTree = "<group>"; };
 		EFDD2883206D9C53007D0E11 /* Policlin-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Policlin-Info.plist"; sourceTree = "<group>"; };
 		EFDD2895206D9D23007D0E11 /* pt-BR */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "pt-BR"; path = "pt-BR.lproj/LaunchScreen.strings"; sourceTree = "<group>"; };
@@ -769,7 +783,7 @@
 		EEA403F5285A0FFB00ECEAEF /* Cooparticipacao */ = {
 			isa = PBXGroup;
 			children = (
-				EEA40400285A246A00ECEAEF /* Cell */,
+				EECB62BC2874D355003A0DCD /* Cells */,
 				EEA403F6285A102A00ECEAEF /* pesquiserCoop.swift */,
 				EEA403F7285A102A00ECEAEF /* pesquiserCoop.xib */,
 				EEA403FC285A240E00ECEAEF /* ListaValoresCopVC.swift */,
@@ -790,10 +804,23 @@
 		EEA40405285A7FB300ECEAEF /* valoresCoparticipacao */ = {
 			isa = PBXGroup;
 			children = (
+				EEA40400285A246A00ECEAEF /* Cell */,
 				EEA40406285A7FD600ECEAEF /* filtroValoresCopVC.swift */,
 				EEA40407285A7FD600ECEAEF /* filtroValoresCopVC.xib */,
 			);
 			path = valoresCoparticipacao;
+			sourceTree = "<group>";
+		};
+		EECB62BC2874D355003A0DCD /* Cells */ = {
+			isa = PBXGroup;
+			children = (
+				EECB62BD2874D387003A0DCD /* pesquisaCopCell.swift */,
+				EECB62BE2874D387003A0DCD /* pesquisaCopCell.xib */,
+				EECB62C32874D675003A0DCD /* viewPesquisaCop.swift */,
+				EECB62C12874D663003A0DCD /* viewPesquisaCop.xib */,
+			);
+			name = Cells;
+			path = Cooparticipacao;
 			sourceTree = "<group>";
 		};
 		EFAFB63820B369720079087E /* Data */ = {
@@ -840,6 +867,8 @@
 			children = (
 				FC0825A221D9A4BE0026C063 /* BannerCollectionViewCell.swift */,
 				FC0825A321D9A4BE0026C063 /* BannerCollectionViewCell.xib */,
+				EE2E16E2286F922600B3A027 /* HomeCell.swift */,
+				EE2E16E3286F922600B3A027 /* HomeCell.xib */,
 			);
 			path = Cells;
 			sourceTree = "<group>";
@@ -1179,6 +1208,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				FCBC680D21ED708B003EE493 /* ChangeDataViewController.xib in Resources */,
+				EECB62C22874D663003A0DCD /* viewPesquisaCop.xib in Resources */,
 				FCC7296821E9EFC3005A8894 /* QualificationLabelTableViewCell.xib in Resources */,
 				EFDD2884206D9C53007D0E11 /* Policlin-Info.plist in Resources */,
 				FC0825A721D9A4BE0026C063 /* BannerCollectionViewCell.xib in Resources */,
@@ -1197,9 +1227,11 @@
 				EEA403F9285A102A00ECEAEF /* pesquiserCoop.xib in Resources */,
 				FC16D12121EACA55007943DD /* SelectLabelCollectionViewCell.xib in Resources */,
 				3E8BB3572012507B00E05464 /* LoginViewController.xib in Resources */,
+				EE2E16E6286F922600B3A027 /* HomeCell.xib in Resources */,
 				3E8BB35A2012507B00E05464 /* LaunchScreen.storyboard in Resources */,
 				FC9828B321E6C203006B4636 /* InformationTableViewCell.xib in Resources */,
 				FC0CB813284CDF5B00B4DAEF /* Policlin-DEV-Info.plist in Resources */,
+				EECB62C02874D387003A0DCD /* pesquisaCopCell.xib in Resources */,
 				EEA403FF285A240E00ECEAEF /* ListaValoresCopVC.xib in Resources */,
 				FC16D12821EAD62D007943DD /* HealthInsuranceViewController.xib in Resources */,
 				FC73F18221DEABF600803B84 /* SideMenuViewController.xib in Resources */,
@@ -1249,6 +1281,7 @@
 				FC0CB814284CDF5B00B4DAEF /* Policlin-DEV-Info.plist in Resources */,
 				FC0CB7F3284CD08000B4DAEF /* InformationTableViewCell.xib in Resources */,
 				FC0CB7F4284CD08000B4DAEF /* HealthInsuranceViewController.xib in Resources */,
+				EE2E16E7286F922600B3A027 /* HomeCell.xib in Resources */,
 				FC0CB7F5284CD08000B4DAEF /* SideMenuViewController.xib in Resources */,
 				FC0CB7F6284CD08000B4DAEF /* MedicalGuidePhotoTableViewCell.xib in Resources */,
 				FC0CB7F7284CD08000B4DAEF /* CreateAccountViewController.xib in Resources */,
@@ -1445,7 +1478,9 @@
 				EE7AEB122857B16A00EB7C76 /* barcodeVC.swift in Sources */,
 				FC316F1221E4224A00253A9B /* MedicalGuideListViewModel.swift in Sources */,
 				FCBC680B21ED708B003EE493 /* ChangeDataViewController.swift in Sources */,
+				EE2E16E4286F922600B3A027 /* HomeCell.swift in Sources */,
 				FC17C88621E7F2D90026A401 /* StringListModalViewController.swift in Sources */,
+				EECB62BF2874D387003A0DCD /* pesquisaCopCell.swift in Sources */,
 				FC16D12021EACA55007943DD /* SelectLabelCollectionViewCell.swift in Sources */,
 				BEBFEE7320585C2F00E350AD /* ErrorResponse.swift in Sources */,
 				3E8BB33B2012507B00E05464 /* ForgotPasswordViewController.swift in Sources */,
@@ -1475,6 +1510,7 @@
 				3E8BB3422012507B00E05464 /* CataoUIView.swift in Sources */,
 				FC316F1121E4224A00253A9B /* MedicalGuideListViewController.swift in Sources */,
 				FC0F895121EBEDE700045ACD /* InformationsViewModel.swift in Sources */,
+				EECB62C42874D675003A0DCD /* viewPesquisaCop.swift in Sources */,
 				FCC7296B21E9F23B005A8894 /* ImageDescTableViewCell.swift in Sources */,
 				FC0825AB21D9A97E0026C063 /* BannersResponse.swift in Sources */,
 				FC0B029521DBB30A00AFEBB9 /* MedicalGuideViewModel.swift in Sources */,
@@ -1550,6 +1586,7 @@
 				FC0CB793284CD08000B4DAEF /* MedicalGuideDetailViewController.swift in Sources */,
 				FC0CB794284CD08000B4DAEF /* OwnNetworkViewModel.swift in Sources */,
 				FC0CB795284CD08000B4DAEF /* MapViewController.swift in Sources */,
+				EE2E16E5286F922600B3A027 /* HomeCell.swift in Sources */,
 				FC0CB796284CD08000B4DAEF /* HomeViewModel.swift in Sources */,
 				FC0CB797284CD08000B4DAEF /* RecoverPasswordRequest.swift in Sources */,
 				FC0CB798284CD08000B4DAEF /* ExtensionDate.swift in Sources */,
@@ -1758,8 +1795,7 @@
 				CODE_SIGN_ENTITLEMENTS = Policlin.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 10001022;
-				CURRENT_PROJECT_VERSION = 010001021;
+				CURRENT_PROJECT_VERSION = 010001024;
 				DEVELOPMENT_TEAM = 77P7ZBRH25;
 				GCC_PREPROCESSOR_DEFINITIONS = (
 					"$(inherited)",
@@ -1792,8 +1828,7 @@
 				CODE_SIGN_ENTITLEMENTS = Policlin.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 10001022;
-				CURRENT_PROJECT_VERSION = 010001021;
+				CURRENT_PROJECT_VERSION = 010001024;
 				DEVELOPMENT_TEAM = 77P7ZBRH25;
 				GCC_PREPROCESSOR_DEFINITIONS = (
 					"$(inherited)",
