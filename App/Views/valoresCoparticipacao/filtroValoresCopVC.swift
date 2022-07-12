@@ -18,6 +18,8 @@ class filtroValoresCopVC: UIViewController, UITableViewDelegate, UITableViewData
     @IBOutlet weak var btnFiltrar: CataoUIButton!
     @IBOutlet weak var lblValor: UILabel!
     @IBOutlet weak var viewValor: UIView!
+    @IBOutlet weak var viewBloquearAno: UIView!
+    @IBOutlet weak var viewBloquearMes: UIView!
     var lista1: [ExtratoCopartResponse]?
     var pesquisar = true
     var valorTotal = ""
@@ -31,6 +33,10 @@ class filtroValoresCopVC: UIViewController, UITableViewDelegate, UITableViewData
         self.tableView.delegate = self
         self.tableView.dataSource = self
         self.viewValor.isHidden = true
+        self.viewValor.layer.cornerRadius = 5
+        self.viewBloquearAno.layer.cornerRadius = 8
+        self.viewBloquearMes.layer.cornerRadius = 8
+        self.title = "Fator Coparticipação"
     }
 
     @IBAction func comboAno(_ sender: Any) {
@@ -56,20 +62,37 @@ class filtroValoresCopVC: UIViewController, UITableViewDelegate, UITableViewData
     }
     
     @IBAction func comboMes(_ sender: Any) {
-        let meses = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
-        let nomes = ["Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho", "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"]
-        ActionSheetStringPicker.show(
-            withTitle: "Selecione o Mês",
-            rows:  nomes,
-            initialSelection: 0,
-            doneBlock: { (picker, index, str) in
-                self.mes = meses[index]
-                self.lblMes.text = "\(str!)"
-                self.pesquisar = true
-                self.btnFiltrar.setTitle("Filtrar", for: .normal)
-            },
-            cancel: { (picker) in },
-            origin: sender)
+//        let meses = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+//        let nomes = ["Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho", "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"]
+        
+        var meses: [String] = []
+        self.showLoader()
+        MAPPManager.getMesesCombo(ano: self.ano, success: { (network) in
+            if let res = network.sdtValores{
+                for mes in res{
+                    print(mes.valor)
+                    meses.append(mes.valor ?? "Erro")
+                }
+            }
+            ActionSheetStringPicker.show(
+                withTitle: "Selecione o Mês",
+                rows:  meses,
+                initialSelection: 0,
+                doneBlock: { (picker, index, str) in
+                    self.mes = Int(meses[index]) ?? 1
+                    self.lblMes.text = "\(str!)"
+                    self.pesquisar = true
+                    self.btnFiltrar.setTitle("Filtrar", for: .normal)
+                },
+                cancel: { (picker) in },
+                origin: sender)
+            self.hideLoader()
+        }) { (msg, status) in
+            self.hideLoader()
+            self.showErrorAlert(message: msg)
+        }
+        
+        
     }
     
     @IBAction func pesquisar(_ sender: Any) {
@@ -82,12 +105,14 @@ class filtroValoresCopVC: UIViewController, UITableViewDelegate, UITableViewData
             self.btnFiltrar.setTitle("Filtrar", for: .normal)
             
             self.viewVazio.isHidden = false
+            self.viewBloquearAno.isHidden = true
+            self.viewBloquearMes.isHidden = true
             self.tableView.isHidden =  true
             self.viewValor.isHidden = true
             
             return
         }
-        self.showLoader()
+                self.showLoader()
         self.lista1 = []
         var p: [String: Any] = [:]
         if let token = UserDefaults.standard.string(forKey: KEY_USER_TOKEN) {
@@ -106,6 +131,7 @@ class filtroValoresCopVC: UIViewController, UITableViewDelegate, UITableViewData
             self.exibirLista()
         }) { (msg, status) in
             self.hideLoader()
+            self.exibirLista()
             self.showErrorAlert(message: msg)
         }
         
@@ -114,16 +140,26 @@ class filtroValoresCopVC: UIViewController, UITableViewDelegate, UITableViewData
     func exibirLista(){
         if (lista1?.count ?? 0) > 0{
             self.viewVazio.isHidden = true
+            self.viewBloquearAno.isHidden = false
+            self.viewBloquearMes.isHidden = false
             self.tableView.isHidden = false
             self.viewValor.isHidden = false
             self.lblValor.text = "R$ \(self.valorTotal)"
             self.btnFiltrar.setTitle("Limpar", for: .normal)
         }
         else{
-            self.viewVazio.isHidden = false
-            self.tableView.isHidden = true
-            self.viewValor.isHidden = true
+            self.ano = Calendar.current.component(.year, from: Date())
+            self.lblAno.text = "Selecione"
+            
+            self.mes = 0
+            self.lblMes.text = "Selecione"
             self.btnFiltrar.setTitle("Filtrar", for: .normal)
+            
+            self.viewVazio.isHidden = false
+            self.viewBloquearAno.isHidden = true
+            self.viewBloquearMes.isHidden = true
+            self.tableView.isHidden =  true
+            self.viewValor.isHidden = true
         }
         
     }

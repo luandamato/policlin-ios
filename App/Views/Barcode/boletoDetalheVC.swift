@@ -12,7 +12,7 @@ class boletoDetalheVC: UIViewController {
 
     @IBOutlet weak var viewArredondar: UIView!
     @IBOutlet weak var viewBorda: UIView!
-    @IBOutlet weak var lblData: UILabel!
+    @IBOutlet weak var viewCopiar: UIView!
     @IBOutlet weak var lblValor: UILabel!
     @IBOutlet weak var lblVencimento: UILabel!
     @IBOutlet weak var lblLinhaDIgitavel: UILabel!
@@ -40,10 +40,11 @@ class boletoDetalheVC: UIViewController {
         self.lblVencimento.text = "Vencimento \(self.boleto?.vencimento?.toDateBR() ?? "")"
         
         self.lblLinhaDIgitavel.text = self.boleto?.linhaDigitavel
-        if ((self.boleto?.linhaDigitavel?.isEmpty) != nil){
+        if ((self.boleto?.linhaDigitavel?.isEmpty) ?? true){
             self.lblLinhaDIgitavel.text = self.boleto?.informacoes
             self.btnCopiar.isHidden = true
             self.btnPdf.isHidden = true
+            self.viewCopiar.isHidden = true
         }
     }
 

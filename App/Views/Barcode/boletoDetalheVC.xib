@@ -19,6 +19,7 @@
                 <outlet property="view" destination="i5M-Pr-FkT" id="sfx-zR-JGt"/>
                 <outlet property="viewArredondar" destination="Mip-LF-Hv7" id="LjP-8W-jgb"/>
                 <outlet property="viewBorda" destination="sR8-AA-ukL" id="VgW-nh-hPa"/>
+                <outlet property="viewCopiar" destination="FcQ-iE-gSd" id="RZO-4h-wlG"/>
             </connections>
         </placeholder>
         <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>

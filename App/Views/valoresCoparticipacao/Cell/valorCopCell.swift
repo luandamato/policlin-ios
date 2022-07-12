@@ -23,8 +23,8 @@ class valorCopCell: UITableViewCell {
     
     func setup(model: ValoresCopartResponse){
         self.lblCodigo.text = model.tussCod
-        self.lblDescricao.text = "\(model.copartCod ?? "-") - \(model.copartDes ?? "-")"
-        self.lblProcedimento.text = model.tussDes
+        self.lblDescricao.text = model.tussDes
+        self.lblProcedimento.text = "\(model.copartCod ?? "-") - \(model.copartDes ?? "-")"
         self.lblValor.text = "R$ \(model.valor ?? "0,00")"
     }
     

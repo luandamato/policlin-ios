@@ -15,5 +15,6 @@ class viewPesquisaCop: UIView{
     @IBOutlet weak var lblGrupo: UILabel!
     @IBOutlet weak var lblValor: UILabel!
     @IBOutlet weak var viewSeparator: UIView!
+    @IBOutlet weak var viewCop: UIView!
     
 }

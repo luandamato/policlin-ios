@@ -21,11 +21,11 @@
                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="oBr-RN-r5d">
                         <rect key="frame" x="20" y="5" width="280" height="50"/>
                         <subviews>
-                            <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="bd8-LS-vTU">
+                            <stackView opaque="NO" contentMode="scaleToFill" alignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="w4H-JH-kc9">
                                 <rect key="frame" x="5" y="5" width="270" height="40"/>
                                 <subviews>
-                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="top" spacing="5" translatesAutoresizingMaskIntoConstraints="NO" id="CPz-Nd-l2t">
-                                        <rect key="frame" x="0.0" y="0.0" width="130" height="40"/>
+                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" distribution="fillProportionally" alignment="top" spacing="5" translatesAutoresizingMaskIntoConstraints="NO" id="xza-xA-wTg">
+                                        <rect key="frame" x="0.0" y="0.0" width="135" height="40"/>
                                         <subviews>
                                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Data Atendimento" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ugC-4z-hm5">
                                                 <rect key="frame" x="0.0" y="0.0" width="119.5" height="17"/>
@@ -36,24 +36,24 @@
                                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="dd/mm/aaaa" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ANV-xR-B0R">
                                                 <rect key="frame" x="0.0" y="22" width="87" height="18"/>
                                                 <fontDescription key="fontDescription" type="system" weight="medium" pointSize="15"/>
-                                                <nil key="textColor"/>
+                                                <color key="textColor" red="0.69803921570000005" green="0.0" blue="0.0" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
                                                 <nil key="highlightedColor"/>
                                             </label>
                                         </subviews>
                                     </stackView>
-                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="5" translatesAutoresizingMaskIntoConstraints="NO" id="zCb-sl-AEF">
-                                        <rect key="frame" x="140" y="0.0" width="130" height="40"/>
+                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="top" spacing="5" translatesAutoresizingMaskIntoConstraints="NO" id="CPz-Nd-l2t">
+                                        <rect key="frame" x="135" y="0.0" width="135" height="40"/>
                                         <subviews>
-                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Prestador" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Ry5-kM-fsZ">
-                                                <rect key="frame" x="0.0" y="0.0" width="130" height="17"/>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Prestador" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="cf3-oH-ES6">
+                                                <rect key="frame" x="0.0" y="0.0" width="65" height="17"/>
                                                 <fontDescription key="fontDescription" type="system" weight="medium" pointSize="14"/>
                                                 <nil key="textColor"/>
                                                 <nil key="highlightedColor"/>
                                             </label>
-                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Prestador" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="cJq-6x-0vj">
-                                                <rect key="frame" x="0.0" y="22" width="130" height="18"/>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Prestador" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="E6G-N8-YZ5">
+                                                <rect key="frame" x="0.0" y="22" width="69" height="18"/>
                                                 <fontDescription key="fontDescription" type="system" weight="medium" pointSize="15"/>
-                                                <nil key="textColor"/>
+                                                <color key="textColor" red="0.69803921570000005" green="0.0" blue="0.0" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
                                                 <nil key="highlightedColor"/>
                                             </label>
                                         </subviews>
@@ -63,15 +63,15 @@
                         </subviews>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                         <constraints>
-                            <constraint firstItem="bd8-LS-vTU" firstAttribute="leading" secondItem="oBr-RN-r5d" secondAttribute="leading" constant="5" id="8or-4V-1tJ"/>
-                            <constraint firstAttribute="bottom" secondItem="bd8-LS-vTU" secondAttribute="bottom" constant="5" id="akA-Du-EQG"/>
-                            <constraint firstAttribute="trailing" secondItem="bd8-LS-vTU" secondAttribute="trailing" constant="5" id="gIk-2k-P3a"/>
-                            <constraint firstItem="bd8-LS-vTU" firstAttribute="top" secondItem="oBr-RN-r5d" secondAttribute="top" constant="5" id="j8g-Sc-rda"/>
+                            <constraint firstAttribute="bottom" secondItem="w4H-JH-kc9" secondAttribute="bottom" constant="5" id="KPk-Xs-djd"/>
+                            <constraint firstAttribute="trailing" secondItem="w4H-JH-kc9" secondAttribute="trailing" constant="5" id="eF5-MU-bmF"/>
+                            <constraint firstItem="w4H-JH-kc9" firstAttribute="top" secondItem="oBr-RN-r5d" secondAttribute="top" constant="5" id="iwD-ey-9qG"/>
+                            <constraint firstItem="w4H-JH-kc9" firstAttribute="leading" secondItem="oBr-RN-r5d" secondAttribute="leading" constant="5" id="uGe-MV-QvR"/>
                         </constraints>
                     </view>
                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="fPy-If-jZz">
                         <rect key="frame" x="5" y="57" width="310" height="1"/>
-                        <color key="backgroundColor" red="0.69803921570000005" green="0.0" blue="0.0" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
+                        <color key="backgroundColor" red="0.96862751250000001" green="0.96862751250000001" blue="0.96862751250000001" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
                         <constraints>
                             <constraint firstAttribute="height" constant="1" id="uRl-mm-72K"/>
                         </constraints>
@@ -80,10 +80,10 @@
                         <rect key="frame" x="16" y="63" width="288" height="121"/>
                     </stackView>
                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="lz2-GW-W9G">
-                        <rect key="frame" x="0.0" y="196" width="320" height="4"/>
-                        <color key="backgroundColor" white="0.33333333329999998" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                        <rect key="frame" x="0.0" y="192" width="320" height="8"/>
+                        <color key="backgroundColor" red="0.96862745098039216" green="0.96862745098039216" blue="0.96862745098039216" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
                         <constraints>
-                            <constraint firstAttribute="height" constant="4" id="qn8-Kh-5Zr"/>
+                            <constraint firstAttribute="height" constant="8" id="qn8-Kh-5Zr"/>
                         </constraints>
                     </view>
                 </subviews>
@@ -106,7 +106,7 @@
             <viewLayoutGuide key="safeArea" id="njF-e1-oar"/>
             <connections>
                 <outlet property="lblData" destination="ANV-xR-B0R" id="yJO-i0-TGL"/>
-                <outlet property="lblPrestador" destination="cJq-6x-0vj" id="F61-TF-Z9M"/>
+                <outlet property="lblPrestador" destination="E6G-N8-YZ5" id="Ilb-ak-Ylf"/>
                 <outlet property="stack" destination="rFn-qB-jfe" id="1EU-j5-6YD"/>
             </connections>
             <point key="canvasLocation" x="131.8840579710145" y="45.535714285714285"/>

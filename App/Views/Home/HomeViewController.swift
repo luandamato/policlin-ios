@@ -19,7 +19,7 @@ class HomeViewController: LGSideMenuController {
     var imgs = [CellHome(id: 1, img: "medical_guide"),
                 CellHome(id: 4, img: "health_insurance"),
                 CellHome(id: 5, img: "home_boleto"),
-                CellHome(id: 8, img: "autorizador_home"),
+                //CellHome(id: 8, img: "autorizador_home"),
                 CellHome(id: 3, img: "favorites"),
                 CellHome(id: 2, img: "own_network"),
                 CellHome(id: 7, img: "extrato_home"),
@@ -41,22 +41,34 @@ class HomeViewController: LGSideMenuController {
         super.viewDidLoad()
         downloadData()
         setup()
-        verificaBoleto()
+        
+        self.collection.translatesAutoresizingMaskIntoConstraints = false
+        let altura = self.imgs.count * 120
+        self.collection.heightAnchor.constraint(equalToConstant: CGFloat(altura)).isActive = true
+        
+        self.verifyUserLoggedAlert {
+            self.verificaBoleto()
+        }
     }
     
     func verificaBoleto(){
         MAPPManager.getPermissao(success: { (network) in
-            let permite = network.boleto?.toBool() ?? false
-            if !permite{
-                self.imgs = [CellHome(id: 1, img: "medical_guide"),
-                            CellHome(id: 2, img: "own_network"),
-                            CellHome(id: 3, img: "favorites"),
-                            CellHome(id: 4, img: "health_insurance"),
-                            CellHome(id: 5, img: "home_boleto"),
-                            CellHome(id: 6, img: "pesquisa_valores_home"),
-                            CellHome(id: 7, img: "extrato_home")]
-                self.collection.reloadData()
+            let permiteBoleto = network.boleto?.toBool() ?? false
+            let permiteFm = (network.copartFM?.isEmpty) ?? true
+            if !permiteBoleto{
+                if let index = self.imgs.firstIndex(where: {$0.id == 5}){
+                    self.imgs.remove(at: index)
+                }
             }
+            if permiteFm{
+                if let index = self.imgs.firstIndex(where: {$0.id == 6}){
+                    self.imgs.remove(at: index)
+                }
+                if let index = self.imgs.firstIndex(where: {$0.id == 7}){
+                    self.imgs.remove(at: index)
+                }
+            }
+            self.collection.reloadData()
             self.hideLoader()
         }) { (msg, status) in
             self.hideLoader()

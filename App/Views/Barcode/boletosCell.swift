@@ -12,6 +12,7 @@ class boletosCell: UITableViewCell {
 
     @IBOutlet weak var lblData: UILabel!
     @IBOutlet weak var lblBalor: UILabel!
+    @IBOutlet weak var lblDetalhe: UILabel!
     
     @IBOutlet weak var arredondar0: UIView!
     
@@ -25,6 +26,7 @@ class boletosCell: UITableViewCell {
         arredondar0.clipsToBounds = true
         arredondar0.layer.cornerRadius = 4
         
+        lblDetalhe.text = boleto.informacoes
         self.lblData.text = boleto.vencimento?.dateToMonthYear()
         self.lblBalor.text = formatCurrency(value: Double((boleto.valor)!), moeda: "R$")
         

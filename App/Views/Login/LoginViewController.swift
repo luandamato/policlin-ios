@@ -53,12 +53,12 @@ class LoginViewController: UIViewController {
         
         matriculaTextField.keyboardType = .numberPad
         matriculaTextField.validateBlock = {
-            return (self.matriculaTextField.text?.count ?? 0) >= 5
+            return (self.matriculaTextField.text?.count ?? 0) >= 1
         }
         
         ordemTextField.keyboardType = .numberPad
         ordemTextField.validateBlock = {
-            return self.ordemTextField.text?.count == 2
+            return (self.ordemTextField.text?.count ?? 0) >= 1
         }
         
         passwordTextField.setup(textFieldType: .PASSWORD)

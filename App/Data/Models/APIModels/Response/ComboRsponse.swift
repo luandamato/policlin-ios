@@ -20,9 +20,13 @@ class ListaCombos: CataoModel {
 }
 
 class ListaCombosInt: CataoModel {
-    var sdtValores: [Int]?
+    var sdtValores: [Valor]?
     var codAcao: Int?
     var msgInterna, msgExterna: String?
+}
+
+class Valor: CataoModel {
+    var valor: String?
 }
 
 

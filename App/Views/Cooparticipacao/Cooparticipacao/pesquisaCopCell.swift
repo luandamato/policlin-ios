@@ -25,7 +25,7 @@ class pesquisaCopCell: UITableViewCell {
     }
     
     func configCell(extrato: ExtratoCopartResponse){
-        lblData.text = extrato.data
+        lblData.text = extrato.data?.toDateBR()
         lblPrestador.text = extrato.prestador
 
         for view in self.stack.subviews {
@@ -39,6 +39,7 @@ class pesquisaCopCell: UITableViewCell {
                     view.lblTuss.text = "\(item.codigo ?? "-") - \(item.descricao ?? "-")"
                     view.lblGrupo.text = "\(item.copartCod ?? "-") - \(item.copartDes ?? "-")"
                     view.lblValor.text = "R$ \(item.valor ?? "00,00")"
+                    view.viewCop.isHidden = (item.copartDes?.isEmpty ?? true)
                     view.viewSeparator.isHidden = extrato.itens!.count <= count
                     count += 1
 

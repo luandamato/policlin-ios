@@ -35,6 +35,7 @@ class pesquiserCoop: UIViewController {
     }
     
     func setup(){
+        self.viewDescCopart.isHidden = true
         MAPPManager.getPermissao(success: { (network) in
             let copart = (network.copartFM ?? "") == "FM"
             if copart{
@@ -43,9 +44,9 @@ class pesquiserCoop: UIViewController {
             }
             else{
                 self.viewCodCopart.isHidden = false
-                self.viewDescCopart.isHidden = false
+                //self.viewDescCopart.isHidden = false
                 self.getCombo(combo: 2)
-                self.getCombo(combo: 3)
+                //self.getCombo(combo: 3)
             }
             self.hideLoader()
         }) { (msg, status) in

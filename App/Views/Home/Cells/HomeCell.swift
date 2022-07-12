@@ -13,6 +13,7 @@ class HomeCell: UICollectionViewCell {
     @IBOutlet weak var img: UIImageView!
     override func awakeFromNib() {
         super.awakeFromNib()
+        print("altura = \(self.frame.height)")
         // Initialization code
     }
 
