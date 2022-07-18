@@ -43,8 +43,8 @@ class HomeViewController: LGSideMenuController {
         setup()
         
         self.collection.translatesAutoresizingMaskIntoConstraints = false
-        let altura = self.imgs.count * 120
-        self.collection.heightAnchor.constraint(equalToConstant: CGFloat(altura)).isActive = true
+//        let altura = self.imgs.count * 120
+        self.collection.heightAnchor.constraint(equalToConstant: CGFloat(650)).isActive = true
         
         self.verifyUserLoggedAlert {
             self.verificaBoleto()

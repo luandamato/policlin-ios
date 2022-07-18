@@ -5,7 +5,6 @@
         <deployment identifier="iOS"/>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="20020"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
-        <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <objects>
@@ -160,12 +159,14 @@
                                     </connections>
                                 </button>
                             </subviews>
+                            <color key="backgroundColor" red="0.96862745098039216" green="0.96862745098039216" blue="0.96862745098039216" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
                         </stackView>
                         <tableView hidden="YES" clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" style="plain" separatorStyle="none" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="Jhf-AV-jl9">
-                            <rect key="frame" x="0.0" y="50" width="414" height="718"/>
-                            <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                            <rect key="frame" x="15" y="50" width="384" height="718"/>
+                            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                             <color key="separatorColor" white="0.33333333329999998" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                             <inset key="separatorInset" minX="0.0" minY="0.0" maxX="0.0" maxY="0.0"/>
+                            <color key="sectionIndexBackgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                         </tableView>
                         <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="bEn-9o-onY">
                             <rect key="frame" x="20" y="110" width="374" height="69"/>
@@ -216,7 +217,7 @@
                                     <nil key="highlightedColor"/>
                                 </label>
                             </subviews>
-                            <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                            <color key="backgroundColor" red="0.96862745098039216" green="0.96862745098039216" blue="0.96862745098039216" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
                             <constraints>
                                 <constraint firstItem="A12-wK-CUa" firstAttribute="centerX" secondItem="bEn-9o-onY" secondAttribute="centerX" id="3Ml-6Q-LKb"/>
                                 <constraint firstItem="C3l-xa-75I" firstAttribute="top" secondItem="A12-wK-CUa" secondAttribute="bottom" constant="15" id="4Gn-rD-aEf"/>
@@ -253,26 +254,26 @@
                             </constraints>
                         </view>
                     </subviews>
-                    <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                    <color key="backgroundColor" red="0.96862745098039216" green="0.96862745098039216" blue="0.96862745098039216" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
                     <constraints>
                         <constraint firstAttribute="bottom" secondItem="nIB-Kl-mpX" secondAttribute="bottom" id="5lY-sa-26D"/>
                         <constraint firstAttribute="trailing" secondItem="bEn-9o-onY" secondAttribute="trailing" constant="20" id="F9o-yS-73R"/>
-                        <constraint firstAttribute="trailing" secondItem="Jhf-AV-jl9" secondAttribute="trailing" id="LNK-ja-XDc"/>
                         <constraint firstItem="nIB-Kl-mpX" firstAttribute="leading" secondItem="DgL-Gn-1qN" secondAttribute="leading" constant="20" id="OYi-13-cyr"/>
                         <constraint firstAttribute="trailing" secondItem="GdT-o7-oes" secondAttribute="trailing" constant="20" id="Peg-Yp-ShL"/>
                         <constraint firstItem="Jhf-AV-jl9" firstAttribute="top" secondItem="GdT-o7-oes" secondAttribute="bottom" constant="10" id="RaN-tG-IR4"/>
                         <constraint firstItem="GdT-o7-oes" firstAttribute="top" secondItem="DgL-Gn-1qN" secondAttribute="top" constant="5" id="aVg-0J-mY7"/>
                         <constraint firstItem="GdT-o7-oes" firstAttribute="leading" secondItem="DgL-Gn-1qN" secondAttribute="leading" constant="20" id="eOP-xf-vHJ"/>
-                        <constraint firstItem="Jhf-AV-jl9" firstAttribute="leading" secondItem="DgL-Gn-1qN" secondAttribute="leading" id="f5t-MU-V6H"/>
                         <constraint firstAttribute="trailing" secondItem="nIB-Kl-mpX" secondAttribute="trailing" constant="20" id="kHd-aN-7oz"/>
                         <constraint firstItem="bEn-9o-onY" firstAttribute="top" secondItem="GdT-o7-oes" secondAttribute="bottom" constant="70" id="pQp-PM-EaR"/>
                         <constraint firstItem="nIB-Kl-mpX" firstAttribute="top" secondItem="Jhf-AV-jl9" secondAttribute="bottom" constant="10" id="tX1-iN-ZQW"/>
                         <constraint firstItem="bEn-9o-onY" firstAttribute="leading" secondItem="DgL-Gn-1qN" secondAttribute="leading" constant="20" id="vq7-GS-xbA"/>
+                        <constraint firstItem="Jhf-AV-jl9" firstAttribute="leading" secondItem="DgL-Gn-1qN" secondAttribute="leading" constant="15" id="wCl-Vo-zc0"/>
+                        <constraint firstAttribute="trailing" secondItem="Jhf-AV-jl9" secondAttribute="trailing" constant="15" id="ywa-0h-oEq"/>
                     </constraints>
                 </view>
             </subviews>
             <viewLayoutGuide key="safeArea" id="fnl-2z-Ty3"/>
-            <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+            <color key="backgroundColor" red="0.96862745098039216" green="0.96862745098039216" blue="0.96862745098039216" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
             <constraints>
                 <constraint firstItem="DgL-Gn-1qN" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" id="54Z-A5-ucp"/>
                 <constraint firstItem="DgL-Gn-1qN" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" id="HFc-EY-58g"/>
@@ -285,8 +286,5 @@
     <resources>
         <image name="funil_filtro" width="20" height="18.5"/>
         <image name="ic_arrow_down" width="40" height="21"/>
-        <systemColor name="systemBackgroundColor">
-            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-        </systemColor>
     </resources>
 </document>

@@ -10,11 +10,14 @@ import UIKit
 
 class pesquisaCopCell: UITableViewCell {
 
+    @IBOutlet weak var viewPrincipal: UIView!
     @IBOutlet weak var lblData: UILabel!
     @IBOutlet weak var lblPrestador: UILabel!
     @IBOutlet weak var stack: UIStackView!
     override func awakeFromNib() {
         super.awakeFromNib()
+        self.layer.cornerRadius = 8
+        self.viewPrincipal.layer.cornerRadius = 8
         // Initialization code
     }
 
