@@ -15,6 +15,8 @@ class barcodeVC: UIViewController {
     @IBOutlet weak var lblAnoMEs: UILabel!
     @IBOutlet weak var lblAno: UILabel!
     @IBOutlet weak var btnFiltrarAberto: CataoUIButton!
+    @IBOutlet weak var btnAno: UIButton!
+    @IBOutlet weak var btnAnoMes: UIButton!
     
     
     
@@ -38,6 +40,8 @@ class barcodeVC: UIViewController {
     
         viewArredondar3.clipsToBounds = true
         viewArredondar3.layer.cornerRadius = 20
+        self.btnAnoMes.setTitleColor(.white, for: .normal)
+        self.btnAno.setTitleColor(.white, for: .normal)
         
     }
     
@@ -123,12 +127,36 @@ class barcodeVC: UIViewController {
             self.boletos = network.sdtBoleto ?? []
             self.hideLoader()
             self.tableView.reloadData()
+            self.corBotoes(opcao: opcao, ano: pAno, mes: mes)
         }) { (msg, status) in
             self.hideLoader()
             self.showErrorAlert(message: msg)
         }
     }
-
+    
+    func corBotoes(opcao: Int, ano: Int, mes: Int){
+        self.btnFiltrarAberto.setTitleColor(Colors.hexStringToUIColor(hex: "#9E2535"), for: .normal)
+        self.btnFiltrarAberto.backgroundColor = .white
+        
+        self.btnAnoMes.backgroundColor = .clear
+        self.btnAnoMes.setTitle(" ", for: .normal)
+        
+        self.btnAno.backgroundColor = .clear
+        self.btnAno.setTitle(" ", for: .normal)
+        
+        if opcao == 1{
+            self.btnFiltrarAberto.backgroundColor = Colors.hexStringToUIColor(hex: "#9E2535")
+            self.btnFiltrarAberto.setTitleColor(.white, for: .normal)
+        }
+        else if opcao == 2{
+            self.btnAnoMes.backgroundColor = Colors.hexStringToUIColor(hex: "#9E2535")
+            self.btnAnoMes.setTitle("\(mes)/\(ano)", for: .normal)
+        }
+        else if opcao == 3{
+            self.btnAno.backgroundColor = Colors.hexStringToUIColor(hex: "#9E2535")
+            self.btnAno.setTitle("\(ano)", for: .normal)
+        }
+    }
     
     
 }

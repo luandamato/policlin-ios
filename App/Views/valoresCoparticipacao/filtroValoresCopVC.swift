@@ -24,7 +24,7 @@ class filtroValoresCopVC: UIViewController, UITableViewDelegate, UITableViewData
     var pesquisar = true
     var valorTotal = ""
     
-    var ano = Calendar.current.component(.year, from: Date())
+    var ano = 0
     var mes = 0
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -62,15 +62,16 @@ class filtroValoresCopVC: UIViewController, UITableViewDelegate, UITableViewData
     }
     
     @IBAction func comboMes(_ sender: Any) {
-//        let meses = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
-//        let nomes = ["Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho", "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"]
+        if self.ano == 0{
+            self.showErrorAlert(message: "Selecione o ano")
+            return
+        }
         
         var meses: [String] = []
         self.showLoader()
         MAPPManager.getMesesCombo(ano: self.ano, success: { (network) in
             if let res = network.sdtValores{
                 for mes in res{
-                    print(mes.valor)
                     meses.append(mes.valor ?? "Erro")
                 }
             }
@@ -112,7 +113,11 @@ class filtroValoresCopVC: UIViewController, UITableViewDelegate, UITableViewData
             
             return
         }
-                self.showLoader()
+        if self.ano == 0 && self.mes == 0{
+            self.showErrorAlert(message: "Selecione um filtro")
+            return
+        }
+        self.showLoader()
         self.lista1 = []
         var p: [String: Any] = [:]
         if let token = UserDefaults.standard.string(forKey: KEY_USER_TOKEN) {
@@ -148,11 +153,11 @@ class filtroValoresCopVC: UIViewController, UITableViewDelegate, UITableViewData
             self.btnFiltrar.setTitle("Limpar", for: .normal)
         }
         else{
-            self.ano = Calendar.current.component(.year, from: Date())
-            self.lblAno.text = "Selecione"
+            self.ano = 0
+            self.lblAno.text = "Ano"
             
             self.mes = 0
-            self.lblMes.text = "Selecione"
+            self.lblMes.text = "Mês"
             self.btnFiltrar.setTitle("Filtrar", for: .normal)
             
             self.viewVazio.isHidden = false

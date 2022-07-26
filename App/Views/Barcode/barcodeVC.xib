@@ -11,6 +11,8 @@
     <objects>
         <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="barcodeVC" customModule="Policlin" customModuleProvider="target">
             <connections>
+                <outlet property="btnAno" destination="mQQ-fI-QeZ" id="5rl-4y-VHC"/>
+                <outlet property="btnAnoMes" destination="PHo-Wk-06t" id="CE4-OM-U48"/>
                 <outlet property="btnFiltrarAberto" destination="hx1-Cf-MhC" id="gAP-l3-uL1"/>
                 <outlet property="lblAno" destination="C3H-mw-C4G" id="rTD-fg-Wfj"/>
                 <outlet property="lblAnoMEs" destination="kL7-PU-d8B" id="Fjn-N6-vwu"/>
@@ -35,7 +37,7 @@
                                     <rect key="frame" x="20" y="0.0" width="374" height="35"/>
                                     <subviews>
                                         <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="hx1-Cf-MhC" customClass="CataoUIButton" customModule="Policlin" customModuleProvider="target">
-                                            <rect key="frame" x="0.0" y="0.0" width="83" height="35"/>
+                                            <rect key="frame" x="0.0" y="0.0" width="73" height="35"/>
                                             <color key="backgroundColor" red="0.61960784310000006" green="0.1450980392" blue="0.20784313730000001" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                             <color key="tintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                             <state key="normal" title="Em Aberto"/>
@@ -49,7 +51,7 @@
                                             </connections>
                                         </button>
                                         <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="3qw-yc-NlZ">
-                                            <rect key="frame" x="93" y="0.0" width="134" height="35"/>
+                                            <rect key="frame" x="83" y="0.0" width="138.5" height="35"/>
                                             <subviews>
                                                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Ano / Mês" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="kL7-PU-d8B">
                                                     <rect key="frame" x="16" y="10.5" width="56.5" height="14.5"/>
@@ -58,21 +60,21 @@
                                                     <nil key="highlightedColor"/>
                                                 </label>
                                                 <imageView userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="ic_arrow_down" translatesAutoresizingMaskIntoConstraints="NO" id="O1P-hm-Lbj">
-                                                    <rect key="frame" x="103" y="10" width="15" height="15"/>
+                                                    <rect key="frame" x="107.5" y="10" width="15" height="15"/>
                                                     <constraints>
                                                         <constraint firstAttribute="width" constant="15" id="CVU-kA-4pr"/>
                                                         <constraint firstAttribute="height" constant="15" id="V9C-uu-bWG"/>
                                                     </constraints>
                                                 </imageView>
                                                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="qIo-rG-GSX">
-                                                    <rect key="frame" x="0.0" y="34" width="134" height="1"/>
+                                                    <rect key="frame" x="0.0" y="34" width="138.5" height="1"/>
                                                     <color key="backgroundColor" red="0.87450980392156863" green="0.87450980392156863" blue="0.87450980392156863" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
                                                     <constraints>
                                                         <constraint firstAttribute="height" constant="1" id="U45-GW-mxe"/>
                                                     </constraints>
                                                 </view>
                                                 <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="PHo-Wk-06t">
-                                                    <rect key="frame" x="0.0" y="0.0" width="134" height="35"/>
+                                                    <rect key="frame" x="0.0" y="0.0" width="138.5" height="35"/>
                                                     <connections>
                                                         <action selector="filtrarAnoMes:" destination="-1" eventType="touchUpInside" id="rYP-vZ-Gwm"/>
                                                     </connections>
@@ -95,7 +97,7 @@
                                             </constraints>
                                         </view>
                                         <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="CXL-Xc-DCo">
-                                            <rect key="frame" x="237" y="0.0" width="137" height="35"/>
+                                            <rect key="frame" x="231.5" y="0.0" width="142.5" height="35"/>
                                             <subviews>
                                                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Ano" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="C3H-mw-C4G">
                                                     <rect key="frame" x="16" y="10.5" width="22.5" height="14.5"/>
@@ -104,21 +106,21 @@
                                                     <nil key="highlightedColor"/>
                                                 </label>
                                                 <imageView userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="ic_arrow_down" translatesAutoresizingMaskIntoConstraints="NO" id="eif-bh-jcp">
-                                                    <rect key="frame" x="106" y="10" width="15" height="15"/>
+                                                    <rect key="frame" x="111.5" y="10" width="15" height="15"/>
                                                     <constraints>
                                                         <constraint firstAttribute="width" constant="15" id="93B-jz-TJL"/>
                                                         <constraint firstAttribute="height" constant="15" id="lhq-tX-fN7"/>
                                                     </constraints>
                                                 </imageView>
                                                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="HJp-cE-M8m">
-                                                    <rect key="frame" x="0.0" y="34" width="137" height="1"/>
+                                                    <rect key="frame" x="0.0" y="34" width="142.5" height="1"/>
                                                     <color key="backgroundColor" red="0.87450980392156863" green="0.87450980392156863" blue="0.87450980392156863" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
                                                     <constraints>
                                                         <constraint firstAttribute="height" constant="1" id="wWY-lI-18d"/>
                                                     </constraints>
                                                 </view>
                                                 <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="mQQ-fI-QeZ">
-                                                    <rect key="frame" x="0.0" y="0.0" width="137" height="35"/>
+                                                    <rect key="frame" x="0.0" y="0.0" width="142.5" height="35"/>
                                                     <connections>
                                                         <action selector="filtrarAno:" destination="-1" eventType="touchUpInside" id="fWI-7i-Uhx"/>
                                                     </connections>

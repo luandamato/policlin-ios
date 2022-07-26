@@ -28,7 +28,7 @@ class pesquiserCoop: UIViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
-        self.title = "FILTROS"
+        self.title = "PESQUISA DE VALORES DE COPARTICIPAÇÃO"
         
         self.getCombo(combo: 1)
         self.setup()
@@ -122,6 +122,11 @@ class pesquiserCoop: UIViewController {
     }
     
     @IBAction func pesquisar(_ sender: Any) {
+        let procedimento = self.txtProcedimento.text ?? ""
+        if self.codCopSelecionado.isEmpty() && self.codTussSelecionado.isEmpty() && self.codDescCopSelecionado.isEmpty() && procedimento.isEmpty(){
+            self.showErrorAlert(message: "Adicione um filtro")
+            return
+        }
         self.showLoader()
         var p: [String: Any] = [:]
         if let token = UserDefaults.standard.string(forKey: KEY_USER_TOKEN) {
@@ -134,7 +139,7 @@ class pesquiserCoop: UIViewController {
             p["copartCod"] = self.codCopSelecionado
         }
         if !self.codDescCopSelecionado.isEmpty{
-            p["copartDes"] = self.codDescCopSelecionado
+            p["copartDes"] = procedimento
         }
         
         MAPPManager.getValoresCoparticipacao(params: p, success: { (network) in

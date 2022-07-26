@@ -15,10 +15,12 @@ class ListaValoresCopVC: UIViewController, UITableViewDelegate, UITableViewDataS
     var lista: [ValoresCopartResponse] = []
     var lista1: [itensExtratoCopart] = []
     var pesquisa = true
+    var isFM = false
     
     
     override func viewDidLoad() {
         super.viewDidLoad()
+        self.verifyCopart()
         if pesquisa{
             self.title = "VALORES DE COPARTICIPAÇÃO"
 
@@ -41,6 +43,17 @@ class ListaValoresCopVC: UIViewController, UITableViewDelegate, UITableViewDataS
         self.navigationController?.popViewController(animated: false)
     }
     
+    func verifyCopart(){
+        MAPPManager.getPermissao(success: { (network) in
+            self.isFM = (network.copartFM?.isEmpty) ?? true
+            self.hideLoader()
+        }) { (msg, status) in
+            self.hideLoader()
+            self.showErrorAlert(message: msg)
+        }
+    }
+    
+    
     func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
         return UITableViewAutomaticDimension
     }
@@ -58,10 +71,10 @@ class ListaValoresCopVC: UIViewController, UITableViewDelegate, UITableViewDataS
         let cell = tableView.dequeueReusableCell(withIdentifier: "valorCopCell") as! valorCopCell
         cell.selectionStyle = .none
         if pesquisa{
-            cell.setup(model: self.lista[indexPath.row])
+            cell.setup(model: self.lista[indexPath.row], copart: self.isFM)
         }
         else{
-            cell.setupValores(model: self.lista1[indexPath.row])
+            //cell.setupValores(model: self.lista1[indexPath.row])
         }
         return cell
     }

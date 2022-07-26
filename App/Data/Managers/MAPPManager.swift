@@ -202,7 +202,7 @@ class MAPPManager: APIManager {
     }
     
     static func getBoletos(params: [String: Any]?, success: ((ListaBoletos) -> Void)?, error: ((String, Int) -> Void)? ){
-        postToAPIService(baseURL: "http://policlinsaude.com.br/apiapp_prot/rest", service: GET_BOLETOS, params: params, success: { (response) in
+        postToAPIService(baseURL: "http://policlinsaude.com.br/apiapp/rest", service: GET_BOLETOS, params: params, success: { (response) in
             success?(ListaBoletos(json: response))
         }) { (err, statusCode) in
             error?(err, statusCode)
@@ -210,7 +210,7 @@ class MAPPManager: APIManager {
     }
     
     static func getPermissao(success: ((acessoBotoes) -> Void)?, error: ((String, Int) -> Void)? ){
-        postToAPIService(baseURL: "http://policlinsaude.com.br/apiapp_prot/rest", service: GET_PERMISSAO, params: nil, success: { (response) in
+        postToAPIService(baseURL: "http://policlinsaude.com.br/apiapp/rest", service: GET_PERMISSAO, params: nil, success: { (response) in
             success?(acessoBotoes(json: response))
         }) { (err, statusCode) in
             error?(err, statusCode)
@@ -219,7 +219,7 @@ class MAPPManager: APIManager {
     
     
     static func getCombos(params: [String: Any]?, success: ((ListaCombos) -> Void)?, error: ((String, Int) -> Void)? ){
-        postToAPIService(baseURL: "http://policlinsaude.com.br/apiapp_prot/rest", service: GET_COMBOS, params: params, success: { (response) in
+        postToAPIService(baseURL: "http://policlinsaude.com.br/apiapp/rest", service: GET_COMBOS, params: params, success: { (response) in
             success?(ListaCombos(json: response))
         }) { (err, statusCode) in
             error?(err, statusCode)
@@ -227,7 +227,7 @@ class MAPPManager: APIManager {
     }
     
     static func getValoresCoparticipacao(params: [String: Any]?, success: ((ListaValoresCopart) -> Void)?, error: ((String, Int) -> Void)? ){
-        postToAPIService(baseURL: "http://policlinsaude.com.br/apiapp_prot/rest", service: GET_VALORES_COPARTICIPACAO, params: params, success: { (response) in
+        postToAPIService(baseURL: "http://policlinsaude.com.br/apiapp/rest", service: GET_VALORES_COPARTICIPACAO, params: params, success: { (response) in
             success?(ListaValoresCopart(json: response))
         }) { (err, statusCode) in
             error?(err, statusCode)
@@ -235,7 +235,7 @@ class MAPPManager: APIManager {
     }
     
     static func getAnosCombo(success: ((ListaCombosInt) -> Void)?, error: ((String, Int) -> Void)? ){
-        postToAPIService(baseURL: "http://policlinsaude.com.br/apiapp_prot/rest", service: "/apiExtratoCopartComboAno", params: nil, success: { (response) in
+        postToAPIService(baseURL: "http://policlinsaude.com.br/apiapp/rest", service: "/apiExtratoCopartComboAno", params: nil, success: { (response) in
             success?(ListaCombosInt(json: response))
         }) { (err, statusCode) in
             error?(err, statusCode)
@@ -245,7 +245,7 @@ class MAPPManager: APIManager {
     
     static func getMesesCombo(ano: Int, success: ((ListaCombosInt) -> Void)?, error: ((String, Int) -> Void)? ){
         let params = ["ano": ano]
-        postToAPIService(baseURL: "http://policlinsaude.com.br/apiapp_prot/rest", service: "/apiExtratoCopartComboMes", params: params, success: { (response) in
+        postToAPIService(baseURL: "http://policlinsaude.com.br/apiapp/rest", service: "/apiExtratoCopartComboMes", params: params, success: { (response) in
             success?(ListaCombosInt(json: response))
         }) { (err, statusCode) in
             error?(err, statusCode)
@@ -253,7 +253,7 @@ class MAPPManager: APIManager {
     }
     
     static func getExtratoCoparticipacao(params: [String: Any]?, success: ((ListaExtratoCopart) -> Void)?, error: ((String, Int) -> Void)? ){
-        postToAPIService(baseURL: "http://policlinsaude.com.br/apiapp_prot/rest", service: "/apiExtratoCoparticipacao", params: params, success: { (response) in
+        postToAPIService(baseURL: "http://policlinsaude.com.br/apiapp/rest", service: "/apiExtratoCoparticipacao", params: params, success: { (response) in
             success?(ListaExtratoCopart(json: response))
         }) { (err, statusCode) in
             error?(err, statusCode)

@@ -118,6 +118,12 @@ extension UIViewController {
         }
     }
     
+    func verifyUserLogged(loggedBlock: (()->Void)?) {
+        if isUserLogged() {
+            loggedBlock?()
+        }
+    }
+    
     func showAlert(title: String, message: String, okBlock:(() -> Void)?, cancelBlock: (() -> Void)?){
         
         let alert = UIAlertController(title: title, message: message, preferredStyle: .alert)
