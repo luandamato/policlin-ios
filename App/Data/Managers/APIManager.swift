@@ -33,6 +33,12 @@ class APIManager {
             }
             print("\n\n\n\nPOST \((baseURL == nil) ? API_URL + service : baseURL! + service)")
             print(parameters as Any)
+            
+            let configuration = URLSessionConfiguration.default
+            configuration.requestCachePolicy = .reloadIgnoringLocalAndRemoteCacheData // or whatever you want
+            configuration.urlCache = nil
+            let mySessionManager = Alamofire.SessionManager(configuration: configuration)
+            
             Alamofire.request(
                 (baseURL == nil) ? API_URL + service : baseURL! + service,
                 method: .post,
