@@ -11,6 +11,8 @@ import ActionSheetPicker_3_0
 
 class filtroValoresCopVC: UIViewController, UITableViewDelegate, UITableViewDataSource {
 
+    @IBOutlet weak var viewAno: UIView!
+    @IBOutlet weak var viewMes: UIView!
     @IBOutlet weak var lblAno: UILabel!
     @IBOutlet weak var lblMes: UILabel!
     @IBOutlet weak var viewVazio: UIView!
@@ -20,6 +22,7 @@ class filtroValoresCopVC: UIViewController, UITableViewDelegate, UITableViewData
     @IBOutlet weak var viewValor: UIView!
     @IBOutlet weak var viewBloquearAno: UIView!
     @IBOutlet weak var viewBloquearMes: UIView!
+    
     var lista1: [ExtratoCopartResponse]?
     var pesquisar = true
     var valorTotal = ""
@@ -36,7 +39,9 @@ class filtroValoresCopVC: UIViewController, UITableViewDelegate, UITableViewData
         self.viewValor.layer.cornerRadius = 5
         self.viewBloquearAno.layer.cornerRadius = 8
         self.viewBloquearMes.layer.cornerRadius = 8
-        self.title = "Fator Coparticipação"
+        self.viewAno.layer.cornerRadius = 5
+        self.viewMes.layer.cornerRadius = 5
+        self.title = "Extrato Coparticipação"
     }
 
     @IBAction func comboAno(_ sender: Any) {
@@ -98,11 +103,11 @@ class filtroValoresCopVC: UIViewController, UITableViewDelegate, UITableViewData
     
     @IBAction func pesquisar(_ sender: Any) {
         if !self.pesquisar{
-            self.ano = Calendar.current.component(.year, from: Date())
-            self.lblAno.text = "Selecione"
+            self.ano = 0
+            self.lblAno.text = "Ano"
             
             self.mes = 0
-            self.lblMes.text = "Selecione"
+            self.lblMes.text = "Mês"
             self.btnFiltrar.setTitle("Filtrar", for: .normal)
             
             self.viewVazio.isHidden = false
@@ -124,8 +129,9 @@ class filtroValoresCopVC: UIViewController, UITableViewDelegate, UITableViewData
             p["token"] = token
         }
         p["ano"] = self.ano
-        p["mes"] = self.mes
-        
+        if mes != 0 {
+            p["mes"] = self.mes
+        }
         
         MAPPManager.getExtratoCoparticipacao(params: p, success: { (network) in
             self.lista1 = network.extratoCopart
@@ -135,6 +141,7 @@ class filtroValoresCopVC: UIViewController, UITableViewDelegate, UITableViewData
             self.pesquisar = false
             self.exibirLista()
         }) { (msg, status) in
+            self.tableView.reloadData()
             self.hideLoader()
             self.exibirLista()
             self.showErrorAlert(message: msg)

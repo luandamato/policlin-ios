@@ -138,9 +138,8 @@ class pesquiserCoop: UIViewController {
         if !self.codCopSelecionado.isEmpty{
             p["copartCod"] = self.codCopSelecionado
         }
-        if !self.codDescCopSelecionado.isEmpty{
-            p["copartDes"] = procedimento
-        }
+
+        p["tussDes"] = procedimento
         
         MAPPManager.getValoresCoparticipacao(params: p, success: { (network) in
             let valores = network.sdtValoresCopart ?? []

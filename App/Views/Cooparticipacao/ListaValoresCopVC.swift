@@ -15,7 +15,7 @@ class ListaValoresCopVC: UIViewController, UITableViewDelegate, UITableViewDataS
     var lista: [ValoresCopartResponse] = []
     var lista1: [itensExtratoCopart] = []
     var pesquisa = true
-    var isFM = false
+    var isFM = true
     
     
     override func viewDidLoad() {
@@ -45,10 +45,12 @@ class ListaValoresCopVC: UIViewController, UITableViewDelegate, UITableViewDataS
     
     func verifyCopart(){
         MAPPManager.getPermissao(success: { (network) in
-            self.isFM = (network.copartFM?.isEmpty) ?? true
+            self.isFM = network.copartFM == "FM"
+            self.tableView.reloadData()
             self.hideLoader()
         }) { (msg, status) in
             self.hideLoader()
+            self.tableView.reloadData()
             self.showErrorAlert(message: msg)
         }
     }

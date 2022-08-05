@@ -9,7 +9,7 @@
 import UIKit
 import LGSideMenuController
 
-class HomeViewController: LGSideMenuController {
+class HomeViewController: UIViewController {
 //
     
     
@@ -157,7 +157,7 @@ class HomeViewController: LGSideMenuController {
     }
     
     @objc func didtapSide() {
-        self.showLeftViewAnimated(sender: nil)
+        (UIApplication.shared.windows.first?.rootViewController as? LGSideMenuController)?.showLeftView()
     }
     
     func setupBannersCollection() {
@@ -370,15 +370,15 @@ extension HomeViewController: UICollectionViewDataSource, UICollectionViewDelega
 
 extension HomeViewController: LGSideMenuDelegate {
     func didTransformRootView(sideMenuController: LGSideMenuController, percentage: CGFloat) {
-        print("didTransformRootView")
+        
     }
     
     func didTransformLeftView(sideMenuController: LGSideMenuController, percentage: CGFloat) {
-        print("didTransformLeftView")
+        
     }
     
     func didTransformRightView(sideMenuController: LGSideMenuController, percentage: CGFloat) {
-        print("didTransformRightView")
+        
     }
     
     func didHideLeftView(_ leftView: UIView, sideMenuController: LGSideMenuController) {
