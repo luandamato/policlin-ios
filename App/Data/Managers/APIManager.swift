@@ -31,7 +31,7 @@ class APIManager {
             } else if let token = UserDefaults.standard.string(forKey: KEY_USER_TOKEN) {
                 parameters["token"] = token
             }
-//            print("\n\n\n\nPOST \((baseURL == nil) ? API_URL + service : baseURL! + service)")
+//            print("\n\n\n\nPOST \((baseURL == nil) ? API_URL_MAPP + service : baseURL! + service)")
 //            print(parameters as Any)
             
 //            let configuration = URLSessionConfiguration.default
@@ -40,7 +40,7 @@ class APIManager {
 //            let mySessionManager = Alamofire.SessionManager(configuration: configuration)
             
             Alamofire.request(
-                (baseURL == nil) ? API_URL + service : baseURL! + service,
+                (baseURL == nil) ? API_URL_MAPP + service : baseURL! + service,
                 method: .post,
                 parameters: parameters,
                 encoding: JSONEncoding.default,
@@ -71,10 +71,10 @@ class APIManager {
             } else if let token = UserDefaults.standard.string(forKey: KEY_USER_TOKEN) {
                 parameters["token"] = token
             }
-//            print("\n\n\n\GET \(API_URL + service)")
+//            print("\n\n\n\GET \(API_URL_MAPP + service)")
 //            print(parameters as Any)
             Alamofire.request(
-                API_URL + service,
+                API_URL_MAPP + service,
                 method:.get,
                 parameters: parameters,
                 headers: headers
@@ -102,7 +102,7 @@ class APIManager {
         if(isConnectedToInternet){
             
             Alamofire.request(
-                API_URL + service,
+                API_URL_MAPP + service,
                 method: .put,
                 parameters: params,
                 encoding: JSONEncoding.default,
@@ -132,7 +132,7 @@ class APIManager {
         if(isConnectedToInternet){
             
             Alamofire.request(
-                API_URL + service,
+                API_URL_MAPP + service,
                 method: .delete,
                 parameters: params,
                 encoding: JSONEncoding.default,
@@ -188,7 +188,7 @@ class APIManager {
                     }
                 }
                 
-            }, to: API_URL + service, headers: headers)
+            }, to: API_URL_MAPP + service, headers: headers)
             { (result) in
                 switch result {
                 case .success(let upload, _, _):

@@ -34,3 +34,7 @@ end
 target 'Policlin' do
     myPods
 end
+
+target 'Policlin DEV' do
+    myPods
+end

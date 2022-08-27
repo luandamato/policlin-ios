@@ -30,7 +30,7 @@ class barcodeVC: UIViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
-        self.title = "2º VIA BOLETO"
+        self.title = "2ª VIA BOLETO"
         self.setup()
         self.setupTableView()
         self.getBoletos()
@@ -118,6 +118,7 @@ class barcodeVC: UIViewController {
         self.showLoader()
         var p: [String: Any] = [:]
         if let token = UserDefaults.standard.string(forKey: KEY_USER_TOKEN) {
+            print(token)
             p["token"] = token
         }
         p["opcao"] = opcao

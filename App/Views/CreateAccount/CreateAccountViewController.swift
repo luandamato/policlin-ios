@@ -120,7 +120,7 @@ class CreateAccountViewController: UIViewController {
         
         step2OrdemTextField.keyboardType = .numberPad
         step2OrdemTextField.validateBlock = {
-            return (self.step2OrdemTextField.text?.count ?? 0) == 2
+            return (self.step2OrdemTextField.text?.count ?? 0) >= 1
         }
         
         step2ContractTextField.keyboardType = .numberPad
