@@ -9,7 +9,7 @@
 import UIKit
 import LGSideMenuController
 
-class SideMenuViewController: UIViewController {
+class SideMenuViewController: LGSideMenuController {
 
     // MARK: - Outlets
     @IBOutlet weak var userPictureImageView: CataoUIImageView!
@@ -64,12 +64,12 @@ class SideMenuViewController: UIViewController {
     }
     
     @objc func didTapHome() {
-        self.hideLeftViewAnimated(nil)
+        self.hideLeftView()
     }
     
     @objc func didTapProfile() {
         self.verifyUserLoggedAlert {
-            self.hideLeftViewAnimated(nil)
+            self.hideLeftView()
             let nav = ((UIApplication.shared.windows.first?.rootViewController as? LGSideMenuController)?.rootViewController as? UINavigationController)
             nav?.pushViewController(ProfileViewController(), animated: true)
         }
@@ -77,26 +77,26 @@ class SideMenuViewController: UIViewController {
     
     @objc func didTapPreferences() {
         self.verifyUserLoggedAlert {
-            self.hideLeftViewAnimated(nil)
+            self.hideLeftView()
             let nav = ((UIApplication.shared.windows.first?.rootViewController as? LGSideMenuController)?.rootViewController as? UINavigationController)
             nav?.pushViewController(PreferencesViewController(), animated: true)
         }
     }
     
     @objc func didTapInformations() {
-        self.hideLeftViewAnimated(nil)
+        self.hideLeftView()
         let nav = ((UIApplication.shared.windows.first?.rootViewController as? LGSideMenuController)?.rootViewController as? UINavigationController)
         nav?.pushViewController(InformationsViewController(), animated: true)
     }
     
     @objc func didTapUnits() {
-        self.hideLeftViewAnimated(nil)
+        self.hideLeftView()
         let nav = ((UIApplication.shared.windows.first?.rootViewController as? LGSideMenuController)?.rootViewController as? UINavigationController)
         nav?.pushViewController(PoliclinUnitsViewController(), animated: true)
     }
     
     @objc func didTapLinks() {
-        self.hideLeftViewAnimated(nil)
+        self.hideLeftView()
         let nav = ((UIApplication.shared.windows.first?.rootViewController as? LGSideMenuController)?.rootViewController as? UINavigationController)
         nav?.pushViewController(LinksViewController(), animated: true)
     }
@@ -105,6 +105,10 @@ class SideMenuViewController: UIViewController {
         if let url = URL(string: "tel://1221392599") {
             UIApplication.shared.open(url, options: [:], completionHandler: nil)
         }
+    }
+    
+    private func hideLeftView() {
+        (UIApplication.shared.windows.first?.rootViewController as? LGSideMenuController)?.hideLeftView()
     }
 
 }

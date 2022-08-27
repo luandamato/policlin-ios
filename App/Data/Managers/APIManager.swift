@@ -31,14 +31,22 @@ class APIManager {
             } else if let token = UserDefaults.standard.string(forKey: KEY_USER_TOKEN) {
                 parameters["token"] = token
             }
-
+//            print("\n\n\n\nPOST \((baseURL == nil) ? API_URL_MAPP + service : baseURL! + service)")
+//            print(parameters as Any)
+            
+//            let configuration = URLSessionConfiguration.default
+//            configuration.requestCachePolicy = .reloadIgnoringLocalAndRemoteCacheData // or whatever you want
+//            configuration.urlCache = nil
+//            let mySessionManager = Alamofire.SessionManager(configuration: configuration)
+            
             Alamofire.request(
-                (baseURL == nil) ? API_URL + service : baseURL! + service,
+                (baseURL == nil) ? API_URL_MAPP + service : baseURL! + service,
                 method: .post,
                 parameters: parameters,
                 encoding: JSONEncoding.default,
                 headers: headers
             ).responseString(completionHandler: { (response) in
+//                    print(response)
                     self.responseBlock(response: response, success: { (data) in
                         success?(data)
                     }, error: { (errorMessage, status) in
@@ -63,8 +71,10 @@ class APIManager {
             } else if let token = UserDefaults.standard.string(forKey: KEY_USER_TOKEN) {
                 parameters["token"] = token
             }
+//            print("\n\n\n\GET \(API_URL_MAPP + service)")
+//            print(parameters as Any)
             Alamofire.request(
-                API_URL + service,
+                API_URL_MAPP + service,
                 method:.get,
                 parameters: parameters,
                 headers: headers
@@ -92,7 +102,7 @@ class APIManager {
         if(isConnectedToInternet){
             
             Alamofire.request(
-                API_URL + service,
+                API_URL_MAPP + service,
                 method: .put,
                 parameters: params,
                 encoding: JSONEncoding.default,
@@ -122,7 +132,7 @@ class APIManager {
         if(isConnectedToInternet){
             
             Alamofire.request(
-                API_URL + service,
+                API_URL_MAPP + service,
                 method: .delete,
                 parameters: params,
                 encoding: JSONEncoding.default,
@@ -178,7 +188,7 @@ class APIManager {
                     }
                 }
                 
-            }, to: API_URL + service, headers: headers)
+            }, to: API_URL_MAPP + service, headers: headers)
             { (result) in
                 switch result {
                 case .success(let upload, _, _):
@@ -220,6 +230,7 @@ class APIManager {
         switch response.result {
         case .success (let data):
 //            print(data)
+            print(response.response?.statusCode)
             if let statusCode = response.response?.statusCode, (statusCode < 200 || statusCode >= 300) {
                 if let errorBlock = error {
                     let errorJson = ErrorResponse(json: data)

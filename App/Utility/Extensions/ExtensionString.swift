@@ -262,6 +262,42 @@ extension String {
         return dateFormatter.date(from: self)
     }
     
+    func toDateBR() -> String {
+        if self.isEmpty {
+            return ""
+        } else {
+            let dateBRArray = self.components(separatedBy: "-")
+            let dia   = dateBRArray[2]
+            let mes = dateBRArray[1]
+            let ano = dateBRArray[0]
+            let dateBr = dia + "/" + mes + "/" + ano
+            return dateBr
+        }
+    }
+    
+    func dateToMonthYear() -> String {
+        if self.isEmpty {
+            return ""
+        } else {
+            let dateBRArray = self.components(separatedBy: "-")
+            let mes = dateBRArray[1]
+            let ano = dateBRArray[0]
+            let dateBr = mes + "/" + ano
+            return dateBr
+        }
+    }
+    
+    func  toBool() -> Bool {
+            switch self.lowercased() {
+            case "true", "True", "1":
+                return true
+            case "false", "False":
+                return false
+            default:
+                return false
+            }
+        }
+    
     
     
     

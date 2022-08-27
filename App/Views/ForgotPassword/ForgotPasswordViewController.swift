@@ -46,7 +46,7 @@ class ForgotPasswordViewController: UIViewController {
         
         ordemTextField.keyboardType = .numberPad
         ordemTextField.validateBlock = {
-            return (self.ordemTextField.text?.count ?? 0) == 2
+            return (self.ordemTextField.text?.count ?? 0) >= 1
         }
         
         emailTextField.setup(textFieldType: .EMAIL)

@@ -10,17 +10,27 @@ import UIKit
 import LGSideMenuController
 
 class HomeViewController: UIViewController {
-
+//
+    
+    
+    @IBOutlet weak var collection: UICollectionView!
     let BANNER_CELL_IDENTIFIER = "BannerCollectionViewCell"
+    
+    var imgs = [CellHome(id: 1, img: "medical_guide"),
+                CellHome(id: 4, img: "health_insurance"),
+                CellHome(id: 5, img: "home_boleto"),
+                //CellHome(id: 8, img: "autorizador_home"),
+                CellHome(id: 3, img: "favorites"),
+                CellHome(id: 2, img: "own_network"),
+                CellHome(id: 7, img: "extrato_home"),
+                CellHome(id: 6, img: "pesquisa_valores_home")]
+    //CellHome(id: 8, img: "autorizador_home")
+    
     
     @IBOutlet weak var userInfosLabel: UILabel!
     @IBOutlet weak var bannersCollectionView: UICollectionView!
     @IBOutlet weak var bannersPageControl: UIPageControl!
     
-    @IBOutlet weak var medicalGuideImageView: UIImageView!
-    @IBOutlet weak var ownNetworkImageView: UIImageView!
-    @IBOutlet weak var favoritesImageView: UIImageView!
-    @IBOutlet weak var healthInsuranceImageView: UIImageView!
     @IBOutlet weak var loaderBanners: UIActivityIndicatorView!
     
     var carouselStarted = false
@@ -31,6 +41,39 @@ class HomeViewController: UIViewController {
         super.viewDidLoad()
         downloadData()
         setup()
+        
+        self.collection.translatesAutoresizingMaskIntoConstraints = false
+//        let altura = self.imgs.count * 120
+        self.collection.heightAnchor.constraint(equalToConstant: CGFloat(800)).isActive = true
+        
+        self.verifyUserLogged {
+            self.verificaBoleto()
+        }
+    }
+    
+    func verificaBoleto(){
+        MAPPManager.getPermissao(success: { (network) in
+            let permiteBoleto = network.boleto?.toBool() ?? false
+            let permiteFm = (network.copartFM?.isEmpty) ?? true
+            if !permiteBoleto{
+                if let index = self.imgs.firstIndex(where: {$0.id == 5}){
+                    self.imgs.remove(at: index)
+                }
+            }
+            if permiteFm{
+                if let index = self.imgs.firstIndex(where: {$0.id == 6}){
+                    self.imgs.remove(at: index)
+                }
+                if let index = self.imgs.firstIndex(where: {$0.id == 7}){
+                    self.imgs.remove(at: index)
+                }
+            }
+            self.collection.reloadData()
+            self.hideLoader()
+        }) { (msg, status) in
+            self.hideLoader()
+            self.showErrorAlert(message: msg)
+        }
     }
     
     override func viewWillAppear(_ animated: Bool) {
@@ -114,7 +157,7 @@ class HomeViewController: UIViewController {
     }
     
     @objc func didtapSide() {
-        self.showLeftViewAnimated(nil)
+        (UIApplication.shared.windows.first?.rootViewController as? LGSideMenuController)?.showLeftView()
     }
     
     func setupBannersCollection() {
@@ -122,20 +165,33 @@ class HomeViewController: UIViewController {
         self.bannersCollectionView.dataSource = self
         
         self.bannersCollectionView.registerNib(named: BANNER_CELL_IDENTIFIER)
+        
+        collection.delegate = self
+        collection.dataSource = self
+        self.collection.registerNib(named: "HomeCell")
     }
     
     func setupTaps() {
-        let medicalTap = UITapGestureRecognizer(target: self, action: #selector(didTapMedicalGuide))
-        medicalGuideImageView.addGestureRecognizer(medicalTap)
-        
-        let networkTap = UITapGestureRecognizer(target: self, action: #selector(didTapOwnNetwork))
-        ownNetworkImageView.addGestureRecognizer(networkTap)
-        
-        let favoritesTap = UITapGestureRecognizer(target: self, action: #selector(didTapFavorites))
-        favoritesImageView.addGestureRecognizer(favoritesTap)
-        
-        let healthTap = UITapGestureRecognizer(target: self, action: #selector(didTapHealthInsurance))
-        healthInsuranceImageView.addGestureRecognizer(healthTap)
+//        let medicalTap = UITapGestureRecognizer(target: self, action: #selector(didTapMedicalGuide))
+//        medicalGuideImageView.addGestureRecognizer(medicalTap)
+//        
+//        let networkTap = UITapGestureRecognizer(target: self, action: #selector(didTapOwnNetwork))
+//        ownNetworkImageView.addGestureRecognizer(networkTap)
+//        
+//        let favoritesTap = UITapGestureRecognizer(target: self, action: #selector(didTapFavorites))
+//        favoritesImageView.addGestureRecognizer(favoritesTap)
+//        
+//        let healthTap = UITapGestureRecognizer(target: self, action: #selector(didTapHealthInsurance))
+//        healthInsuranceImageView.addGestureRecognizer(healthTap)
+//        
+//        let barCodeTap = UITapGestureRecognizer(target: self, action: #selector(didTapBarCode))
+//        barcode.addGestureRecognizer(barCodeTap)
+//        
+//        let copTap = UITapGestureRecognizer(target: self, action: #selector(didTapCoparticipacao))
+//        coparticipacao.addGestureRecognizer(copTap)
+//        
+//        let extrato = UITapGestureRecognizer(target: self, action: #selector(didTapExtrato))
+//        extratoCop.addGestureRecognizer(extrato)
     }
     
     func downloadData() {
@@ -168,6 +224,24 @@ class HomeViewController: UIViewController {
     @objc func didTapHealthInsurance() {
         self.verifyUserLoggedAlert {
             self.navigationController?.pushViewController(HealthInsuranceViewController(), animated: true)
+        }
+    }
+    
+    @objc func didTapBarCode() {
+        self.verifyUserLoggedAlert {
+            self.navigationController?.pushViewController(barcodeVC(), animated: true)
+        }
+    }
+    
+    @objc func didTapCoparticipacao() {
+        self.verifyUserLoggedAlert {
+            self.navigationController?.pushViewController(pesquiserCoop(), animated: true)
+        }
+    }
+    
+    @objc func didTapExtrato() {
+        self.verifyUserLoggedAlert {
+            self.navigationController?.pushViewController(filtroValoresCopVC(), animated: true)
         }
     }
     
@@ -206,43 +280,109 @@ class HomeViewController: UIViewController {
 }
 
 extension HomeViewController: UICollectionViewDataSource, UICollectionViewDelegate, UICollectionViewDelegateFlowLayout {
-    
+
     func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, sizeForItemAt indexPath: IndexPath) -> CGSize {
+        if collectionView == self.collection{
+            let flowayout = collectionViewLayout as? UICollectionViewFlowLayout
+            let space: CGFloat = (flowayout?.minimumInteritemSpacing ?? 0.0) + (flowayout?.sectionInset.left ?? 0.0) + (flowayout?.sectionInset.right ?? 0.0)
+            let size:CGFloat = (collection.frame.size.width - space) / 2.0
+            return CGSize(width: size, height: size)
+        }
         return CGSize(width: UIScreen.main.bounds.size.width, height: self.bannersCollectionView.bounds.size.height)
     }
-    
+
     func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, minimumLineSpacingForSectionAt section: Int) -> CGFloat {
         return 0
     }
-    
+
     func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, minimumInteritemSpacingForSectionAt section: Int) -> CGFloat {
         return 0
     }
-    
+
     func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
+        if collectionView == self.collection{
+            return self.imgs.count
+        }
         return self.viewModel.getNumberOfBanners()
     }
-    
+
     func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
+        if collectionView == self.collection{
+            if let cell = collectionView.dequeueReusableCell(withReuseIdentifier: "HomeCell", for: indexPath) as? HomeCell{
+                cell.img.image = UIImage(named: self.imgs[indexPath.row].imagem ?? "")
+                return cell
+            }
+
+            return UICollectionViewCell()
+        }
         let cell = collectionView.dequeueReusableCell(withReuseIdentifier: BANNER_CELL_IDENTIFIER, for: indexPath) as! BannerCollectionViewCell
         cell.setup(banner: self.viewModel.getBanner(atIndex: indexPath.row))
         return cell
     }
-    
+
     func collectionView(_ collectionView: UICollectionView, willDisplay cell: UICollectionViewCell, forItemAt indexPath: IndexPath) {
-        self.bannersPageControl.currentPage = indexPath.item
-    }
-    
-    func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
-        if let urlString = self.viewModel.getBanner(atIndex: indexPath.row).url, let url = URL(string: urlString) {
-            UIApplication.shared.open(url, options: [:], completionHandler: nil)
+        if collectionView != self.collection{
+            self.bannersPageControl.currentPage = indexPath.item
         }
     }
-    
+
+    func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
+        if collectionView == self.collection{
+            let id = self.imgs[indexPath.row].id
+            switch id{
+            case 1:
+                self.didTapMedicalGuide()
+                break
+            case 2:
+                self.didTapOwnNetwork()
+                break
+            case 3:
+                self.didTapFavorites()
+                break
+            case 4:
+                self.didTapHealthInsurance()
+                break
+            case 5:
+                self.didTapBarCode()
+                break
+            case 6:
+                self.didTapCoparticipacao()
+                break
+            case 7:
+                self.didTapExtrato()
+                break
+            case 8:
+                //self.didTapMedicalGuide()
+                break
+            default:
+                break
+            }
+            
+        }
+        else{
+            if let urlString = self.viewModel.getBanner(atIndex: indexPath.row).url, let url = URL(string: urlString) {
+                UIApplication.shared.open(url, options: [:], completionHandler: nil)
+            }
+        }
+    }
+
 }
 
 extension HomeViewController: LGSideMenuDelegate {
+    func didTransformRootView(sideMenuController: LGSideMenuController, percentage: CGFloat) {
+        
+    }
+    
+    func didTransformLeftView(sideMenuController: LGSideMenuController, percentage: CGFloat) {
+        
+    }
+    
+    func didTransformRightView(sideMenuController: LGSideMenuController, percentage: CGFloat) {
+        
+    }
+    
     func didHideLeftView(_ leftView: UIView, sideMenuController: LGSideMenuController) {
         checkUserLogged()
     }
 }
+

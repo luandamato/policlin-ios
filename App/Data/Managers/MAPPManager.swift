@@ -201,4 +201,63 @@ class MAPPManager: APIManager {
         }
     }
     
+    static func getBoletos(params: [String: Any]?, success: ((ListaBoletos) -> Void)?, error: ((String, Int) -> Void)? ){
+        postToAPIService(baseURL: API_URL_APIAPP, service: GET_BOLETOS, params: params, success: { (response) in
+            success?(ListaBoletos(json: response))
+        }) { (err, statusCode) in
+            error?(err, statusCode)
+        }
+    }
+    
+    static func getPermissao(success: ((acessoBotoes) -> Void)?, error: ((String, Int) -> Void)? ){
+        postToAPIService(baseURL: API_URL_APIAPP, service: GET_PERMISSAO, params: nil, success: { (response) in
+            success?(acessoBotoes(json: response))
+        }) { (err, statusCode) in
+            error?(err, statusCode)
+        }
+    }
+    
+    
+    static func getCombos(params: [String: Any]?, success: ((ListaCombos) -> Void)?, error: ((String, Int) -> Void)? ){
+        postToAPIService(baseURL: API_URL_APIAPP, service: GET_COMBOS, params: params, success: { (response) in
+            success?(ListaCombos(json: response))
+        }) { (err, statusCode) in
+            error?(err, statusCode)
+        }
+    }
+    
+    static func getValoresCoparticipacao(params: [String: Any]?, success: ((ListaValoresCopart) -> Void)?, error: ((String, Int) -> Void)? ){
+        postToAPIService(baseURL: API_URL_APIAPP, service: GET_VALORES_COPARTICIPACAO, params: params, success: { (response) in
+            success?(ListaValoresCopart(json: response))
+        }) { (err, statusCode) in
+            error?(err, statusCode)
+        }
+    }
+    
+    static func getAnosCombo(success: ((ListaCombosInt) -> Void)?, error: ((String, Int) -> Void)? ){
+        postToAPIService(baseURL: API_URL_APIAPP, service: "/apiExtratoCopartComboAno", params: nil, success: { (response) in
+            success?(ListaCombosInt(json: response))
+        }) { (err, statusCode) in
+            error?(err, statusCode)
+        }
+    }
+    
+    
+    static func getMesesCombo(ano: Int, success: ((ListaCombosInt) -> Void)?, error: ((String, Int) -> Void)? ){
+        let params = ["ano": ano]
+        postToAPIService(baseURL: API_URL_APIAPP, service: "/apiExtratoCopartComboMes", params: params, success: { (response) in
+            success?(ListaCombosInt(json: response))
+        }) { (err, statusCode) in
+            error?(err, statusCode)
+        }
+    }
+    
+    static func getExtratoCoparticipacao(params: [String: Any]?, success: ((ListaExtratoCopart) -> Void)?, error: ((String, Int) -> Void)? ){
+        postToAPIService(baseURL: API_URL_APIAPP, service: "/apiExtratoCoparticipacao", params: params, success: { (response) in
+            success?(ListaExtratoCopart(json: response))
+        }) { (err, statusCode) in
+            error?(err, statusCode)
+        }
+    }
+    
 }
