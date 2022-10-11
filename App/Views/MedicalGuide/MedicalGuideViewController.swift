@@ -2,7 +2,7 @@
 //  MedicalGuideViewController.swift
 //  Catao
 //
-//  Created by Victor Catão on 31/12/18.
+//  Created by Policlin on 31/12/18.
 //  Copyright © 2018 Catao. All rights reserved.
 //
 

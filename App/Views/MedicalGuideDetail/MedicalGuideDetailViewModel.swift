@@ -2,7 +2,7 @@
 //  MedicalGuideDetailViewModel.swift
 //  Project
 //
-//  Created by Victor Catão on 09/01/19.
+//  Created by Policlin on 09/01/19.
 //  Copyright (c) 2019 Victor Catao. All rights reserved.
 //
 

@@ -2,13 +2,15 @@
 //  CheckboxButton.swift
 //  Catao
 //
-//  Created by Victor Catão on 31/12/18.
+//  Created by Policlin on 31/12/18.
 //  Copyright © 2018 Catao. All rights reserved.
 //
 
 import UIKit
 
 class CheckboxButton: UIButton {
+    
+    var onClick: (() -> Void)? = nil
 
     override func draw(_ rect: CGRect) {
         self.setBackgroundImage(UIImage(named:"ic_checkbox_empty"), for: .normal)
@@ -21,6 +23,7 @@ class CheckboxButton: UIButton {
     
     @objc func didClick() {
         self.isSelected = !(self.isSelected)
+        onClick?()
     }
     
 }

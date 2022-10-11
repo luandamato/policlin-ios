@@ -2,8 +2,8 @@
 //  UpdatePasswordRequest.swift
 //  Policlin
 //
-//  Created by Victor Catão on 14/01/19.
-//  Copyright © 2019 Mobile2You. All rights reserved.
+//  Created by Policlin on 14/01/19.
+//  Copyright © 2019 Policlin. All rights reserved.
 //
 
 import Foundation

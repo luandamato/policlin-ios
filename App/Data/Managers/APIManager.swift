@@ -18,8 +18,15 @@ class APIManager {
     }
     
     private static var headers: HTTPHeaders? {
-        let versao = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as! String
-        return ["plataforma": "I", "versao": versao]
+        var dic: [String: String] = [:]
+       
+        if let token = UserDefaults.standard.string(forKey: KEY_USER_TOKEN) {
+            dic["token"] = token
+        }
+        
+        dic["versao"] = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String
+        dic["plataforma"] = "I"
+        return dic
     }
  
     static func postToAPIService(baseURL: String? = nil, service: String, params: [String: Any]?, success: ((String) -> Void)? , error: ((String, Int) -> Void)? ){

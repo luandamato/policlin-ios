@@ -2,8 +2,8 @@
 //  LinksViewController.swift
 //  Project
 //
-//  Created by Victor Catão on 13/01/19.
-//  Copyright (c) 2019 Mobile2You. All rights reserved.
+//  Created by Policlin on 13/01/19.
+//  Copyright (c) 2019 Policlin. All rights reserved.
 //
 
 import UIKit

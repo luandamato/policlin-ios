@@ -2,7 +2,7 @@
 //  MedicalGuideListViewController.swift
 //  Project
 //
-//  Created by Victor Catão on 07/01/19.
+//  Created by Policlin on 07/01/19.
 //  Copyright (c) 2019 Victor Catao. All rights reserved.
 //
 

@@ -10,8 +10,6 @@ import UIKit
 import LGSideMenuController
 
 class HomeViewController: UIViewController {
-//
-    
     
     @IBOutlet weak var collection: UICollectionView!
     let BANNER_CELL_IDENTIFIER = "BannerCollectionViewCell"
@@ -19,13 +17,10 @@ class HomeViewController: UIViewController {
     var imgs = [CellHome(id: 1, img: "medical_guide"),
                 CellHome(id: 4, img: "health_insurance"),
                 CellHome(id: 5, img: "home_boleto"),
-                //CellHome(id: 8, img: "autorizador_home"),
                 CellHome(id: 3, img: "favorites"),
                 CellHome(id: 2, img: "own_network"),
                 CellHome(id: 7, img: "extrato_home"),
                 CellHome(id: 6, img: "pesquisa_valores_home")]
-    //CellHome(id: 8, img: "autorizador_home")
-    
     
     @IBOutlet weak var userInfosLabel: UILabel!
     @IBOutlet weak var bannersCollectionView: UICollectionView!
@@ -43,7 +38,6 @@ class HomeViewController: UIViewController {
         setup()
         
         self.collection.translatesAutoresizingMaskIntoConstraints = false
-//        let altura = self.imgs.count * 120
         self.collection.heightAnchor.constraint(equalToConstant: CGFloat(800)).isActive = true
         
         self.verifyUserLogged {
@@ -101,6 +95,16 @@ class HomeViewController: UIViewController {
     }
     
     func setupNavigation(disappear: Bool) {
+        
+        if viewModel.isUserLogged {
+            navigationItem.rightBarButtonItem = UIBarButtonItem(
+                image: UIImage(named: "ic-notification"),
+                style: .plain,
+                target: self,
+                action: #selector(didTapNotifications))
+        } else {
+            navigationItem.rightBarButtonItem = .none
+        }
         
         if disappear {
             if #available(iOS 15.0, *) {
@@ -275,6 +279,10 @@ class HomeViewController: UIViewController {
         alert.addAction(ok)
         
         self.present(alert, animated: true, completion: nil)
+    }
+    
+    @objc private func didTapNotifications() {
+        navigationController?.pushViewController(NotificationsViewController(), animated: true)
     }
     
 }

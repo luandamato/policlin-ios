@@ -2,7 +2,7 @@
 //  MedicalGuideRequest.swift
 //  Policlin
 //
-//  Created by Victor Catão on 06/01/19.
+//  Created by Policlin on 06/01/19.
 //  Copyright © 2019 Victor Catao. All rights reserved.
 //
 

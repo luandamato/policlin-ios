@@ -3,7 +3,7 @@
 //  Policlin
 //
 //  Created by Luan Damato on 05/07/22.
-//  Copyright © 2022 Mobile2You. All rights reserved.
+//  Copyright © 2022 Policlin. All rights reserved.
 //
 
 import Foundation

@@ -38,3 +38,13 @@ end
 target 'Policlin DEV' do
     myPods
 end
+
+post_install do |installer|
+  installer.generated_projects.each do |project|
+    project.targets.each do |target|
+        target.build_configurations.each do |config|
+            config.build_settings["DEVELOPMENT_TEAM"] = "77P7ZBRH25"
+         end
+    end
+  end
+end

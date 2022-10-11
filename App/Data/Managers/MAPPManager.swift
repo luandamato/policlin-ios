@@ -2,7 +2,7 @@
 //  MAPPManager.swift
 //  Catao
 //
-//  Created by Victor Catão on 30/12/18.
+//  Created by Policlin on 30/12/18.
 //  Copyright © 2018 Catao. All rights reserved.
 //
 
@@ -255,6 +255,23 @@ class MAPPManager: APIManager {
     static func getExtratoCoparticipacao(params: [String: Any]?, success: ((ListaExtratoCopart) -> Void)?, error: ((String, Int) -> Void)? ){
         postToAPIService(baseURL: API_URL_APIAPP, service: "/apiExtratoCoparticipacao", params: params, success: { (response) in
             success?(ListaExtratoCopart(json: response))
+        }) { (err, statusCode) in
+            error?(err, statusCode)
+        }
+    }
+    
+    static func getNotifications(success: ((NotificationResponse) -> Void)?, error: ((String, Int) -> Void)? ){
+        getToAPIService(service: "/MAPP_Notificacoes", params: nil, success: { (response) in
+            success?(NotificationResponse(json: response))
+        }) { (err, statusCode) in
+            error?(err, statusCode)
+        }
+    }
+    
+    
+    static func deleteNotifications(ids: [String], success: (() -> Void)?, error: ((String, Int) -> Void)? ){
+        postToAPIService(service: "/MAPP_Notificacoes", params: ["id": ids.joined(separator: ",")], success: { (response) in
+            success?()
         }) { (err, statusCode) in
             error?(err, statusCode)
         }

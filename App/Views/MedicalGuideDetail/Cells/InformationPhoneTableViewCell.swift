@@ -2,8 +2,8 @@
 //  InformationPhoneTableViewCell.swift
 //  Policlin
 //
-//  Created by Victor Catão on 30/05/22.
-//  Copyright © 2022 Mobile2You. All rights reserved.
+//  Created by Policlin on 30/05/22.
+//  Copyright © 2022 Policlin. All rights reserved.
 //
 
 import UIKit

@@ -3,7 +3,7 @@
 //  Project
 //
 //  Created by Luan Damato on 01/07/22.
-//  Copyright © 2022 Mobile2You. All rights reserved.
+//  Copyright © 2022 Policlin. All rights reserved.
 //
 
 import UIKit
