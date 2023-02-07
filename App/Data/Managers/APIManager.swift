@@ -38,8 +38,8 @@ class APIManager {
             } else if let token = UserDefaults.standard.string(forKey: KEY_USER_TOKEN) {
                 parameters["token"] = token
             }
-//            print("\n\n\n\nPOST \((baseURL == nil) ? API_URL_MAPP + service : baseURL! + service)")
-//            print(parameters as Any)
+            print("\n\n\n\nPOST \((baseURL == nil) ? API_URL_MAPP + service : baseURL! + service)")
+            print(parameters as Any)
             
 //            let configuration = URLSessionConfiguration.default
 //            configuration.requestCachePolicy = .reloadIgnoringLocalAndRemoteCacheData // or whatever you want
@@ -53,7 +53,7 @@ class APIManager {
                 encoding: JSONEncoding.default,
                 headers: headers
             ).responseString(completionHandler: { (response) in
-//                    print(response)
+                    print(response)
                     self.responseBlock(response: response, success: { (data) in
                         success?(data)
                     }, error: { (errorMessage, status) in

@@ -20,7 +20,8 @@ class HomeViewController: UIViewController {
                 CellHome(id: 3, img: "favorites"),
                 CellHome(id: 2, img: "own_network"),
                 CellHome(id: 7, img: "extrato_home"),
-                CellHome(id: 6, img: "pesquisa_valores_home")]
+                CellHome(id: 6, img: "pesquisa_valores_home"),
+                CellHome(id: 8, img: "home_IR")]
     
     @IBOutlet weak var userInfosLabel: UILabel!
     @IBOutlet weak var bannersCollectionView: UICollectionView!
@@ -49,6 +50,7 @@ class HomeViewController: UIViewController {
         MAPPManager.getPermissao(success: { (network) in
             let permiteBoleto = network.boleto?.toBool() ?? false
             let permiteFm = (network.copartFM?.isEmpty) ?? true
+            let permiteIR = network.IR?.toBool() ?? false
             if !permiteBoleto{
                 if let index = self.imgs.firstIndex(where: {$0.id == 5}){
                     self.imgs.remove(at: index)
@@ -59,6 +61,11 @@ class HomeViewController: UIViewController {
                     self.imgs.remove(at: index)
                 }
                 if let index = self.imgs.firstIndex(where: {$0.id == 7}){
+                    self.imgs.remove(at: index)
+                }
+            }
+            if !permiteIR{
+                if let index = self.imgs.firstIndex(where: {$0.id == 8}){
                     self.imgs.remove(at: index)
                 }
             }
@@ -249,6 +256,12 @@ class HomeViewController: UIViewController {
         }
     }
     
+    @objc func didTapIR() {
+        self.verifyUserLoggedAlert {
+            self.navigationController?.pushViewController(ListIRVC(), animated: true)
+        }
+    }
+    
     func startCarousel() {
         if (!carouselStarted) {
             carouselStarted = true
@@ -360,7 +373,7 @@ extension HomeViewController: UICollectionViewDataSource, UICollectionViewDelega
                 self.didTapExtrato()
                 break
             case 8:
-                //self.didTapMedicalGuide()
+                self.didTapIR()
                 break
             default:
                 break

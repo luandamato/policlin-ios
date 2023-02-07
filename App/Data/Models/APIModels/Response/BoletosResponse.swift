@@ -26,7 +26,20 @@ class ListaBoletos: CataoModel {
 
 class acessoBotoes: CataoModel {
     var boleto: String?
+    var IR: String?
     var copartFM: String?
     var codAcao: Int?
     var msgInterna, msgExterna: String?
+}
+
+class ListaIR: CataoModel {
+    var listaIR: [ItemIR]?
+    var codAcao: Int?
+    var msgInterna, msgExterna: String?
+}
+
+class ItemIR: CataoModel{
+    var ano: String?
+    var descricao: String?
+    var link: String?
 }

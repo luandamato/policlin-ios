@@ -277,4 +277,11 @@ class MAPPManager: APIManager {
         }
     }
     
+    static func getListIR(success: ((ListaIR) -> Void)?, error: ((String, Int) -> Void)? ){
+        postToAPIService(baseURL: API_URL_APIAPP, service: GET_IR, params: nil, success: { (response) in
+            success?(ListaIR(json: response))
+        }) { (err, statusCode) in
+            error?(err, statusCode)
+        }
+    }
 }
