@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="21507" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="21505"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <collectionViewCell opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" id="gTV-IL-0wX" customClass="AutorizadorImgCell" customModule="Policlin" customModuleProvider="target">
+            <rect key="frame" x="0.0" y="0.0" width="80" height="80"/>
+            <autoresizingMask key="autoresizingMask"/>
+            <view key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center">
+                <rect key="frame" x="0.0" y="0.0" width="80" height="80"/>
+                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                <subviews>
+                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="ic_closed_place_waypoint_alert_32pt.png" translatesAutoresizingMaskIntoConstraints="NO" id="YGS-eH-XXZ">
+                        <rect key="frame" x="5" y="5" width="75" height="75"/>
+                    </imageView>
+                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="cancelImage" translatesAutoresizingMaskIntoConstraints="NO" id="hXM-be-rYs">
+                        <rect key="frame" x="0.0" y="0.0" width="15" height="15"/>
+                        <color key="backgroundColor" systemColor="systemGreenColor"/>
+                        <constraints>
+                            <constraint firstAttribute="width" constant="15" id="agC-Ma-X0A"/>
+                            <constraint firstAttribute="height" constant="15" id="ojy-Qf-K5P"/>
+                        </constraints>
+                    </imageView>
+                </subviews>
+            </view>
+            <viewLayoutGuide key="safeArea" id="ZTg-uK-7eu"/>
+            <constraints>
+                <constraint firstAttribute="trailing" secondItem="YGS-eH-XXZ" secondAttribute="trailing" id="341-QL-JVV"/>
+                <constraint firstItem="hXM-be-rYs" firstAttribute="top" secondItem="gTV-IL-0wX" secondAttribute="top" id="3OC-oX-qFM"/>
+                <constraint firstItem="hXM-be-rYs" firstAttribute="leading" secondItem="gTV-IL-0wX" secondAttribute="leading" id="7se-1d-dVN"/>
+                <constraint firstItem="YGS-eH-XXZ" firstAttribute="leading" secondItem="gTV-IL-0wX" secondAttribute="leading" constant="5" id="E5p-PP-eRh"/>
+                <constraint firstAttribute="bottom" secondItem="YGS-eH-XXZ" secondAttribute="bottom" id="dND-BT-gnm"/>
+                <constraint firstItem="YGS-eH-XXZ" firstAttribute="top" secondItem="gTV-IL-0wX" secondAttribute="top" constant="5" id="eQh-ze-Egs"/>
+            </constraints>
+            <connections>
+                <outlet property="img" destination="YGS-eH-XXZ" id="81b-7e-NXO"/>
+            </connections>
+            <point key="canvasLocation" x="27.480916030534349" y="19.718309859154932"/>
+        </collectionViewCell>
+    </objects>
+    <resources>
+        <image name="cancelImage" width="48" height="48"/>
+        <image name="ic_closed_place_waypoint_alert_32pt.png" width="32" height="32"/>
+        <systemColor name="systemGreenColor">
+            <color red="0.20392156862745098" green="0.7803921568627451" blue="0.34901960784313724" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+    </resources>
+</document>

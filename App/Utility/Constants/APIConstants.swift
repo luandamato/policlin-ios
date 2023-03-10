@@ -12,13 +12,11 @@ import Foundation
 let API_URL_MAPP = "http://policlinsaude.com.br/mapp/api"
 let API_URL_APIAPP = "http://policlinsaude.com.br/apiapp/rest"
 #else
-let API_URL_MAPP = "http://policlinsaude.com.br/mapp/api"
-let API_URL_APIAPP = "http://policlinsaude.com.br/apiapp/rest"
+let API_URL_MAPP = "http://policlinsaude.com.br/mapp2/api"
+let API_URL_APIAPP = "http://policlinsaude.com.br/apiapp_prot/rest"
 #endif
 
 
-//let API_URL_MAPP = "http://policlinsaude.com.br/mapp2/api"
-//let API_URL_APIAPP = "http://policlinsaude.com.br/apiapp_prot/rest"
 
 
 
@@ -65,3 +63,6 @@ let GET_PERMISSAO = "/apiAcessoBotoes"
 let GET_COMBOS = "/APIValoresCopartCombos"
 let GET_VALORES_COPARTICIPACAO = "/apiValoresCopart"
 let GET_IR = "/apiIR"
+let GET_AUTORIZADOR = "/apiAutorizadorPesquisa"
+let GET_CIDADES = "/apiAutorizadorCombo"
+let DELETE_AUTORIZADOR = "/apiAutorizadorCancelar"

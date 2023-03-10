@@ -45,10 +45,36 @@
 		BEB1E592207FBF880090D3C4 /* BaseModalViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEB1E590207FBF880090D3C4 /* BaseModalViewController.swift */; };
 		BEB1E595207FBF880090D3C4 /* BaseModalViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = BEB1E591207FBF880090D3C4 /* BaseModalViewController.xib */; };
 		BEBFEE7320585C2F00E350AD /* ErrorResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEBFEE7220585C2F00E350AD /* ErrorResponse.swift */; };
+		EE1BF6A329BBDEC200984E07 /* AutorizadorBeneficiarioVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE1BF6A229BBDEC200984E07 /* AutorizadorBeneficiarioVC.swift */; };
+		EE1BF6A429BBDEC200984E07 /* AutorizadorBeneficiarioVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE1BF6A229BBDEC200984E07 /* AutorizadorBeneficiarioVC.swift */; };
+		EE1BF6A629BBDED900984E07 /* AutorizadorBeneficiarioVC.xib in Resources */ = {isa = PBXBuildFile; fileRef = EE1BF6A529BBDED900984E07 /* AutorizadorBeneficiarioVC.xib */; };
+		EE1BF6A729BBDED900984E07 /* AutorizadorBeneficiarioVC.xib in Resources */ = {isa = PBXBuildFile; fileRef = EE1BF6A529BBDED900984E07 /* AutorizadorBeneficiarioVC.xib */; };
+		EE1BF6A929BBDF1C00984E07 /* AutorizadorVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE1BF6A829BBDF1C00984E07 /* AutorizadorVC.swift */; };
+		EE1BF6AA29BBDF1C00984E07 /* AutorizadorVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE1BF6A829BBDF1C00984E07 /* AutorizadorVC.swift */; };
+		EE1BF6AC29BBDF2300984E07 /* AutorizadorVC.xib in Resources */ = {isa = PBXBuildFile; fileRef = EE1BF6AB29BBDF2300984E07 /* AutorizadorVC.xib */; };
+		EE1BF6AD29BBDF2300984E07 /* AutorizadorVC.xib in Resources */ = {isa = PBXBuildFile; fileRef = EE1BF6AB29BBDF2300984E07 /* AutorizadorVC.xib */; };
+		EE1BF6AF29BBDF2A00984E07 /* AutorizadorViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE1BF6AE29BBDF2A00984E07 /* AutorizadorViewModel.swift */; };
+		EE1BF6B029BBDF2A00984E07 /* AutorizadorViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE1BF6AE29BBDF2A00984E07 /* AutorizadorViewModel.swift */; };
+		EE1BF6B229BBDF3100984E07 /* NovoAutorizadorVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE1BF6B129BBDF3100984E07 /* NovoAutorizadorVC.swift */; };
+		EE1BF6B329BBDF3100984E07 /* NovoAutorizadorVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE1BF6B129BBDF3100984E07 /* NovoAutorizadorVC.swift */; };
+		EE1BF6B529BBDF3800984E07 /* NovoAutorizadorVC.xib in Resources */ = {isa = PBXBuildFile; fileRef = EE1BF6B429BBDF3800984E07 /* NovoAutorizadorVC.xib */; };
+		EE1BF6B629BBDF3800984E07 /* NovoAutorizadorVC.xib in Resources */ = {isa = PBXBuildFile; fileRef = EE1BF6B429BBDF3800984E07 /* NovoAutorizadorVC.xib */; };
+		EE1BF6BD29BBDF4700984E07 /* AutorizadorImgCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE1BF6B829BBDF4700984E07 /* AutorizadorImgCell.swift */; };
+		EE1BF6BE29BBDF4700984E07 /* AutorizadorImgCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE1BF6B829BBDF4700984E07 /* AutorizadorImgCell.swift */; };
+		EE1BF6C129BBDF4700984E07 /* AutorizadorImgCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = EE1BF6BA29BBDF4700984E07 /* AutorizadorImgCell.xib */; };
+		EE1BF6C229BBDF4700984E07 /* AutorizadorImgCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = EE1BF6BA29BBDF4700984E07 /* AutorizadorImgCell.xib */; };
+		EE1BF6C529BBE14500984E07 /* AutorizadorItemCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE1BF6C329BBE14500984E07 /* AutorizadorItemCell.swift */; };
+		EE1BF6C629BBE14500984E07 /* AutorizadorItemCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE1BF6C329BBE14500984E07 /* AutorizadorItemCell.swift */; };
+		EE1BF6C729BBE14500984E07 /* AutorizadorItemCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = EE1BF6C429BBE14500984E07 /* AutorizadorItemCell.xib */; };
+		EE1BF6C829BBE14500984E07 /* AutorizadorItemCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = EE1BF6C429BBE14500984E07 /* AutorizadorItemCell.xib */; };
+		EE1F4AA029B8F9E3003B99AE /* AutorizadorResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE1F4A9F29B8F9E3003B99AE /* AutorizadorResponse.swift */; };
+		EE1F4AA129B8F9E3003B99AE /* AutorizadorResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE1F4A9F29B8F9E3003B99AE /* AutorizadorResponse.swift */; };
 		EE2E16E4286F922600B3A027 /* HomeCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE2E16E2286F922600B3A027 /* HomeCell.swift */; };
 		EE2E16E5286F922600B3A027 /* HomeCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE2E16E2286F922600B3A027 /* HomeCell.swift */; };
 		EE2E16E6286F922600B3A027 /* HomeCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = EE2E16E3286F922600B3A027 /* HomeCell.xib */; };
 		EE2E16E7286F922600B3A027 /* HomeCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = EE2E16E3286F922600B3A027 /* HomeCell.xib */; };
+		EE5C289C29BB785100D3F9CE /* AutorizadorRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE5C289B29BB785100D3F9CE /* AutorizadorRequest.swift */; };
+		EE5C289D29BB785100D3F9CE /* AutorizadorRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE5C289B29BB785100D3F9CE /* AutorizadorRequest.swift */; };
 		EE7AEB122857B16A00EB7C76 /* barcodeVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE7AEB102857B16A00EB7C76 /* barcodeVC.swift */; };
 		EE7AEB132857B16A00EB7C76 /* barcodeVC.xib in Resources */ = {isa = PBXBuildFile; fileRef = EE7AEB112857B16A00EB7C76 /* barcodeVC.xib */; };
 		EE80A25B28591AFD00CB4BD6 /* boletosCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE80A25928591AFD00CB4BD6 /* boletosCell.swift */; };
@@ -390,8 +416,21 @@
 		BEBFEE7220585C2F00E350AD /* ErrorResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ErrorResponse.swift; sourceTree = "<group>"; };
 		C99A5BB3A6AE75BAD3F1FCD6 /* Pods_Policlin.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_Policlin.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		CA4D68DD2676FAF08C5F45F7 /* Pods-Policlin.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Policlin.debug.xcconfig"; path = "Target Support Files/Pods-Policlin/Pods-Policlin.debug.xcconfig"; sourceTree = "<group>"; };
+		EE1BF6A229BBDEC200984E07 /* AutorizadorBeneficiarioVC.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = AutorizadorBeneficiarioVC.swift; path = App/Views/Autorizador/AutorizadorBeneficiarioVC.swift; sourceTree = SOURCE_ROOT; };
+		EE1BF6A529BBDED900984E07 /* AutorizadorBeneficiarioVC.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; name = AutorizadorBeneficiarioVC.xib; path = App/Views/Autorizador/AutorizadorBeneficiarioVC.xib; sourceTree = SOURCE_ROOT; };
+		EE1BF6A829BBDF1C00984E07 /* AutorizadorVC.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = AutorizadorVC.swift; path = App/Views/Autorizador/AutorizadorVC.swift; sourceTree = SOURCE_ROOT; };
+		EE1BF6AB29BBDF2300984E07 /* AutorizadorVC.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; name = AutorizadorVC.xib; path = App/Views/Autorizador/AutorizadorVC.xib; sourceTree = SOURCE_ROOT; };
+		EE1BF6AE29BBDF2A00984E07 /* AutorizadorViewModel.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = AutorizadorViewModel.swift; path = App/Views/Autorizador/AutorizadorViewModel.swift; sourceTree = SOURCE_ROOT; };
+		EE1BF6B129BBDF3100984E07 /* NovoAutorizadorVC.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = NovoAutorizadorVC.swift; path = App/Views/Autorizador/NovoAutorizadorVC.swift; sourceTree = SOURCE_ROOT; };
+		EE1BF6B429BBDF3800984E07 /* NovoAutorizadorVC.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; name = NovoAutorizadorVC.xib; path = App/Views/Autorizador/NovoAutorizadorVC.xib; sourceTree = SOURCE_ROOT; };
+		EE1BF6B829BBDF4700984E07 /* AutorizadorImgCell.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = AutorizadorImgCell.swift; path = App/Views/Autorizador/Cells/AutorizadorImgCell.swift; sourceTree = SOURCE_ROOT; };
+		EE1BF6BA29BBDF4700984E07 /* AutorizadorImgCell.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; name = AutorizadorImgCell.xib; path = App/Views/Autorizador/Cells/AutorizadorImgCell.xib; sourceTree = SOURCE_ROOT; };
+		EE1BF6C329BBE14500984E07 /* AutorizadorItemCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AutorizadorItemCell.swift; sourceTree = "<group>"; };
+		EE1BF6C429BBE14500984E07 /* AutorizadorItemCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = AutorizadorItemCell.xib; sourceTree = "<group>"; };
+		EE1F4A9F29B8F9E3003B99AE /* AutorizadorResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AutorizadorResponse.swift; sourceTree = "<group>"; };
 		EE2E16E2286F922600B3A027 /* HomeCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeCell.swift; sourceTree = "<group>"; };
 		EE2E16E3286F922600B3A027 /* HomeCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = HomeCell.xib; sourceTree = "<group>"; };
+		EE5C289B29BB785100D3F9CE /* AutorizadorRequest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AutorizadorRequest.swift; sourceTree = "<group>"; };
 		EE7AEB102857B16A00EB7C76 /* barcodeVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = barcodeVC.swift; sourceTree = "<group>"; };
 		EE7AEB112857B16A00EB7C76 /* barcodeVC.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = barcodeVC.xib; sourceTree = "<group>"; };
 		EE80A25928591AFD00CB4BD6 /* boletosCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = boletosCell.swift; sourceTree = "<group>"; };
@@ -640,6 +679,7 @@
 		3E6622241FE7EB2600736C9B /* Views */ = {
 			isa = PBXGroup;
 			children = (
+				EE1BF69F29BBDDB000984E07 /* AutorizadorGuias */,
 				EEAB265A297EDD4700D4CE93 /* IR */,
 				FC10A38F28D7CEB800B8AEF0 /* Notifications */,
 				EEA40405285A7FB300ECEAEF /* valoresCoparticipacao */,
@@ -738,6 +778,7 @@
 				FCBC680E21ED7422003EE493 /* UpdatePhoneRequest.swift */,
 				FCBC681021ED7454003EE493 /* UpdatePasswordRequest.swift */,
 				FCBC4E622842D9B2009D2C9A /* CheckSessionRequest.swift */,
+				EE5C289B29BB785100D3F9CE /* AutorizadorRequest.swift */,
 			);
 			path = Request;
 			sourceTree = "<group>";
@@ -759,6 +800,7 @@
 				EE80A25E2859239800CB4BD6 /* BoletosResponse.swift */,
 				EEA403FA285A1A1E00ECEAEF /* ComboRsponse.swift */,
 				FC10A39728D7D43100B8AEF0 /* NotificationResponse.swift */,
+				EE1F4A9F29B8F9E3003B99AE /* AutorizadorResponse.swift */,
 			);
 			path = Response;
 			sourceTree = "<group>";
@@ -818,6 +860,32 @@
 				BEB1E591207FBF880090D3C4 /* BaseModalViewController.xib */,
 			);
 			path = ViewController;
+			sourceTree = "<group>";
+		};
+		EE1BF69F29BBDDB000984E07 /* AutorizadorGuias */ = {
+			isa = PBXGroup;
+			children = (
+				EE1BF6B429BBDF3800984E07 /* NovoAutorizadorVC.xib */,
+				EE1BF6B129BBDF3100984E07 /* NovoAutorizadorVC.swift */,
+				EE1BF6AE29BBDF2A00984E07 /* AutorizadorViewModel.swift */,
+				EE1BF6AB29BBDF2300984E07 /* AutorizadorVC.xib */,
+				EE1BF6A829BBDF1C00984E07 /* AutorizadorVC.swift */,
+				EE1BF6A529BBDED900984E07 /* AutorizadorBeneficiarioVC.xib */,
+				EE1BF6A229BBDEC200984E07 /* AutorizadorBeneficiarioVC.swift */,
+				EE1BF6A129BBDEB000984E07 /* Cells */,
+			);
+			path = AutorizadorGuias;
+			sourceTree = "<group>";
+		};
+		EE1BF6A129BBDEB000984E07 /* Cells */ = {
+			isa = PBXGroup;
+			children = (
+				EE1BF6B829BBDF4700984E07 /* AutorizadorImgCell.swift */,
+				EE1BF6BA29BBDF4700984E07 /* AutorizadorImgCell.xib */,
+				EE1BF6C329BBE14500984E07 /* AutorizadorItemCell.swift */,
+				EE1BF6C429BBE14500984E07 /* AutorizadorItemCell.xib */,
+			);
+			path = Cells;
 			sourceTree = "<group>";
 		};
 		EE7AEB0F2857B0B100EB7C76 /* Barcode */ = {
@@ -1302,9 +1370,11 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				EE1BF6C129BBDF4700984E07 /* AutorizadorImgCell.xib in Resources */,
 				FCBC680D21ED708B003EE493 /* ChangeDataViewController.xib in Resources */,
 				EECB62C22874D663003A0DCD /* viewPesquisaCop.xib in Resources */,
 				FCC7296821E9EFC3005A8894 /* QualificationLabelTableViewCell.xib in Resources */,
+				EE1BF6A629BBDED900984E07 /* AutorizadorBeneficiarioVC.xib in Resources */,
 				EFDD2884206D9C53007D0E11 /* Policlin-Info.plist in Resources */,
 				FC0825A721D9A4BE0026C063 /* BannerCollectionViewCell.xib in Resources */,
 				EEA40404285A248800ECEAEF /* valorCopCell.xib in Resources */,
@@ -1319,6 +1389,7 @@
 				EEAB2662297EDDC900D4CE93 /* ListIRCell.xib in Resources */,
 				FC17C88F21E7F8F10026A401 /* MapViewController.xib in Resources */,
 				FC1675B321ED2EDF00D0E085 /* PoliclinUnitsViewController.xib in Resources */,
+				EE1BF6C729BBE14500984E07 /* AutorizadorItemCell.xib in Resources */,
 				FCF9F2AD21DD4B96002588F6 /* Assets.xcassets in Resources */,
 				BEB1E595207FBF880090D3C4 /* BaseModalViewController.xib in Resources */,
 				EEA403F9285A102A00ECEAEF /* pesquiserCoop.xib in Resources */,
@@ -1343,6 +1414,7 @@
 				FC91C26121E8168100F05125 /* FavoritesViewController.xib in Resources */,
 				3E8BB3672012507B00E05464 /* HomeViewController.xib in Resources */,
 				FC1770E421E6B782005E3DA9 /* MedicalGuideDetailViewController.xib in Resources */,
+				EE1BF6AC29BBDF2300984E07 /* AutorizadorVC.xib in Resources */,
 				FCF9F2B621DD5367002588F6 /* DatePickerModalViewController.xib in Resources */,
 				FC10A3A128D7DF6F00B8AEF0 /* NotificationTableViewCell.xib in Resources */,
 				FC16D13321EADC4A007943DD /* LinksViewController.xib in Resources */,
@@ -1353,6 +1425,7 @@
 				FC3CEB8E28454CD000EDAA4D /* InformationPhoneTableViewCell.xib in Resources */,
 				FC1675BA21ED327D00D0E085 /* ProfileViewController.xib in Resources */,
 				FC0B028321DAB54400AFEBB9 /* MedicalGuideViewController.xib in Resources */,
+				EE1BF6B529BBDF3800984E07 /* NovoAutorizadorVC.xib in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1360,9 +1433,11 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				EE1BF6C229BBDF4700984E07 /* AutorizadorImgCell.xib in Resources */,
 				FC32983C28AE49DB002FED98 /* filtroValoresCopVC.xib in Resources */,
 				FC0CB7E3284CD08000B4DAEF /* ChangeDataViewController.xib in Resources */,
 				FC0CB7E4284CD08000B4DAEF /* QualificationLabelTableViewCell.xib in Resources */,
+				EE1BF6A729BBDED900984E07 /* AutorizadorBeneficiarioVC.xib in Resources */,
 				FC0CB7E5284CD08000B4DAEF /* Policlin-Info.plist in Resources */,
 				FC32983D28AE49E1002FED98 /* valorCopCell.xib in Resources */,
 				FC0CB7E6284CD08000B4DAEF /* BannerCollectionViewCell.xib in Resources */,
@@ -1377,6 +1452,7 @@
 				EEAB2666297EEA1600D4CE93 /* ListIRCell.xib in Resources */,
 				FC0CB7EB284CD08000B4DAEF /* ImageDescTableViewCell.xib in Resources */,
 				FC0CB7EC284CD08000B4DAEF /* MapViewController.xib in Resources */,
+				EE1BF6C829BBE14500984E07 /* AutorizadorItemCell.xib in Resources */,
 				FC0CB7ED284CD08000B4DAEF /* PoliclinUnitsViewController.xib in Resources */,
 				FC0CB811284CD86C00B4DAEF /* GoogleService-Info-DEV.plist in Resources */,
 				FC0CB7EE284CD08000B4DAEF /* Assets.xcassets in Resources */,
@@ -1401,6 +1477,7 @@
 				FC32982E28AE499D002FED98 /* barcodeVC.xib in Resources */,
 				FC0CB7FC284CD08000B4DAEF /* HomeViewController.xib in Resources */,
 				FC0CB7FD284CD08000B4DAEF /* MedicalGuideDetailViewController.xib in Resources */,
+				EE1BF6AD29BBDF2300984E07 /* AutorizadorVC.xib in Resources */,
 				FC0CB7FE284CD08000B4DAEF /* DatePickerModalViewController.xib in Resources */,
 				FC10A3A228D7DF6F00B8AEF0 /* NotificationTableViewCell.xib in Resources */,
 				FC0CB7FF284CD08000B4DAEF /* LinksViewController.xib in Resources */,
@@ -1411,6 +1488,7 @@
 				FC0CB804284CD08000B4DAEF /* InformationPhoneTableViewCell.xib in Resources */,
 				FC0CB805284CD08000B4DAEF /* ProfileViewController.xib in Resources */,
 				FC0CB806284CD08000B4DAEF /* MedicalGuideViewController.xib in Resources */,
+				EE1BF6B629BBDF3800984E07 /* NovoAutorizadorVC.xib in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1666,6 +1744,7 @@
 				3E8BB32F2012507B00E05464 /* LoginViewController.swift in Sources */,
 				FC316F0C21E41CAA00253A9B /* MedicalGuideListResponse.swift in Sources */,
 				FC16D13121EADC4A007943DD /* LinksViewController.swift in Sources */,
+				EE1BF6AF29BBDF2A00984E07 /* AutorizadorViewModel.swift in Sources */,
 				3E8BB3302012507B00E05464 /* LoginRequest.swift in Sources */,
 				FCBC4E652842DA4C009D2C9A /* CheckSessionResponse.swift in Sources */,
 				FC10A39F28D7DF6F00B8AEF0 /* NotificationTableViewCell.swift in Sources */,
@@ -1688,6 +1767,7 @@
 				FC10A39828D7D43100B8AEF0 /* NotificationResponse.swift in Sources */,
 				FC0B028021DAB54400AFEBB9 /* MedicalGuideViewController.swift in Sources */,
 				EEA40408285A7FD600ECEAEF /* filtroValoresCopVC.swift in Sources */,
+				EE1BF6B229BBDF3100984E07 /* NovoAutorizadorVC.swift in Sources */,
 				FC1675B821ED327D00D0E085 /* ProfileViewController.swift in Sources */,
 				FC1770E221E6B782005E3DA9 /* MedicalGuideDetailViewController.swift in Sources */,
 				FC16D11821EAC5D4007943DD /* OwnNetworkViewModel.swift in Sources */,
@@ -1700,12 +1780,15 @@
 				EE7AEB122857B16A00EB7C76 /* barcodeVC.swift in Sources */,
 				FC316F1221E4224A00253A9B /* MedicalGuideListViewModel.swift in Sources */,
 				FCBC680B21ED708B003EE493 /* ChangeDataViewController.swift in Sources */,
+				EE5C289C29BB785100D3F9CE /* AutorizadorRequest.swift in Sources */,
 				EE2E16E4286F922600B3A027 /* HomeCell.swift in Sources */,
 				FC17C88621E7F2D90026A401 /* StringListModalViewController.swift in Sources */,
 				EECB62BF2874D387003A0DCD /* pesquisaCopCell.swift in Sources */,
 				FC16D12021EACA55007943DD /* SelectLabelCollectionViewCell.swift in Sources */,
+				EE1BF6A929BBDF1C00984E07 /* AutorizadorVC.swift in Sources */,
 				BEBFEE7320585C2F00E350AD /* ErrorResponse.swift in Sources */,
 				3E8BB33B2012507B00E05464 /* ForgotPasswordViewController.swift in Sources */,
+				EE1BF6BD29BBDF4700984E07 /* AutorizadorImgCell.swift in Sources */,
 				FCA1067521E425CA00D76A1C /* MedicalGuideTableViewCell.swift in Sources */,
 				FC16D13221EADC4A007943DD /* LinksViewModel.swift in Sources */,
 				EEAB2661297EDDC900D4CE93 /* ListIRCell.swift in Sources */,
@@ -1722,6 +1805,8 @@
 				FC0F895021EBEDE700045ACD /* InformationsViewController.swift in Sources */,
 				FCF9F2B321DD5367002588F6 /* DatePickerModalViewController.swift in Sources */,
 				3E7A74D8201284A800864040 /* ExtensionDevice.swift in Sources */,
+				EE1F4AA029B8F9E3003B99AE /* AutorizadorResponse.swift in Sources */,
+				EE1BF6A329BBDEC200984E07 /* AutorizadorBeneficiarioVC.swift in Sources */,
 				3E8BB3402012507B00E05464 /* APIManager.swift in Sources */,
 				FC16D11B21EAC73F007943DD /* OwnNetworkResponse.swift in Sources */,
 				FC16D12621EAD62D007943DD /* HealthInsuranceViewController.swift in Sources */,
@@ -1766,6 +1851,7 @@
 				FC6792F721E18640006B85D7 /* MedicalGuideFilterResponse.swift in Sources */,
 				FC0B028921DBAD3A00AFEBB9 /* QualificationSelectCollectionViewCell.swift in Sources */,
 				EEA40403285A248800ECEAEF /* valorCopCell.swift in Sources */,
+				EE1BF6C529BBE14500984E07 /* AutorizadorItemCell.swift in Sources */,
 				FC9828B221E6C203006B4636 /* InformationTableViewCell.swift in Sources */,
 				3E8BB34F2012507B00E05464 /* ExtensionViewController.swift in Sources */,
 				FC16D11721EAC5D4007943DD /* OwnNetworkViewController.swift in Sources */,
@@ -1789,6 +1875,7 @@
 				FC0CB77E284CD08000B4DAEF /* LoginViewController.swift in Sources */,
 				FC10A39A28D7DBE900B8AEF0 /* NotificationsViewController.swift in Sources */,
 				FC0CB77F284CD08000B4DAEF /* MedicalGuideListResponse.swift in Sources */,
+				EE1BF6B029BBDF2A00984E07 /* AutorizadorViewModel.swift in Sources */,
 				FC0CB780284CD08000B4DAEF /* LinksViewController.swift in Sources */,
 				FC0CB781284CD08000B4DAEF /* LoginRequest.swift in Sources */,
 				FC10A3A028D7DF6F00B8AEF0 /* NotificationTableViewCell.swift in Sources */,
@@ -1811,6 +1898,7 @@
 				FC0CB790284CD08000B4DAEF /* SideMenuViewController.swift in Sources */,
 				FC0CB791284CD08000B4DAEF /* MedicalGuideViewController.swift in Sources */,
 				FC0CB792284CD08000B4DAEF /* ProfileViewController.swift in Sources */,
+				EE1BF6B329BBDF3100984E07 /* NovoAutorizadorVC.swift in Sources */,
 				FC0CB793284CD08000B4DAEF /* MedicalGuideDetailViewController.swift in Sources */,
 				FC0CB794284CD08000B4DAEF /* OwnNetworkViewModel.swift in Sources */,
 				FC0CB795284CD08000B4DAEF /* MapViewController.swift in Sources */,
@@ -1823,12 +1911,15 @@
 				FC0CB79B284CD08000B4DAEF /* StringListModalViewController.swift in Sources */,
 				FC0CB79C284CD08000B4DAEF /* SelectLabelCollectionViewCell.swift in Sources */,
 				FC0CB79D284CD08000B4DAEF /* ErrorResponse.swift in Sources */,
+				EE5C289D29BB785100D3F9CE /* AutorizadorRequest.swift in Sources */,
 				FC0CB79E284CD08000B4DAEF /* ForgotPasswordViewController.swift in Sources */,
 				FC0CB79F284CD08000B4DAEF /* MedicalGuideTableViewCell.swift in Sources */,
 				FC0CB7A0284CD08000B4DAEF /* LinksViewModel.swift in Sources */,
 				FC0CB7A1284CD08000B4DAEF /* APIConstants.swift in Sources */,
+				EE1BF6AA29BBDF1C00984E07 /* AutorizadorVC.swift in Sources */,
 				FC0CB7A2284CD08000B4DAEF /* ServedPlansResponse.swift in Sources */,
 				FC0CB7A3284CD08000B4DAEF /* MedicalGuidePhotoTableViewCell.swift in Sources */,
+				EE1BF6BE29BBDF4700984E07 /* AutorizadorImgCell.swift in Sources */,
 				FC0CB7A4284CD08000B4DAEF /* ExtensionTableView.swift in Sources */,
 				FC0CB7A5284CD08000B4DAEF /* StringListModalViewModel.swift in Sources */,
 				EEAB2665297EEA1200D4CE93 /* ListIRCell.swift in Sources */,
@@ -1845,6 +1936,8 @@
 				FC0CB7AD284CD08000B4DAEF /* ExtensionDevice.swift in Sources */,
 				FC0CB7AE284CD08000B4DAEF /* APIManager.swift in Sources */,
 				FC0CB7AF284CD08000B4DAEF /* OwnNetworkResponse.swift in Sources */,
+				EE1F4AA129B8F9E3003B99AE /* AutorizadorResponse.swift in Sources */,
+				EE1BF6A429BBDEC200984E07 /* AutorizadorBeneficiarioVC.swift in Sources */,
 				FC32983328AE49B5002FED98 /* pesquisaCopCell.swift in Sources */,
 				FC0CB7B0284CD08000B4DAEF /* HealthInsuranceViewController.swift in Sources */,
 				FC32983E28AE49E4002FED98 /* valorCopCell.swift in Sources */,
@@ -1889,6 +1982,7 @@
 				FC32982C28AE48D9002FED98 /* ComboRsponse.swift in Sources */,
 				FC0CB7D3284CD08000B4DAEF /* QualificationSelectCollectionViewCell.swift in Sources */,
 				FC0CB7D4284CD08000B4DAEF /* InformationTableViewCell.swift in Sources */,
+				EE1BF6C629BBE14500984E07 /* AutorizadorItemCell.swift in Sources */,
 				FC32983128AE49AB002FED98 /* boletoDetalheVC.swift in Sources */,
 				FC0CB7D5284CD08000B4DAEF /* ExtensionViewController.swift in Sources */,
 				FC10A39628D7CF5C00B8AEF0 /* NotificationsViewModel.swift in Sources */,

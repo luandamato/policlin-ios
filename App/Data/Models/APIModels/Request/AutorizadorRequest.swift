@@ -1,0 +1,42 @@
+//
+//  AutorizadorRequest.swift
+//  Project
+//
+//  Created by Luan Rocha Damato on 10/03/23.
+//  Copyright © 2023 Policlin. All rights reserved.
+//
+
+import Foundation
+
+class NovoAutorizador: CataoModel {
+    var sdtAutCabecalho: CabecalhoAutorizador?
+}
+
+class CabecalhoAutorizador: CataoModel {
+    var semanaGestacional: Int?
+    var cidadeCod: Int?
+    var interlocutor: String?
+    var telefone: String?
+    var email: String?
+    var referenteCOVID: String?
+    var agendado: String?
+    var dataAtendimento: String?
+    var prestador: String?
+    var cidadeDes: String?
+    var cidadeAtendimento: String?
+    
+    func verifyIsComplete() -> Bool{
+        return semanaGestacional != nil && cidadeCod != nil && interlocutor != nil && telefone != nil && email != nil && referenteCOVID != nil && agendado != nil && dataAtendimento != nil && cidadeDes != nil
+    }
+}
+
+
+class AutorizadorAnexo: CataoModel {
+    var numeroWEB: String?
+    var sdtAutCabecalho: AutorizadorAnexoArquivo?
+}
+
+class AutorizadorAnexoArquivo: CataoModel {
+    var arquivo: String?
+    var extensao: String = ".jpg"
+}

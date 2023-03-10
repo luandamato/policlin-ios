@@ -1,0 +1,56 @@
+//
+//  AutorizadorResponse.swift
+//  Project
+//
+//  Created by Luan Rocha Damato on 08/03/23.
+//  Copyright © 2023 Policlin. All rights reserved.
+//
+
+import Foundation
+
+
+class ListaAutorizadores: CataoModel {
+    var sdtAutPesq: [AutorizadorItem]?
+    var codAcao: Int?
+    var msgInterna, msgExterna: String?
+}
+
+
+class AutorizadorItem: CataoModel {
+    var numeroWEB: String?
+    var data: String?
+    var statusCod: String?
+    var statusDes: String?
+    var nome: String?
+}
+
+class ListaCidade: CataoModel {
+    var sdtAutCidades: [CombosResponse]?
+    var codAcao: Int?
+    var msgInterna, msgExterna: String?
+}
+
+
+class NovoAutorizadorResponse: CataoModel {
+    var sdtAutCabecalho: CabecalhoAutorizadorResponse?
+}
+
+class CabecalhoAutorizadorResponse: CataoModel {
+    var semanaGestacional: Int?
+    var cidadeCod: Int?
+    var interlocutor: String?
+    var telefone: String?
+    var email: String?
+    var referenteCOVID: String?
+    var agendado: String?
+    var dataAtendimento: String?
+    var prestador: String?
+    var cidadeDes: String?
+    var cidadeAtendimento: String?
+    
+    var numeroWEB: String?
+    var statusDes: String?
+    var dataStatus: String?
+    var linkRelatorio: String?
+    
+}

@@ -35,7 +35,8 @@ class APIManager {
             var parameters: [String: Any] = [:]
             if let p = params {
                 parameters = p
-            } else if let token = UserDefaults.standard.string(forKey: KEY_USER_TOKEN) {
+            }
+            if let token = UserDefaults.standard.string(forKey: KEY_USER_TOKEN) {
                 parameters["token"] = token
             }
             print("\n\n\n\nPOST \((baseURL == nil) ? API_URL_MAPP + service : baseURL! + service)")

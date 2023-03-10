@@ -1,0 +1,273 @@
+//
+//  NovoAutorizadorVC.swift
+//  Project
+//
+//  Created by Luan Rocha Damato on 08/03/23.
+//  Copyright © 2023 Policlin. All rights reserved.
+//
+
+import UIKit
+import ActionSheetPicker_3_0
+
+protocol BeneficiarioDelegate{
+    func comeBack()
+}
+
+class NovoAutorizadorVC: UIViewController {
+
+    
+    @IBOutlet weak var viewAviso: UIView!
+    @IBOutlet weak var viewFoto: UIView!
+    @IBOutlet weak var collectionImgs: UICollectionView!
+    var vm = AutorizadorViewModel()
+    
+    @IBOutlet weak var lblCovid: UILabel!
+    @IBOutlet weak var lblAgendou: UILabel!
+    @IBOutlet weak var lblData: UILabel!
+    @IBOutlet weak var lblCidade: UILabel!
+    @IBOutlet weak var txtPrestador: CataoTextFieldClass!
+    
+    
+    @IBOutlet weak var viewCarrossel: UIView!
+    @IBOutlet weak var viewDisableData: UIView!
+    @IBOutlet weak var btnEnviar: CataoUIButton!
+    
+    private var listaSimNao: [CombosResponse] = []
+    private var listaCidade: [CombosResponse] = []
+    
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        self.title = "Solicitacao de Exame e Procedimento"
+        
+        self.initVm()
+        self.setupView()
+        self.setupCombos()
+    }
+    
+    func initVm(){
+        self.showLoader()
+        self.vm.fetchUser(success: {
+            self.hideLoader()
+        }) { (msg) in
+            self.hideLoader()
+            self.showErrorAlert(message: msg)
+        }
+    }
+    
+    func setupCombos(){
+        let sim = CombosResponse()
+        sim.codigo = "S"
+        sim.descricao = "Sim"
+        let nao = CombosResponse()
+        nao.codigo = "N"
+        nao.descricao = "Não"
+        listaSimNao.append(sim)
+        listaSimNao.append(nao)
+        
+        self.setupCidade()
+    }
+    
+    func setupCidade(){
+        MAPPManager.getCidadesAutorizador(success: { (network) in
+            self.listaCidade = network.sdtAutCidades ?? []
+            self.hideLoader()
+        }) { (msg, status) in
+            self.hideLoader()
+            self.showErrorAlert(message: msg)
+        }
+    }
+    
+    
+    
+    func setupView(){
+        viewAviso.layer.cornerRadius = 8
+        viewFoto.layer.cornerRadius = 30
+        
+        
+        collectionImgs.delegate = self
+        collectionImgs.dataSource = self
+        collectionImgs.registerNib(named: "AutorizadorImgCell")
+        
+        viewDisableData.isHidden = false
+        btnEnviar.isEnabled = false
+        self.viewCarrossel.isHidden = true
+    }
+
+    @IBAction func gotoDadosBeneficiario(_ sender: Any) {
+        let vc = AutorizadorBeneficiarioVC()
+        vc.vm = self.vm
+        vc.delegate = self
+        self.navigationController?.pushViewController(vc, animated: true)
+    }
+    
+    @IBAction func openCovid(_ sender: Any) {
+        ActionSheetStringPicker.show(
+            withTitle: "Teste de COVID-19",
+            rows: self.listaSimNao.map({ $0.descricao ?? "" }) ,
+            initialSelection: 0,
+            doneBlock: { (picker, index, str) in
+                self.lblCovid.text = str as? String
+                self.vm.req.referenteCOVID = self.listaSimNao[index].codigo ?? ""
+                self.verifyButton()
+            },
+            cancel: { (picker) in },
+            origin: sender)
+    }
+    
+    @IBAction func openAgendou(_ sender: Any) {
+        ActionSheetStringPicker.show(
+            withTitle: "Ja agendou?",
+            rows: self.listaSimNao.map({ $0.descricao ?? "" }) ,
+            initialSelection: 0,
+            doneBlock: { (picker, index, str) in
+                self.lblAgendou.text = str as? String
+                self.viewDisableData.isHidden = (str as? String) == "Sim"
+                self.vm.req.agendado = self.listaSimNao[index].codigo ?? ""
+                self.verifyButton()
+            },
+            cancel: { (picker) in },
+            origin: sender)
+    }
+    
+    @IBAction func openData(_ sender: Any) {
+        let modal = DatePickerModalViewController(minDate: Date(), maxDate: Calendar.current.date(byAdding: .year, value: 20, to: Date())) { (selectedDate) in
+            let dateFormatter = DateFormatter()
+            dateFormatter.dateFormat = "dd/MM/yyyy"
+            self.lblData.text = dateFormatter.string(from: selectedDate)
+            dateFormatter.dateFormat = "yyyy-MM-dd"
+            self.vm.req.dataAtendimento = dateFormatter.string(from: selectedDate)
+            self.verifyButton()
+        }
+
+        self.showModal(viewController: modal)
+    }
+    
+    @IBAction func openCidade(_ sender: Any) {
+            ActionSheetStringPicker.show(
+                withTitle: "Cidade",
+                rows: self.listaCidade.map({ $0.descricao ?? "" }) ,
+                initialSelection: 0,
+                doneBlock: { (picker, index, str) in
+                    self.lblCidade.text = str as? String
+                    self.vm.req.cidadeCod = Int(self.listaCidade[index].codigo ?? "0")
+                    self.vm.req.cidadeDes = self.listaCidade[index].descricao ?? ""
+                    self.verifyButton()
+                },
+                cancel: { (picker) in },
+                origin: sender)
+    }
+    
+    func verifyButton(){
+        self.btnEnviar.isEnabled = self.vm.req.verifyIsComplete()
+    }
+    
+    
+    @IBAction func enviar(_ sender: Any) {
+        vm.req.prestador = self.txtPrestador.text ?? ""
+        print(vm.req)
+        self.showLoader()
+        self.vm.sendAutorizador(success: {
+            self.hideLoader()
+            self.navigationController?.popViewController(animated: true)
+        },complete: { (msg) in
+            self.showSuccessAlert(message: msg)
+        }, error: { (msg) in
+            self.hideLoader()
+            self.showErrorAlert(message: msg)
+        })
+    }
+    
+    @IBAction func foto(_ sender: Any) {
+        openPhotoSheet()
+    }
+    
+    
+    func openPhotoSheet(){
+        let actionSheet = UIAlertController(title: "Foto", message: "O que deseja fazer?", preferredStyle: .actionSheet)
+        
+        if let popoverController = actionSheet.popoverPresentationController {
+            popoverController.sourceView = self.view
+            popoverController.sourceRect = CGRect(x: self.view.bounds.midX, y: self.view.bounds.midY, width: 0, height: 0)
+            popoverController.permittedArrowDirections = []
+        }
+        
+        actionSheet.addAction(UIAlertAction(title: "Tirar foto", style: .default, handler: { (action) in
+            self.openCamera()
+        }))
+        
+        actionSheet.addAction(UIAlertAction(title: "Foto da galeria", style: .default, handler: { (action) in
+            self.openPhotoLibrary()
+        }))
+        
+        actionSheet.addAction(UIAlertAction(title: "Cancelar", style: .destructive, handler: nil))
+        present(actionSheet, animated: true, completion: nil)
+    }
+    
+    func openCamera(){
+        let picker = UIImagePickerController()
+        picker.sourceType = .camera
+        picker.allowsEditing = true
+        picker.delegate = self
+        picker.modalPresentationStyle = .overFullScreen
+        present(picker, animated: true, completion: nil)
+    }
+    
+    func openPhotoLibrary(){
+        let picker = UIImagePickerController()
+        picker.sourceType = .photoLibrary
+        picker.allowsEditing = true
+        picker.delegate = self
+        picker.modalPresentationStyle = .overFullScreen
+        present(picker, animated: true, completion: nil)
+    }
+    
+}
+
+// MARK: - Image Picker
+extension NovoAutorizadorVC : UIImagePickerControllerDelegate, UINavigationControllerDelegate{
+    func imagePickerController(_ picker: UIImagePickerController, didFinishPickingMediaWithInfo info: [String : Any]) {
+        let img = info[UIImagePickerControllerEditedImage] as! UIImage
+        picker.dismiss(animated: true, completion: {
+//            self.showLoader()
+            self.viewCarrossel.isHidden = false
+            self.vm.addImage(image: img)
+            self.collectionImgs.reloadData()
+        })
+    }
+    
+    func imagePickerControllerDidCancel(_ picker: UIImagePickerController) {
+        picker.dismiss(animated: true, completion: nil)
+    }
+}
+
+
+extension NovoAutorizadorVC: UICollectionViewDataSource, UICollectionViewDelegate, UICollectionViewDelegateFlowLayout {
+
+    func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
+        return self.vm.imagens.count
+    }
+
+    func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
+        if let cell = collectionView.dequeueReusableCell(withReuseIdentifier: "AutorizadorImgCell", for: indexPath) as? AutorizadorImgCell{
+            cell.img.image = self.vm.imagens[indexPath.row]
+            return cell
+        }
+
+        return UICollectionViewCell()
+    }
+
+
+    func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
+        self.vm.imagens.remove(at: indexPath.row)
+        self.collectionImgs.reloadData()
+        self.viewCarrossel.isHidden = !self.vm.imagens.isEmpty
+    }
+
+}
+
+extension NovoAutorizadorVC: BeneficiarioDelegate{
+    func comeBack() {
+        self.verifyButton()
+    }
+    
+}

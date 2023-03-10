@@ -21,7 +21,8 @@ class HomeViewController: UIViewController {
                 CellHome(id: 2, img: "own_network"),
                 CellHome(id: 7, img: "extrato_home"),
                 CellHome(id: 6, img: "pesquisa_valores_home"),
-                CellHome(id: 8, img: "home_IR")]
+                CellHome(id: 8, img: "home_IR"),
+                CellHome(id: 9, img: "Autorizador")]
     
     @IBOutlet weak var userInfosLabel: UILabel!
     @IBOutlet weak var bannersCollectionView: UICollectionView!
@@ -262,6 +263,12 @@ class HomeViewController: UIViewController {
         }
     }
     
+    @objc func didTapAutorizador() {
+        self.verifyUserLoggedAlert {
+            self.navigationController?.pushViewController(AutorizadorVC(), animated: true)
+        }
+    }
+    
     func startCarousel() {
         if (!carouselStarted) {
             carouselStarted = true
@@ -374,6 +381,9 @@ extension HomeViewController: UICollectionViewDataSource, UICollectionViewDelega
                 break
             case 8:
                 self.didTapIR()
+                break
+            case 9:
+                self.didTapAutorizador()
                 break
             default:
                 break

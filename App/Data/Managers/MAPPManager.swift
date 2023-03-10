@@ -284,4 +284,47 @@ class MAPPManager: APIManager {
             error?(err, statusCode)
         }
     }
+    
+    static func getListAutorizador(success: ((ListaAutorizadores) -> Void)?, error: ((String, Int) -> Void)? ){
+        postToAPIService(baseURL: API_URL_APIAPP, service: GET_AUTORIZADOR, params: nil, success: { (response) in
+            success?(ListaAutorizadores(json: response))
+        }) { (err, statusCode) in
+            error?(err, statusCode)
+        }
+    }
+    
+    static func getCidadesAutorizador(success: ((ListaCidade) -> Void)?, error: ((String, Int) -> Void)? ){
+        postToAPIService(baseURL: API_URL_APIAPP, service: GET_CIDADES, params: nil, success: { (response) in
+            success?(ListaCidade(json: response))
+        }) { (err, statusCode) in
+            error?(err, statusCode)
+        }
+    }
+    
+    
+    static func GravarAutorizador(obj: NovoAutorizador, success: ((NovoAutorizadorResponse) -> Void)?, error: ((String, Int) -> Void)? ){
+        postToAPIService(baseURL: API_URL_APIAPP, service: "/apiAutorizadorGravarCabecalho", params: obj.toDictionary() as? [String : Any], success: { (response) in
+            success?(NovoAutorizadorResponse(json: response))
+        }) { (err, statusCode) in
+            error?(err, statusCode)
+        }
+    }
+    
+    
+    static func AddAnexoAutorizador(obj: AutorizadorAnexo , success: (() -> Void)?, error: ((String, Int) -> Void)? ){
+        postToAPIService(baseURL: API_URL_APIAPP, service: "/apiAutorizadorGravarAnexo", params: obj.toDictionary() as? [String : Any], success: { (response) in
+            success?()
+        }) { (err, statusCode) in
+            error?(err, statusCode)
+        }
+    }
+    
+    static func DeleteAutorizador(id: String, success: (() -> Void)?, error: ((String, Int) -> Void)? ){
+        let p = ["numeroWEB": id] as? [String : Any]
+        postToAPIService(baseURL: API_URL_APIAPP, service: DELETE_AUTORIZADOR, params: p, success: { (response) in
+            success?()
+        }) { (err, statusCode) in
+            error?(err, statusCode)
+        }
+    }
 }
