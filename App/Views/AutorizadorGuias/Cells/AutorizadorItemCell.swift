@@ -21,11 +21,10 @@ class AutorizadorItemCell: UITableViewCell {
         checkButton.isHidden = !isEditing
         checkButton.isUserInteractionEnabled = false
         checkButton.isSelected = isSelected
-        
         lblNumero.text = "Número: \(item.numeroWEB ?? "0")"
-        lblData.text = "Número: \(item.data ?? "")"
-        lblStatus.text = "Número: \(item.statusDes ?? "")"
-        LblNome.text = "Número: \(item.nome ?? "")"
+        lblData.text = item.data?.components(separatedBy: "T")[0].toDateBR()
+        lblStatus.text = item.statusDes
+        LblNome.text = item.nome
         
         viewStatus.layer.cornerRadius = 8
         if item.statusCod == "1"{
