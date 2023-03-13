@@ -49,6 +49,7 @@ class CabecalhoAutorizadorResponse: CataoModel {
     var cidadeAtendimento: String?
     
     var numeroWEB: String?
+    var protocolo: String?
     var statusDes: String?
     var dataStatus: String?
     var linkRelatorio: String?
@@ -68,4 +69,13 @@ class ListaPrazosAutorizador: CataoModel{
 class ItemPrazoAutorizador: CataoModel{
     var servico: String?
     var prazo: String?
+}
+
+class ListaImagensAutorizador: CataoModel{
+    var sdtAutAnexos: [ImagemAutorizador]?
+}
+
+class ImagemAutorizador: CataoModel{
+    var link: String?
+    var arquivoID, observacao, CRMSolicitante, medicoSolicitante: String?
 }

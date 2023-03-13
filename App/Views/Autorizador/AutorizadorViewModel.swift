@@ -72,15 +72,18 @@ class AutorizadorViewModel{
     
     func uploadPhotos(numeroWeb: String, success: @escaping()->(), error: @escaping(String)->()){
         for image in self.imagens{
-            let imageData:Data =  UIImageJPEGRepresentation(image, 0.3)!
-            let base64Image = imageData.base64EncodedData(options: Data.Base64EncodingOptions.lineLength64Characters)
+//            let imageData:Data =  UIImageJPEGRepresentation(image, 0.3)!
+//            let base64Image = imageData.base64EncodedData(options: Data.Base64EncodingOptions.lineLength64Characters)
+//            anexo.arquivo = String(decoding: base64Image, as: UTF8.self)
+            
+            let imageData:Data =  UIImageJPEGRepresentation(image, 0.1)!
             
             let anexo = AutorizadorAnexoArquivo()
-            anexo.arquivo = String(decoding: base64Image, as: UTF8.self)
+            anexo.arquivoBase64 = imageData.base64EncodedString()
             
             let req = AutorizadorAnexo()
             req.numeroWEB = numeroWeb
-            req.sdtAutCabecalho = anexo
+            req.sdtAutAnexo = anexo
             
             MAPPManager.AddAnexoAutorizador(obj: req, success: {
                 success()

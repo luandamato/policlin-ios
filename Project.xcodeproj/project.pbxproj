@@ -107,6 +107,10 @@
 		EEB458E529BEA385006C5E5A /* PrazoAutorizadorCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEB458E229BEA385006C5E5A /* PrazoAutorizadorCell.swift */; };
 		EEB458E629BEA385006C5E5A /* PrazoAutorizadorCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = EEB458E329BEA385006C5E5A /* PrazoAutorizadorCell.xib */; };
 		EEB458E729BEA385006C5E5A /* PrazoAutorizadorCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = EEB458E329BEA385006C5E5A /* PrazoAutorizadorCell.xib */; };
+		EEB458EA29BF4367006C5E5A /* AutorizadorDetalheVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEB458E829BF4366006C5E5A /* AutorizadorDetalheVC.swift */; };
+		EEB458EB29BF4367006C5E5A /* AutorizadorDetalheVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEB458E829BF4366006C5E5A /* AutorizadorDetalheVC.swift */; };
+		EEB458EC29BF4367006C5E5A /* AutorizadorDetalheVC.xib in Resources */ = {isa = PBXBuildFile; fileRef = EEB458E929BF4366006C5E5A /* AutorizadorDetalheVC.xib */; };
+		EEB458ED29BF4367006C5E5A /* AutorizadorDetalheVC.xib in Resources */ = {isa = PBXBuildFile; fileRef = EEB458E929BF4366006C5E5A /* AutorizadorDetalheVC.xib */; };
 		EECB62BF2874D387003A0DCD /* pesquisaCopCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = EECB62BD2874D387003A0DCD /* pesquisaCopCell.swift */; };
 		EECB62C02874D387003A0DCD /* pesquisaCopCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = EECB62BE2874D387003A0DCD /* pesquisaCopCell.xib */; };
 		EECB62C22874D663003A0DCD /* viewPesquisaCop.xib in Resources */ = {isa = PBXBuildFile; fileRef = EECB62C12874D663003A0DCD /* viewPesquisaCop.xib */; };
@@ -463,6 +467,8 @@
 		EEB458DD29BEA316006C5E5A /* PrazosAutorizadorVC.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = PrazosAutorizadorVC.xib; sourceTree = "<group>"; };
 		EEB458E229BEA385006C5E5A /* PrazoAutorizadorCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrazoAutorizadorCell.swift; sourceTree = "<group>"; };
 		EEB458E329BEA385006C5E5A /* PrazoAutorizadorCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = PrazoAutorizadorCell.xib; sourceTree = "<group>"; };
+		EEB458E829BF4366006C5E5A /* AutorizadorDetalheVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AutorizadorDetalheVC.swift; sourceTree = "<group>"; };
+		EEB458E929BF4366006C5E5A /* AutorizadorDetalheVC.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = AutorizadorDetalheVC.xib; sourceTree = "<group>"; };
 		EECB62BD2874D387003A0DCD /* pesquisaCopCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = pesquisaCopCell.swift; sourceTree = "<group>"; };
 		EECB62BE2874D387003A0DCD /* pesquisaCopCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = pesquisaCopCell.xib; sourceTree = "<group>"; };
 		EECB62C12874D663003A0DCD /* viewPesquisaCop.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = viewPesquisaCop.xib; sourceTree = "<group>"; };
@@ -887,6 +893,8 @@
 				EE1BF6A129BBDEB000984E07 /* Cells */,
 				EEB458DC29BEA316006C5E5A /* PrazosAutorizadorVC.swift */,
 				EEB458DD29BEA316006C5E5A /* PrazosAutorizadorVC.xib */,
+				EEB458E829BF4366006C5E5A /* AutorizadorDetalheVC.swift */,
+				EEB458E929BF4366006C5E5A /* AutorizadorDetalheVC.xib */,
 			);
 			path = AutorizadorGuias;
 			sourceTree = "<group>";
@@ -1390,6 +1398,7 @@
 				FCBC680D21ED708B003EE493 /* ChangeDataViewController.xib in Resources */,
 				EECB62C22874D663003A0DCD /* viewPesquisaCop.xib in Resources */,
 				FCC7296821E9EFC3005A8894 /* QualificationLabelTableViewCell.xib in Resources */,
+				EEB458EC29BF4367006C5E5A /* AutorizadorDetalheVC.xib in Resources */,
 				EE1BF6A629BBDED900984E07 /* AutorizadorBeneficiarioVC.xib in Resources */,
 				EFDD2884206D9C53007D0E11 /* Policlin-Info.plist in Resources */,
 				FC0825A721D9A4BE0026C063 /* BannerCollectionViewCell.xib in Resources */,
@@ -1455,6 +1464,7 @@
 				FC32983C28AE49DB002FED98 /* filtroValoresCopVC.xib in Resources */,
 				FC0CB7E3284CD08000B4DAEF /* ChangeDataViewController.xib in Resources */,
 				FC0CB7E4284CD08000B4DAEF /* QualificationLabelTableViewCell.xib in Resources */,
+				EEB458ED29BF4367006C5E5A /* AutorizadorDetalheVC.xib in Resources */,
 				EE1BF6A729BBDED900984E07 /* AutorizadorBeneficiarioVC.xib in Resources */,
 				FC0CB7E5284CD08000B4DAEF /* Policlin-Info.plist in Resources */,
 				FC32983D28AE49E1002FED98 /* valorCopCell.xib in Resources */,
@@ -1761,6 +1771,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				FC782B6F21F505270066D0BA /* MedicalGuideModel.swift in Sources */,
+				EEB458EA29BF4367006C5E5A /* AutorizadorDetalheVC.swift in Sources */,
 				3E8BB32F2012507B00E05464 /* LoginViewController.swift in Sources */,
 				FC316F0C21E41CAA00253A9B /* MedicalGuideListResponse.swift in Sources */,
 				FC16D13121EADC4A007943DD /* LinksViewController.swift in Sources */,
@@ -1894,6 +1905,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				FC0CB77D284CD08000B4DAEF /* MedicalGuideModel.swift in Sources */,
+				EEB458EB29BF4367006C5E5A /* AutorizadorDetalheVC.swift in Sources */,
 				FC0CB77E284CD08000B4DAEF /* LoginViewController.swift in Sources */,
 				FC10A39A28D7DBE900B8AEF0 /* NotificationsViewController.swift in Sources */,
 				FC0CB77F284CD08000B4DAEF /* MedicalGuideListResponse.swift in Sources */,
@@ -2220,7 +2232,7 @@
 				CODE_SIGN_ENTITLEMENTS = Policlin.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 3;
 				DEVELOPMENT_TEAM = 77P7ZBRH25;
 				INFOPLIST_FILE = "App/InfoPlists/Policlin-DEV-Info.plist";
 				IPHONEOS_DEPLOYMENT_TARGET = 10.0;
@@ -2244,7 +2256,7 @@
 				CODE_SIGN_ENTITLEMENTS = Policlin.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 3;
 				DEVELOPMENT_TEAM = 77P7ZBRH25;
 				INFOPLIST_FILE = "App/InfoPlists/Policlin-DEV-Info.plist";
 				IPHONEOS_DEPLOYMENT_TARGET = 10.0;

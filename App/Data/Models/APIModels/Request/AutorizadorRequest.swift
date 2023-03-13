@@ -33,11 +33,11 @@ class CabecalhoAutorizador: CataoModel {
 
 class AutorizadorAnexo: CataoModel {
     var numeroWEB: String?
-    var sdtAutCabecalho: AutorizadorAnexoArquivo?
+    var sdtAutAnexo: AutorizadorAnexoArquivo?
 }
 
 class AutorizadorAnexoArquivo: CataoModel {
-    var arquivo: String?
+    var arquivoBase64: String?
     var extensao: String = ".jpg"
     var observacao = ""
     var CRMSolicitante = ""

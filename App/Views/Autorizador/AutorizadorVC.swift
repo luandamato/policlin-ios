@@ -171,6 +171,9 @@ extension AutorizadorVC: UITableViewDelegate, UITableViewDataSource {
             tableView.reloadRows(at: [indexPath], with: .none)
         }
         else{
+            let vc = AutorizadorDetalheVC()
+            vc.id = self.itens[indexPath.row].numeroWEB ?? ""
+            self.navigationController?.pushViewController(vc, animated: true)
             print("Abrir detlahe")
         }
     }

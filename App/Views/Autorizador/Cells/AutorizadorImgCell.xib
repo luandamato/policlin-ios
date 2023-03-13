@@ -5,7 +5,6 @@
         <deployment identifier="iOS"/>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="21505"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
-        <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <objects>
@@ -18,15 +17,15 @@
                 <rect key="frame" x="0.0" y="0.0" width="80" height="80"/>
                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                 <subviews>
-                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="ic_closed_place_waypoint_alert_32pt.png" translatesAutoresizingMaskIntoConstraints="NO" id="YGS-eH-XXZ">
+                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="ic_closed_place_waypoint_alert_32pt.png" translatesAutoresizingMaskIntoConstraints="NO" id="YGS-eH-XXZ">
                         <rect key="frame" x="5" y="5" width="75" height="75"/>
                     </imageView>
                     <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="cancelImage" translatesAutoresizingMaskIntoConstraints="NO" id="hXM-be-rYs">
-                        <rect key="frame" x="0.0" y="0.0" width="15" height="15"/>
-                        <color key="backgroundColor" systemColor="systemGreenColor"/>
+                        <rect key="frame" x="0.0" y="0.0" width="25" height="25"/>
+                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                         <constraints>
-                            <constraint firstAttribute="width" constant="15" id="agC-Ma-X0A"/>
-                            <constraint firstAttribute="height" constant="15" id="ojy-Qf-K5P"/>
+                            <constraint firstAttribute="width" constant="25" id="agC-Ma-X0A"/>
+                            <constraint firstAttribute="height" constant="25" id="ojy-Qf-K5P"/>
                         </constraints>
                     </imageView>
                 </subviews>
@@ -42,6 +41,7 @@
             </constraints>
             <connections>
                 <outlet property="img" destination="YGS-eH-XXZ" id="81b-7e-NXO"/>
+                <outlet property="imgCancel" destination="hXM-be-rYs" id="4qw-zl-g1B"/>
             </connections>
             <point key="canvasLocation" x="27.480916030534349" y="19.718309859154932"/>
         </collectionViewCell>
@@ -49,8 +49,5 @@
     <resources>
         <image name="cancelImage" width="48" height="48"/>
         <image name="ic_closed_place_waypoint_alert_32pt.png" width="32" height="32"/>
-        <systemColor name="systemGreenColor">
-            <color red="0.20392156862745098" green="0.7803921568627451" blue="0.34901960784313724" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-        </systemColor>
     </resources>
 </document>

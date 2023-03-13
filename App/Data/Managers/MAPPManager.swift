@@ -335,4 +335,24 @@ class MAPPManager: APIManager {
             error?(err, statusCode)
         }
     }
+    
+    
+    static func GetAutorizador(id: String, success: ((NovoAutorizadorResponse) -> Void)?, error: ((String, Int) -> Void)? ){
+        let p = ["numeroWEB": id] as? [String : Any]
+        postToAPIService(baseURL: API_URL_APIAPP, service: "/apiAutorizadorBuscaCabecalho", params: p , success: { (response) in
+            success?(NovoAutorizadorResponse(json: response))
+        }) { (err, statusCode) in
+            error?(err, statusCode)
+        }
+    }
+    
+    
+    static func GetAutorizadorImagens(id: String, success: ((ListaImagensAutorizador) -> Void)?, error: ((String, Int) -> Void)? ){
+        let p = ["numeroWEB": id] as? [String : Any]
+        postToAPIService(baseURL: API_URL_APIAPP, service: "/apiAutorizadorBuscaAnexos", params: p , success: { (response) in
+            success?(ListaImagensAutorizador(json: response))
+        }) { (err, statusCode) in
+            error?(err, statusCode)
+        }
+    }
 }

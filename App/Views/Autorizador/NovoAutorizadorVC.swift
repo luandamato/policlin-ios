@@ -246,6 +246,20 @@ class NovoAutorizadorVC: UIViewController {
 // MARK: - Image Picker
 extension NovoAutorizadorVC : UIImagePickerControllerDelegate, UINavigationControllerDelegate{
     func imagePickerController(_ picker: UIImagePickerController, didFinishPickingMediaWithInfo info: [String : Any]) {
+        let assetPath = info[UIImagePickerControllerReferenceURL] as! NSURL
+        if (assetPath.absoluteString?.hasSuffix("JPG"))! {
+            print("JPG")
+        }
+        else if (assetPath.absoluteString?.hasSuffix("PNG"))! {
+            print("PNG")
+        }
+        else if (assetPath.absoluteString?.hasSuffix("GIF"))! {
+            print("GIF")
+        }
+        else {
+            print("Unknown")
+        }
+        
         let img = info[UIImagePickerControllerEditedImage] as! UIImage
         picker.dismiss(animated: true, completion: {
 //            self.showLoader()
