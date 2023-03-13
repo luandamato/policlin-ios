@@ -12,6 +12,7 @@ class AutorizadorVC: UIViewController {
     @IBOutlet weak var tableView: UITableView!
     private var itens: [AutorizadorItem] = []
     
+    @IBOutlet weak var viewVazio: UIView!
     @IBOutlet weak var btnNovo: CataoUIButton!
     @IBOutlet weak var btnApagar: CataoUIButton!
     @IBOutlet weak var viewSelecionarTudo: UIView!
@@ -32,7 +33,6 @@ class AutorizadorVC: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         self.setupTableView()
-        self.setupEditButton()
         self.title = "Autorizador de Guias"
         
     }
@@ -93,6 +93,7 @@ class AutorizadorVC: UIViewController {
         self.showLoader()
         MAPPManager.getListAutorizador(success: { (network) in
             self.itens = network.sdtAutPesq ?? []
+            self.viewVazio.isHidden = !self.itens.isEmpty
             self.tableView.reloadData()
             self.isEditingActive = false
             self.hideLoader()

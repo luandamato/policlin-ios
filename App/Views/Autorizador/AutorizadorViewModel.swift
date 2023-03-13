@@ -50,8 +50,21 @@ class AutorizadorViewModel{
         return "\(user?.ordem?.paddingToLeft(upTo: 2, using: "0") ?? "")"
     }
     
+    
+    func getMatriculaOrdem() -> String? {
+        return "\(user?.matricula?.paddingToLeft(upTo: 10, using: "0") ?? "")-\(user?.ordem?.paddingToLeft(upTo: 2, using: "0") ?? "")"
+    }
+    
 
     //MARK: novo autorizador
+    
+    func getPrazo(success: @escaping(PrazosAutorizador)->(), error: @escaping(String)->()){
+        MAPPManager.getPrazoAutorizador(success: { prazo in
+            success(prazo)
+        }) { (msg, status) in
+            error(msg)
+        }
+    }
     
     func addImage(image: UIImage){
         imagens.append(image)
@@ -60,8 +73,10 @@ class AutorizadorViewModel{
     func uploadPhotos(numeroWeb: String, success: @escaping()->(), error: @escaping(String)->()){
         for image in self.imagens{
             let imageData:Data =  UIImageJPEGRepresentation(image, 0.3)!
+            let base64Image = imageData.base64EncodedData(options: Data.Base64EncodingOptions.lineLength64Characters)
+            
             let anexo = AutorizadorAnexoArquivo()
-            anexo.arquivo = imageData.base64EncodedString()
+            anexo.arquivo = String(decoding: base64Image, as: UTF8.self)
             
             let req = AutorizadorAnexo()
             req.numeroWEB = numeroWeb

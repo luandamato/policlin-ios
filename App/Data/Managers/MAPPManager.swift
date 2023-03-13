@@ -327,4 +327,12 @@ class MAPPManager: APIManager {
             error?(err, statusCode)
         }
     }
+    
+    static func getPrazoAutorizador(success: ((PrazosAutorizador) -> Void)?, error: ((String, Int) -> Void)? ){
+        postToAPIService(baseURL: API_URL_APIAPP, service: GET_PRAZO_AUTORIZADOR, params: nil, success: { (response) in
+            success?(PrazosAutorizador(json: response))
+        }) { (err, statusCode) in
+            error?(err, statusCode)
+        }
+    }
 }

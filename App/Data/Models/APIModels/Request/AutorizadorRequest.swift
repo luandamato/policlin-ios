@@ -39,4 +39,7 @@ class AutorizadorAnexo: CataoModel {
 class AutorizadorAnexoArquivo: CataoModel {
     var arquivo: String?
     var extensao: String = ".jpg"
+    var observacao = ""
+    var CRMSolicitante = ""
+    var medicoSolicitante = ""
 }

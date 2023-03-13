@@ -66,3 +66,5 @@ let GET_IR = "/apiIR"
 let GET_AUTORIZADOR = "/apiAutorizadorPesquisa"
 let GET_CIDADES = "/apiAutorizadorCombo"
 let DELETE_AUTORIZADOR = "/apiAutorizadorCancelar"
+let GET_PRAZO_AUTORIZADOR = "/apiAutorizadorPrazoResposta"
+

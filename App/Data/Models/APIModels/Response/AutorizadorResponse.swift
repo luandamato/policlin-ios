@@ -54,3 +54,18 @@ class CabecalhoAutorizadorResponse: CataoModel {
     var linkRelatorio: String?
     
 }
+
+
+class PrazosAutorizador: CataoModel{
+    var sdtAutPrazoResposta: ListaPrazosAutorizador?
+}
+
+class ListaPrazosAutorizador: CataoModel{
+    var descricao: String?
+    var prazos: [ItemPrazoAutorizador]?
+}
+
+class ItemPrazoAutorizador: CataoModel{
+    var servico: String?
+    var prazo: String?
+}

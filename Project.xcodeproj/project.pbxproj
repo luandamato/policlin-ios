@@ -99,6 +99,14 @@
 		EEAB2664297EEA0E00D4CE93 /* ListIRVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEAB265B297EDD6D00D4CE93 /* ListIRVC.swift */; };
 		EEAB2665297EEA1200D4CE93 /* ListIRCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEAB265F297EDDC900D4CE93 /* ListIRCell.swift */; };
 		EEAB2666297EEA1600D4CE93 /* ListIRCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = EEAB2660297EDDC900D4CE93 /* ListIRCell.xib */; };
+		EEB458DE29BEA316006C5E5A /* PrazosAutorizadorVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEB458DC29BEA316006C5E5A /* PrazosAutorizadorVC.swift */; };
+		EEB458DF29BEA316006C5E5A /* PrazosAutorizadorVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEB458DC29BEA316006C5E5A /* PrazosAutorizadorVC.swift */; };
+		EEB458E029BEA316006C5E5A /* PrazosAutorizadorVC.xib in Resources */ = {isa = PBXBuildFile; fileRef = EEB458DD29BEA316006C5E5A /* PrazosAutorizadorVC.xib */; };
+		EEB458E129BEA316006C5E5A /* PrazosAutorizadorVC.xib in Resources */ = {isa = PBXBuildFile; fileRef = EEB458DD29BEA316006C5E5A /* PrazosAutorizadorVC.xib */; };
+		EEB458E429BEA385006C5E5A /* PrazoAutorizadorCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEB458E229BEA385006C5E5A /* PrazoAutorizadorCell.swift */; };
+		EEB458E529BEA385006C5E5A /* PrazoAutorizadorCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEB458E229BEA385006C5E5A /* PrazoAutorizadorCell.swift */; };
+		EEB458E629BEA385006C5E5A /* PrazoAutorizadorCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = EEB458E329BEA385006C5E5A /* PrazoAutorizadorCell.xib */; };
+		EEB458E729BEA385006C5E5A /* PrazoAutorizadorCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = EEB458E329BEA385006C5E5A /* PrazoAutorizadorCell.xib */; };
 		EECB62BF2874D387003A0DCD /* pesquisaCopCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = EECB62BD2874D387003A0DCD /* pesquisaCopCell.swift */; };
 		EECB62C02874D387003A0DCD /* pesquisaCopCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = EECB62BE2874D387003A0DCD /* pesquisaCopCell.xib */; };
 		EECB62C22874D663003A0DCD /* viewPesquisaCop.xib in Resources */ = {isa = PBXBuildFile; fileRef = EECB62C12874D663003A0DCD /* viewPesquisaCop.xib */; };
@@ -451,6 +459,10 @@
 		EEAB265C297EDD6D00D4CE93 /* ListIRVC.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = ListIRVC.xib; sourceTree = "<group>"; };
 		EEAB265F297EDDC900D4CE93 /* ListIRCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListIRCell.swift; sourceTree = "<group>"; };
 		EEAB2660297EDDC900D4CE93 /* ListIRCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = ListIRCell.xib; sourceTree = "<group>"; };
+		EEB458DC29BEA316006C5E5A /* PrazosAutorizadorVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrazosAutorizadorVC.swift; sourceTree = "<group>"; };
+		EEB458DD29BEA316006C5E5A /* PrazosAutorizadorVC.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = PrazosAutorizadorVC.xib; sourceTree = "<group>"; };
+		EEB458E229BEA385006C5E5A /* PrazoAutorizadorCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrazoAutorizadorCell.swift; sourceTree = "<group>"; };
+		EEB458E329BEA385006C5E5A /* PrazoAutorizadorCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = PrazoAutorizadorCell.xib; sourceTree = "<group>"; };
 		EECB62BD2874D387003A0DCD /* pesquisaCopCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = pesquisaCopCell.swift; sourceTree = "<group>"; };
 		EECB62BE2874D387003A0DCD /* pesquisaCopCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = pesquisaCopCell.xib; sourceTree = "<group>"; };
 		EECB62C12874D663003A0DCD /* viewPesquisaCop.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = viewPesquisaCop.xib; sourceTree = "<group>"; };
@@ -873,6 +885,8 @@
 				EE1BF6A529BBDED900984E07 /* AutorizadorBeneficiarioVC.xib */,
 				EE1BF6A229BBDEC200984E07 /* AutorizadorBeneficiarioVC.swift */,
 				EE1BF6A129BBDEB000984E07 /* Cells */,
+				EEB458DC29BEA316006C5E5A /* PrazosAutorizadorVC.swift */,
+				EEB458DD29BEA316006C5E5A /* PrazosAutorizadorVC.xib */,
 			);
 			path = AutorizadorGuias;
 			sourceTree = "<group>";
@@ -884,6 +898,8 @@
 				EE1BF6BA29BBDF4700984E07 /* AutorizadorImgCell.xib */,
 				EE1BF6C329BBE14500984E07 /* AutorizadorItemCell.swift */,
 				EE1BF6C429BBE14500984E07 /* AutorizadorItemCell.xib */,
+				EEB458E229BEA385006C5E5A /* PrazoAutorizadorCell.swift */,
+				EEB458E329BEA385006C5E5A /* PrazoAutorizadorCell.xib */,
 			);
 			path = Cells;
 			sourceTree = "<group>";
@@ -1397,6 +1413,7 @@
 				3E8BB3572012507B00E05464 /* LoginViewController.xib in Resources */,
 				EE2E16E6286F922600B3A027 /* HomeCell.xib in Resources */,
 				3E8BB35A2012507B00E05464 /* LaunchScreen.storyboard in Resources */,
+				EEB458E629BEA385006C5E5A /* PrazoAutorizadorCell.xib in Resources */,
 				FC9828B321E6C203006B4636 /* InformationTableViewCell.xib in Resources */,
 				FC0CB813284CDF5B00B4DAEF /* Policlin-DEV-Info.plist in Resources */,
 				EECB62C02874D387003A0DCD /* pesquisaCopCell.xib in Resources */,
@@ -1413,6 +1430,7 @@
 				FC316F1321E4224A00253A9B /* MedicalGuideListViewController.xib in Resources */,
 				FC91C26121E8168100F05125 /* FavoritesViewController.xib in Resources */,
 				3E8BB3672012507B00E05464 /* HomeViewController.xib in Resources */,
+				EEB458E029BEA316006C5E5A /* PrazosAutorizadorVC.xib in Resources */,
 				FC1770E421E6B782005E3DA9 /* MedicalGuideDetailViewController.xib in Resources */,
 				EE1BF6AC29BBDF2300984E07 /* AutorizadorVC.xib in Resources */,
 				FCF9F2B621DD5367002588F6 /* DatePickerModalViewController.xib in Resources */,
@@ -1460,6 +1478,7 @@
 				FC0CB7F0284CD08000B4DAEF /* SelectLabelCollectionViewCell.xib in Resources */,
 				FC0CB7F1284CD08000B4DAEF /* LoginViewController.xib in Resources */,
 				FC0CB7F2284CD08000B4DAEF /* LaunchScreen.storyboard in Resources */,
+				EEB458E729BEA385006C5E5A /* PrazoAutorizadorCell.xib in Resources */,
 				FC0CB814284CDF5B00B4DAEF /* Policlin-DEV-Info.plist in Resources */,
 				FC32983828AE49CA002FED98 /* pesquiserCoop.xib in Resources */,
 				FC0CB7F3284CD08000B4DAEF /* InformationTableViewCell.xib in Resources */,
@@ -1476,6 +1495,7 @@
 				FC0CB7FB284CD08000B4DAEF /* FavoritesViewController.xib in Resources */,
 				FC32982E28AE499D002FED98 /* barcodeVC.xib in Resources */,
 				FC0CB7FC284CD08000B4DAEF /* HomeViewController.xib in Resources */,
+				EEB458E129BEA316006C5E5A /* PrazosAutorizadorVC.xib in Resources */,
 				FC0CB7FD284CD08000B4DAEF /* MedicalGuideDetailViewController.xib in Resources */,
 				EE1BF6AD29BBDF2300984E07 /* AutorizadorVC.xib in Resources */,
 				FC0CB7FE284CD08000B4DAEF /* DatePickerModalViewController.xib in Resources */,
@@ -1793,7 +1813,9 @@
 				FC16D13221EADC4A007943DD /* LinksViewModel.swift in Sources */,
 				EEAB2661297EDDC900D4CE93 /* ListIRCell.swift in Sources */,
 				3E8BB33C2012507B00E05464 /* APIConstants.swift in Sources */,
+				EEB458DE29BEA316006C5E5A /* PrazosAutorizadorVC.swift in Sources */,
 				FC17C88121E7F1440026A401 /* ServedPlansResponse.swift in Sources */,
+				EEB458E429BEA385006C5E5A /* PrazoAutorizadorCell.swift in Sources */,
 				FC0F895521EC004800045ACD /* MedicalGuidePhotoTableViewCell.swift in Sources */,
 				3E372C572093921F00F01D13 /* ExtensionTableView.swift in Sources */,
 				FC17C88721E7F2D90026A401 /* StringListModalViewModel.swift in Sources */,
@@ -1924,7 +1946,9 @@
 				FC0CB7A5284CD08000B4DAEF /* StringListModalViewModel.swift in Sources */,
 				EEAB2665297EEA1200D4CE93 /* ListIRCell.swift in Sources */,
 				FC32983B28AE49D7002FED98 /* filtroValoresCopVC.swift in Sources */,
+				EEB458DF29BEA316006C5E5A /* PrazosAutorizadorVC.swift in Sources */,
 				FC0CB7A6284CD08000B4DAEF /* MedicalGuideRequest.swift in Sources */,
+				EEB458E529BEA385006C5E5A /* PrazoAutorizadorCell.swift in Sources */,
 				FC0CB7A7284CD08000B4DAEF /* HealthInsuranceViewModel.swift in Sources */,
 				FC0CB7A8284CD08000B4DAEF /* HomeViewController.swift in Sources */,
 				FC0CB7A9284CD08000B4DAEF /* AppStructs.swift in Sources */,

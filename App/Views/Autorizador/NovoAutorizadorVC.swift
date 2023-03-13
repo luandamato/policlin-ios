@@ -10,12 +10,14 @@ import UIKit
 import ActionSheetPicker_3_0
 
 protocol BeneficiarioDelegate{
-    func comeBack()
+    func comeBack(texto: String)
 }
 
 class NovoAutorizadorVC: UIViewController {
 
     
+    @IBOutlet weak var lblPrazo: UILabel!
+    @IBOutlet weak var lblNome: UILabel!
     @IBOutlet weak var viewAviso: UIView!
     @IBOutlet weak var viewFoto: UIView!
     @IBOutlet weak var collectionImgs: UICollectionView!
@@ -39,9 +41,11 @@ class NovoAutorizadorVC: UIViewController {
         super.viewDidLoad()
         self.title = "Solicitacao de Exame e Procedimento"
         
+        self.showLoader()
         self.initVm()
         self.setupView()
         self.setupCombos()
+        
     }
     
     func initVm(){
@@ -91,6 +95,22 @@ class NovoAutorizadorVC: UIViewController {
         viewDisableData.isHidden = false
         btnEnviar.isEnabled = false
         self.viewCarrossel.isHidden = true
+        
+        lblPrazo.isUserInteractionEnabled = true
+        lblPrazo.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(didTapPrazo)))
+    }
+    
+    
+    @objc private func didTapPrazo() {
+        self.vm.getPrazo(success: { prazo in
+            let vc = PrazosAutorizadorVC()
+            vc.descricao = prazo.sdtAutPrazoResposta?.descricao ?? ""
+            vc.itens = prazo.sdtAutPrazoResposta?.prazos ?? []
+            self.navigationController?.pushViewController(vc, animated: true)
+        }, error: { (msg) in
+            self.hideLoader()
+            self.showErrorAlert(message: msg)
+        })
     }
 
     @IBAction func gotoDadosBeneficiario(_ sender: Any) {
@@ -158,7 +178,7 @@ class NovoAutorizadorVC: UIViewController {
     }
     
     func verifyButton(){
-        self.btnEnviar.isEnabled = self.vm.req.verifyIsComplete()
+        self.btnEnviar.isEnabled = self.vm.req.verifyIsComplete() && !self.vm.imagens.isEmpty
     }
     
     
@@ -232,6 +252,7 @@ extension NovoAutorizadorVC : UIImagePickerControllerDelegate, UINavigationContr
             self.viewCarrossel.isHidden = false
             self.vm.addImage(image: img)
             self.collectionImgs.reloadData()
+            self.verifyButton()
         })
     }
     
@@ -266,8 +287,10 @@ extension NovoAutorizadorVC: UICollectionViewDataSource, UICollectionViewDelegat
 }
 
 extension NovoAutorizadorVC: BeneficiarioDelegate{
-    func comeBack() {
+    func comeBack(texto: String) {
         self.verifyButton()
+        self.lblNome.text = texto
+        self.lblNome.isHidden = false
     }
     
 }

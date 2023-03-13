@@ -34,6 +34,7 @@ class AutorizadorBeneficiarioVC: UIViewController {
    @objc func dismissKeyboard() {
        view.endEditing(true)
    }
+    
     func preencherInfos(){
         self.lblNome.text = self.vm?.getName()
         self.txtEmai.text = self.vm?.getMail()
@@ -48,7 +49,7 @@ class AutorizadorBeneficiarioVC: UIViewController {
         self.vm?.req.telefone = self.txtTelefone.text
         self.vm?.req.email = self.txtEmai.text
         self.vm?.req.semanaGestacional = Int(self.txtSemana.text ?? "0")
-        self.delegate.comeBack()
+        self.delegate.comeBack(texto: "\(self.lblNome.text ?? "") \(self.vm?.getMatriculaOrdem() ?? "")")
         self.navigationController?.popViewController(animated: true)
         
     }
