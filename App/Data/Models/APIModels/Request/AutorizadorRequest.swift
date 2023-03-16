@@ -13,7 +13,7 @@ class NovoAutorizador: CataoModel {
 }
 
 class CabecalhoAutorizador: CataoModel {
-    var semanaGestacional: Int?
+    var semanaGestacional: Int? = 0
     var cidadeCod: Int?
     var interlocutor: String?
     var telefone: String?
@@ -26,7 +26,7 @@ class CabecalhoAutorizador: CataoModel {
     var cidadeAtendimento: String?
     
     func verifyIsComplete() -> Bool{
-        return semanaGestacional != nil && cidadeCod != nil && interlocutor != nil && telefone != nil && email != nil && referenteCOVID != nil && agendado != nil && dataAtendimento != nil && cidadeDes != nil
+        return (semanaGestacional != nil && cidadeCod != nil && interlocutor != nil && telefone != nil && email != nil && referenteCOVID != nil  && cidadeDes != nil && agendado != nil) && ((agendado == "S" && dataAtendimento != nil) || agendado == "N")
     }
 }
 

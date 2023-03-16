@@ -19,7 +19,8 @@
                 <outlet property="lblData" destination="AmW-EO-M3Q" id="o3S-xN-SuV"/>
                 <outlet property="lblNome" destination="dc6-lf-qqd" id="LsI-Qc-1r8"/>
                 <outlet property="lblPrazo" destination="QKL-Mn-OzH" id="vc5-So-6Fu"/>
-                <outlet property="txtPrestador" destination="16u-Nd-8XJ" id="ofV-Ni-U2m"/>
+                <outlet property="txtCidade" destination="9OP-66-LtI" id="Xzm-jX-Z9e"/>
+                <outlet property="txtPrestador" destination="16u-Nd-8XJ" id="csB-Z0-Kvw"/>
                 <outlet property="view" destination="i5M-Pr-FkT" id="sfx-zR-JGt"/>
                 <outlet property="viewAviso" destination="O3v-2s-O5o" id="GDD-Ff-hqI"/>
                 <outlet property="viewCarrossel" destination="fOk-2L-ho9" id="vnn-7R-s9d"/>
@@ -387,6 +388,14 @@
                                                         <constraint firstAttribute="bottom" secondItem="yfW-o6-X7P" secondAttribute="bottom" id="zgv-1J-Ke3"/>
                                                     </constraints>
                                                 </view>
+                                                <textField hidden="YES" opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="line" placeholder="Cidade do atendimento" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="9OP-66-LtI" customClass="CataoTextFieldClass" customModule="Policlin" customModuleProvider="target">
+                                                    <rect key="frame" x="0.0" y="434" width="335" height="50"/>
+                                                    <constraints>
+                                                        <constraint firstAttribute="height" constant="50" id="cFl-AC-Cvm"/>
+                                                    </constraints>
+                                                    <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                                    <textInputTraits key="textInputTraits"/>
+                                                </textField>
                                                 <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="line" placeholder="Prestador (Local do atendimento)" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="16u-Nd-8XJ" customClass="CataoTextFieldClass" customModule="Policlin" customModuleProvider="target">
                                                     <rect key="frame" x="0.0" y="444" width="335" height="50"/>
                                                     <constraints>

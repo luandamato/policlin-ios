@@ -28,6 +28,7 @@ class NovoAutorizadorVC: UIViewController {
     @IBOutlet weak var lblData: UILabel!
     @IBOutlet weak var lblCidade: UILabel!
     @IBOutlet weak var txtPrestador: CataoTextFieldClass!
+    @IBOutlet weak var txtCidade: CataoTextFieldClass!
     
     
     @IBOutlet weak var viewCarrossel: UIView!
@@ -171,6 +172,13 @@ class NovoAutorizadorVC: UIViewController {
                     self.lblCidade.text = str as? String
                     self.vm.req.cidadeCod = Int(self.listaCidade[index].codigo ?? "0")
                     self.vm.req.cidadeDes = self.listaCidade[index].descricao ?? ""
+                    if (self.listaCidade[index].outra ?? "N") == "S"{
+                        self.txtCidade.isHidden = false
+                    }
+                    else{
+                        self.txtCidade.isHidden = true
+                        self.txtCidade.text = ""
+                    }
                     self.verifyButton()
                 },
                 cancel: { (picker) in },
@@ -183,6 +191,7 @@ class NovoAutorizadorVC: UIViewController {
     
     
     @IBAction func enviar(_ sender: Any) {
+        vm.req.cidadeAtendimento = self.txtCidade.text ?? ""
         vm.req.prestador = self.txtPrestador.text ?? ""
         print(vm.req)
         self.showLoader()
@@ -246,20 +255,6 @@ class NovoAutorizadorVC: UIViewController {
 // MARK: - Image Picker
 extension NovoAutorizadorVC : UIImagePickerControllerDelegate, UINavigationControllerDelegate{
     func imagePickerController(_ picker: UIImagePickerController, didFinishPickingMediaWithInfo info: [String : Any]) {
-        let assetPath = info[UIImagePickerControllerReferenceURL] as! NSURL
-        if (assetPath.absoluteString?.hasSuffix("JPG"))! {
-            print("JPG")
-        }
-        else if (assetPath.absoluteString?.hasSuffix("PNG"))! {
-            print("PNG")
-        }
-        else if (assetPath.absoluteString?.hasSuffix("GIF"))! {
-            print("GIF")
-        }
-        else {
-            print("Unknown")
-        }
-        
         let img = info[UIImagePickerControllerEditedImage] as! UIImage
         picker.dismiss(animated: true, completion: {
 //            self.showLoader()
@@ -295,7 +290,7 @@ extension NovoAutorizadorVC: UICollectionViewDataSource, UICollectionViewDelegat
     func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
         self.vm.imagens.remove(at: indexPath.row)
         self.collectionImgs.reloadData()
-        self.viewCarrossel.isHidden = !self.vm.imagens.isEmpty
+        self.viewCarrossel.isHidden = self.vm.imagens.isEmpty
     }
 
 }

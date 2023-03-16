@@ -174,7 +174,6 @@ extension AutorizadorVC: UITableViewDelegate, UITableViewDataSource {
             let vc = AutorizadorDetalheVC()
             vc.id = self.itens[indexPath.row].numeroWEB ?? ""
             self.navigationController?.pushViewController(vc, animated: true)
-            print("Abrir detlahe")
         }
     }
     

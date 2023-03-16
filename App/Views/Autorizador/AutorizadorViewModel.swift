@@ -20,6 +20,9 @@ class AutorizadorViewModel{
     func fetchUser(success: @escaping()->(), error: @escaping(String)->()) {
         MAPPManager.getUser(success: { (response) in
             self.user = response
+            self.req.interlocutor = self.getName()
+            self.req.telefone = self.getPhone()
+            self.req.email = self.getMail()
             success()
         }) { (msg, status) in
             error(msg)

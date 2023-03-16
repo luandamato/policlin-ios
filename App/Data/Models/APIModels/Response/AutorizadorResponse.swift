@@ -50,6 +50,7 @@ class CabecalhoAutorizadorResponse: CataoModel {
     
     var numeroWEB: String?
     var protocolo: String?
+    var observacao: String?
     var statusDes: String?
     var dataStatus: String?
     var linkRelatorio: String?
@@ -78,4 +79,34 @@ class ListaImagensAutorizador: CataoModel{
 class ImagemAutorizador: CataoModel{
     var link: String?
     var arquivoID, observacao, CRMSolicitante, medicoSolicitante: String?
+}
+
+class ListaGuiasAutorizador: CataoModel{
+    var sdtAutGuias: [GuiasAutorizador]?
+}
+
+class GuiasAutorizador: CataoModel{
+    var nome: String?
+    var guiaID: String?
+    var data: String?
+    var link:String?
+}
+
+class ListaPerguntasAutorizador: CataoModel{
+    var sdtAutPerguntas: [PerguntaAutorizador]?
+}
+
+class PerguntaAutorizador: CataoModel{
+    var perguntaID: String?
+    var pergunta: String?
+    var dataPergunta: String?
+    var resposta: String?
+    var dataResposta: String?
+    var anexos: [PerguntaAutorizadorAnexo]?
+}
+
+class PerguntaAutorizadorAnexo: CataoModel{
+    var respostaID: String?
+    var nome: String?
+    var link: String?
 }

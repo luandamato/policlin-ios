@@ -10,6 +10,7 @@ import Foundation
 class CombosResponse: CataoModel {
     var codigo: String?
     var descricao: String?
+    var outra: String?
 }
 
 

@@ -21,7 +21,7 @@ class AutorizadorItemCell: UITableViewCell {
         checkButton.isHidden = !isEditing
         checkButton.isUserInteractionEnabled = false
         checkButton.isSelected = isSelected
-        lblNumero.text = "Número: \(item.numeroWEB ?? "0")"
+        lblNumero.text = "Número WEB: \(item.numeroWEB ?? "0")"
         lblData.text = item.data?.components(separatedBy: "T")[0].toDateBR()
         lblStatus.text = item.statusDes
         LblNome.text = item.nome
