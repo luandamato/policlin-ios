@@ -186,7 +186,8 @@ class NovoAutorizadorVC: UIViewController {
     }
     
     func verifyButton(){
-        self.btnEnviar.isEnabled = self.vm.req.verifyIsComplete() && !self.vm.imagens.isEmpty
+        let outrosPreenchido = (!self.txtCidade.isHidden && !(self.txtCidade.text ?? "").isEmpty) || self.txtCidade.isHidden
+        self.btnEnviar.isEnabled = self.vm.req.verifyIsComplete() && !self.vm.imagens.isEmpty && outrosPreenchido
     }
     
     

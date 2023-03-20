@@ -173,6 +173,7 @@ extension AutorizadorVC: UITableViewDelegate, UITableViewDataSource {
         else{
             let vc = AutorizadorDetalheVC()
             vc.id = self.itens[indexPath.row].numeroWEB ?? ""
+            vc.aguardandoResposta = self.itens[indexPath.row].statusCod == "5"
             self.navigationController?.pushViewController(vc, animated: true)
         }
     }

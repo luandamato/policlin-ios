@@ -375,4 +375,23 @@ class MAPPManager: APIManager {
             error?(err, statusCode)
         }
     }
+    
+    
+    
+    static func ResponderAutorizador(obj: RespostaAutorizador, success: (() -> Void)?, error: ((String, Int) -> Void)? ){
+        postToAPIService(baseURL: API_URL_APIAPP, service: "/apiAutorizadorGravarResposta", params: obj.toDictionary() as? [String : Any], success: { (response) in
+            success?()
+        }) { (err, statusCode) in
+            error?(err, statusCode)
+        }
+    }
+    
+    
+    static func AddAnexoRespostaAutorizador(obj: AutorizadorRespostaAnexo , success: (() -> Void)?, error: ((String, Int) -> Void)? ){
+        postToAPIService(baseURL: API_URL_APIAPP, service: "/apiAutorizadorGravarRespostaAnexo", params: obj.toDictionary() as? [String : Any], success: { (response) in
+            success?()
+        }) { (err, statusCode) in
+            error?(err, statusCode)
+        }
+    }
 }

@@ -26,13 +26,15 @@ class AutorizadorImgCell: UICollectionViewCell {
           guard let imageData = data else { return }
 
           DispatchQueue.main.async {
-              self.img.image = UIImage(data: imageData)
+              if let image = UIImage(data: imageData){
+                  self.img.image = image
+              }
+              else{
+                  self.img.image = UIImage(named: "add_document")
+              }
           }
         }.resume()
       }
     }
 
-    @IBAction func cancel(_ sender: Any) {
-        
-    }
 }

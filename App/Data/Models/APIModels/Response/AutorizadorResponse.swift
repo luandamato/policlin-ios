@@ -37,6 +37,8 @@ class NovoAutorizadorResponse: CataoModel {
 
 class CabecalhoAutorizadorResponse: CataoModel {
     var semanaGestacional: Int?
+    var matricula: String?
+    var ordem: String?
     var cidadeCod: Int?
     var interlocutor: String?
     var telefone: String?
@@ -103,6 +105,10 @@ class PerguntaAutorizador: CataoModel{
     var resposta: String?
     var dataResposta: String?
     var anexos: [PerguntaAutorizadorAnexo]?
+    
+    func isRespondida() -> Bool{
+        return !(((self.anexos?.isEmpty) == nil) || (self.resposta?.isEmpty) ?? true)
+    }
 }
 
 class PerguntaAutorizadorAnexo: CataoModel{

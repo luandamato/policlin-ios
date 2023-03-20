@@ -43,3 +43,15 @@ class AutorizadorAnexoArquivo: CataoModel {
     var CRMSolicitante = ""
     var medicoSolicitante = ""
 }
+
+class RespostaAutorizador: CataoModel{
+    var numeroWEB: String?
+    var perguntaID: String?
+    var resposta: String?
+}
+
+class AutorizadorRespostaAnexo: CataoModel {
+    var numeroWEB: String?
+    var perguntaID: String?
+    var sdtAutResposta: AutorizadorAnexoArquivo?
+}

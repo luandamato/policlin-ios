@@ -8,8 +8,13 @@
 
 import UIKit
 
+protocol sendAnswerProtocol{
+    func didComeBack()
+}
 class AutorizadorDetalheVC: UIViewController {
 
+    @IBOutlet weak var viewGuias: UIStackView!
+    @IBOutlet weak var scrollView: UIScrollView!
     @IBOutlet weak var viewPrazos: UIView!
     @IBOutlet weak var lblStatusNumero: UILabel!
     @IBOutlet weak var lblStatus: UILabel!
@@ -20,6 +25,10 @@ class AutorizadorDetalheVC: UIViewController {
     @IBOutlet weak var tableViewPerguntas: UITableView!
     @IBOutlet weak var imgPerguntas: UIImageView!
     
+    @IBOutlet weak var viewPerguntas: UIView!
+    @IBOutlet weak var viewAnexo: UIStackView!
+    @IBOutlet weak var viewObs: UIStackView!
+    @IBOutlet weak var lblPerguntas: UILabel!
     @IBOutlet weak var alturaLista: NSLayoutConstraint!
     
     var id = ""
@@ -27,6 +36,7 @@ class AutorizadorDetalheVC: UIViewController {
     var imagens: [ImagemAutorizador] = []
     var guias = [GuiasAutorizador]()
     var perguntas = [PerguntaAutorizador]()
+    var aguardandoResposta = false
     
     @IBOutlet weak var collectionImgs: UICollectionView!
     
@@ -34,18 +44,22 @@ class AutorizadorDetalheVC: UIViewController {
         super.viewDidLoad()
         
         self.title = "Detalhe"
-        self.showLoader()
         self.setupViews()
-        self.getDados()
-        self.getImagens()
-        self.getGuias()
-        self.getPerguntas()
-        
     }
     
     func setupViews(){
         viewPrazos.isUserInteractionEnabled = true
         viewPrazos.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(gotoPrazos)))
+        self.showLoader()
+        self.getDados()
+        self.getImagens()
+        self.getGuias()
+        self.getPerguntas()
+        
+        if aguardandoResposta{
+            self.scrollView.scrollRectToVisible(tableViewPerguntas.frame, animated: true)
+            self.lblPerguntas.textColor = Colors.hexStringToUIColor(hex: "#f07d11")
+        }
     }
 
 
@@ -82,34 +96,36 @@ class AutorizadorDetalheVC: UIViewController {
     }
     
     func preencherGuias(){
-        var count = 0
-        for guia in self.guias{
-            let stackInfos = UIStackView()
-            stackInfos.axis = .horizontal
-            stackInfos.distribution = .fill
-            stackInfos.spacing = 10
-            stackInfos.alignment = .center
-            
-            let titulo = UILabel()
-            titulo.text = guia.nome
-            titulo.textAlignment = .left
-            titulo.font = UIFont.systemFont(ofSize: 14)
-            
-            let data = UILabel()
-            data.textAlignment = .right
-            data.text = guia.data?.components(separatedBy: "T")[0].toDateBR()
-            data.font = UIFont.systemFont(ofSize: 14)
-            
-            stackInfos.addArrangedSubview(titulo)
-            stackInfos.addArrangedSubview(data)
-            stackInfos.isUserInteractionEnabled = true
-            
-            let tapGesture = CustomTapGestureRecognizer(target: self, action: #selector(gotoPdf(sender:)))
-            tapGesture.linkPdf = guia.link
-            stackInfos.addGestureRecognizer(tapGesture)
-            
-            self.stackGuias.addArrangedSubview(stackInfos)
-            count += 1
+        viewGuias.isHidden = guias.isEmpty
+        if !guias.isEmpty{
+            self.stackGuias.isHidden = false
+            for guia in self.guias{
+                let stackInfos = UIStackView()
+                stackInfos.axis = .horizontal
+                stackInfos.distribution = .fill
+                stackInfos.spacing = 10
+                stackInfos.alignment = .center
+                
+                let titulo = UILabel()
+                titulo.text = guia.nome
+                titulo.textAlignment = .left
+                titulo.font = UIFont.systemFont(ofSize: 14)
+                
+                let data = UILabel()
+                data.textAlignment = .right
+                data.text = guia.data?.components(separatedBy: "T")[0].toDateBR()
+                data.font = UIFont.systemFont(ofSize: 14)
+                
+                stackInfos.addArrangedSubview(titulo)
+                stackInfos.addArrangedSubview(data)
+                stackInfos.isUserInteractionEnabled = true
+                
+                let tapGesture = CustomTapGestureRecognizer(target: self, action: #selector(gotoPdf(sender:)))
+                tapGesture.linkPdf = guia.link
+                stackInfos.addGestureRecognizer(tapGesture)
+                
+                self.stackGuias.addArrangedSubview(stackInfos)
+            }
         }
         
     }
@@ -129,7 +145,9 @@ class AutorizadorDetalheVC: UIViewController {
         MAPPManager.GetAutorizadorPerguntas(id: self.id, success: { (network) in
             self.perguntas = network.sdtAutPerguntas ?? []
             self.tableViewPerguntas.reloadData()
-            self.alturaLista.constant = CGFloat(self.perguntas.count * 70)
+            self.alturaLista.constant = CGFloat(self.perguntas.count * 100)
+            self.tableViewPerguntas.isHidden = self.perguntas.isEmpty
+            self.viewPerguntas.isHidden = self.perguntas.isEmpty
             self.hideLoader()
         }) { (msg, status) in
             self.showErrorAlert(message: msg)
@@ -156,6 +174,7 @@ class AutorizadorDetalheVC: UIViewController {
         self.showLoader()
         MAPPManager.GetAutorizadorImagens(id: self.id, success: { (network) in
             self.imagens = network.sdtAutAnexos ?? []
+            self.viewAnexo.isHidden = self.imagens.isEmpty
             self.collectionImgs.reloadData()
         }) { (msg, status) in
             self.showErrorAlert(message: msg)
@@ -167,7 +186,7 @@ class AutorizadorDetalheVC: UIViewController {
         lblStatusNumero.text = "Status da solicitção N° WEB: \(self.autorizador?.numeroWEB ?? "")"
         lblStatus.text = self.autorizador?.statusDes
         lblObs.text = self.autorizador?.observacao
-        lblObs.isHidden = self.autorizador?.observacao?.isEmpty ?? true
+        viewObs.isHidden = self.autorizador?.observacao?.isEmpty ?? true
         lblProtocolo.text = self.autorizador?.protocolo
     }
 
@@ -182,7 +201,9 @@ class AutorizadorDetalheVC: UIViewController {
     }
     
     @IBAction func gotoDados(_ sender: Any) {
-        print("Dados da solicitação")
+        let vc = AutorizadorDadosDetalheVC()
+        vc.autorizador = self.autorizador
+        self.navigationController?.pushViewController(vc, animated: true)
     }
     
     @IBAction func expandirPerguntas(_ sender: Any) {
@@ -231,10 +252,16 @@ extension AutorizadorDetalheVC: UITableViewDelegate, UITableViewDataSource {
         if let cell = tableView.dequeueReusableCell(withIdentifier: "PerguntaAutorizadorCell") as? PerguntaAutorizadorCell{
             let pergunta = self.perguntas[indexPath.row]
             cell.selectionStyle = .none
-            cell.lblSeq.text = "Seq: \(pergunta.perguntaID ?? "")"
-            cell.lblData.text = "Data: \(pergunta.dataPergunta?.components(separatedBy: "T")[0].toDateBR() ?? "")"
+            let dataHora = pergunta.dataPergunta?.components(separatedBy: "T")
+            cell.lblData.text = "Data: \(dataHora?.first?.toDateBR() ?? "-") Hora: \(dataHora?.last ?? "-")"
             cell.lblPerguntas.text = "Pergunta: \(pergunta.pergunta ?? "")"
-            cell.lblResposta.text = "Data da resposta: \(pergunta.dataResposta?.components(separatedBy: "T")[0].toDateBR() ?? "")"
+            let dataResposta = pergunta.dataResposta?.components(separatedBy: "T")
+            cell.lblResposta.text = "Data da resposta: \(dataResposta?.first?.toDateBR() ?? "-") Hora \(dataResposta?.last ?? "-")"
+            cell.lblResposta.isHidden = !pergunta.isRespondida()
+            cell.viewArredondar.backgroundColor = Colors.hexStringToUIColor(hex: "#31C719")
+            if !pergunta.isRespondida(){
+                cell.viewArredondar.backgroundColor = Colors.hexStringToUIColor(hex: "#f07d11")
+            }
             return cell
         }
         return UITableViewCell()
@@ -244,18 +271,21 @@ extension AutorizadorDetalheVC: UITableViewDelegate, UITableViewDataSource {
     
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         let pergunta = self.perguntas[indexPath.row]
-        if (pergunta.anexos?.isEmpty) ?? true && (pergunta.resposta?.isEmpty) ?? true{
-            print("Encaminhar para responder")
-        }
-        else{
-            print("encaminhar para resposta")
-        }
-        //        let vc = AutorizadorDetalheVC()
-        //        vc.id = self.itens[indexPath.row].numeroWEB ?? ""
-        //        self.navigationController?.pushViewController(vc, animated: true)
+        let vc = AutorizadorPerguntaVC()
+        vc.numeroWeb = self.id
+        vc.delegate = self
+        vc.respondido = pergunta.isRespondida()
+        vc.pergunta = pergunta
+        self.navigationController?.pushViewController(vc, animated: true)
     }
 }
 
 class CustomTapGestureRecognizer: UITapGestureRecognizer {
     var linkPdf: String?
+}
+
+extension AutorizadorDetalheVC: sendAnswerProtocol{
+    func didComeBack() {
+        self.setupViews()
+    }
 }

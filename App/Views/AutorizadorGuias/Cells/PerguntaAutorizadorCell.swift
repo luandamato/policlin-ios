@@ -10,7 +10,7 @@ import UIKit
 
 class PerguntaAutorizadorCell: UITableViewCell {
 
-    @IBOutlet weak var lblSeq: UILabel!
+    @IBOutlet weak var viewArredondar: UIView!
     @IBOutlet weak var lblData: UILabel!
     
     @IBOutlet weak var lblPerguntas: UILabel!
@@ -19,6 +19,7 @@ class PerguntaAutorizadorCell: UITableViewCell {
     override func awakeFromNib() {
         super.awakeFromNib()
         // Initialization code
+        viewArredondar.layer.cornerRadius = CGFloat(viewArredondar.frame.height / 2)
     }
 
     

@@ -20,9 +20,9 @@ class AutorizadorViewModel{
     func fetchUser(success: @escaping()->(), error: @escaping(String)->()) {
         MAPPManager.getUser(success: { (response) in
             self.user = response
-            self.req.interlocutor = self.getName()
-            self.req.telefone = self.getPhone()
-            self.req.email = self.getMail()
+//            self.req.interlocutor = self.getName()
+//            self.req.telefone = self.getPhone()
+//            self.req.email = self.getMail()
             success()
         }) { (msg, status) in
             error(msg)
@@ -75,11 +75,8 @@ class AutorizadorViewModel{
     
     func uploadPhotos(numeroWeb: String, success: @escaping()->(), error: @escaping(String)->()){
         for image in self.imagens{
-//            let imageData:Data =  UIImageJPEGRepresentation(image, 0.3)!
-//            let base64Image = imageData.base64EncodedData(options: Data.Base64EncodingOptions.lineLength64Characters)
-//            anexo.arquivo = String(decoding: base64Image, as: UTF8.self)
             
-            let imageData:Data =  UIImageJPEGRepresentation(image, 0.1)!
+            let imageData:Data =  UIImageJPEGRepresentation(image, 0.05)!
             
             let anexo = AutorizadorAnexoArquivo()
             anexo.arquivoBase64 = imageData.base64EncodedString()
@@ -103,7 +100,7 @@ class AutorizadorViewModel{
         obj.sdtAutCabecalho = req
         MAPPManager.GravarAutorizador(obj: obj, success: { (response) in
             if let numero = response.sdtAutCabecalho?.numeroWEB{
-                complete("Ordem criada com sucesso, fazendo upload dos documentos")
+                complete("Solicitação de Autorização criada com sucesso, fazendo upload dos documentos")
                 self.uploadPhotos(numeroWeb: numero, success: success, error: error)
                 
             }

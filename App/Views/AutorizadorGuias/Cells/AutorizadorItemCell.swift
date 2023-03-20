@@ -28,16 +28,28 @@ class AutorizadorItemCell: UITableViewCell {
         
         viewStatus.layer.cornerRadius = 8
         if item.statusCod == "1"{
+            //verde - enviado
             self.viewStatus.layer.backgroundColor = Colors.hexStringToUIColor(hex: "#31C719").cgColor
         }
         else if item.statusCod == "2"{
-            self.viewStatus.layer.backgroundColor = Colors.hexStringToUIColor(hex: "#db7d09").cgColor
+            //amarelo - em analise
+            self.viewStatus.layer.backgroundColor = Colors.hexStringToUIColor(hex: "#f5d505").cgColor
         }
         else if item.statusCod == "7"{
+            //vermelho - cancelado
             self.viewStatus.layer.backgroundColor = Colors.hexStringToUIColor(hex: "#ff0000").cgColor
         }
-        else{
-            self.viewStatus.layer.backgroundColor = Colors.hexStringToUIColor(hex: "#160394").cgColor
+        else if item.statusCod == "3"{
+            //azul - finalizado
+            self.viewStatus.layer.backgroundColor = Colors.hexStringToUIColor(hex: "#005fd4").cgColor
+        }
+        else if item.statusCod == "5"{
+            //laranja - aguardando resposta
+            self.viewStatus.layer.backgroundColor = Colors.hexStringToUIColor(hex: "#f07d11").cgColor
+        }
+        else if item.statusCod == "6"{
+            //lilas - respondido
+            self.viewStatus.layer.backgroundColor = Colors.hexStringToUIColor(hex: "#5a24b3").cgColor
         }
         
     }

@@ -103,6 +103,14 @@
 		EEB3C3F229C35716001AEC1E /* PerguntaAutorizadorCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEB3C3EF29C35715001AEC1E /* PerguntaAutorizadorCell.swift */; };
 		EEB3C3F329C35716001AEC1E /* PerguntaAutorizadorCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = EEB3C3F029C35715001AEC1E /* PerguntaAutorizadorCell.xib */; };
 		EEB3C3F429C35716001AEC1E /* PerguntaAutorizadorCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = EEB3C3F029C35715001AEC1E /* PerguntaAutorizadorCell.xib */; };
+		EEB3C3F729C3662B001AEC1E /* AutorizadorDadosDetalheVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEB3C3F529C3662B001AEC1E /* AutorizadorDadosDetalheVC.swift */; };
+		EEB3C3F829C3662B001AEC1E /* AutorizadorDadosDetalheVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEB3C3F529C3662B001AEC1E /* AutorizadorDadosDetalheVC.swift */; };
+		EEB3C3F929C3662B001AEC1E /* AutorizadorDadosDetalheVC.xib in Resources */ = {isa = PBXBuildFile; fileRef = EEB3C3F629C3662B001AEC1E /* AutorizadorDadosDetalheVC.xib */; };
+		EEB3C3FA29C3662B001AEC1E /* AutorizadorDadosDetalheVC.xib in Resources */ = {isa = PBXBuildFile; fileRef = EEB3C3F629C3662B001AEC1E /* AutorizadorDadosDetalheVC.xib */; };
+		EEB3C3FD29C36D84001AEC1E /* AutorizadorPerguntaVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEB3C3FB29C36D84001AEC1E /* AutorizadorPerguntaVC.swift */; };
+		EEB3C3FE29C36D84001AEC1E /* AutorizadorPerguntaVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEB3C3FB29C36D84001AEC1E /* AutorizadorPerguntaVC.swift */; };
+		EEB3C3FF29C36D84001AEC1E /* AutorizadorPerguntaVC.xib in Resources */ = {isa = PBXBuildFile; fileRef = EEB3C3FC29C36D84001AEC1E /* AutorizadorPerguntaVC.xib */; };
+		EEB3C40029C36D84001AEC1E /* AutorizadorPerguntaVC.xib in Resources */ = {isa = PBXBuildFile; fileRef = EEB3C3FC29C36D84001AEC1E /* AutorizadorPerguntaVC.xib */; };
 		EEB458DE29BEA316006C5E5A /* PrazosAutorizadorVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEB458DC29BEA316006C5E5A /* PrazosAutorizadorVC.swift */; };
 		EEB458DF29BEA316006C5E5A /* PrazosAutorizadorVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEB458DC29BEA316006C5E5A /* PrazosAutorizadorVC.swift */; };
 		EEB458E029BEA316006C5E5A /* PrazosAutorizadorVC.xib in Resources */ = {isa = PBXBuildFile; fileRef = EEB458DD29BEA316006C5E5A /* PrazosAutorizadorVC.xib */; };
@@ -469,6 +477,10 @@
 		EEAB2660297EDDC900D4CE93 /* ListIRCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = ListIRCell.xib; sourceTree = "<group>"; };
 		EEB3C3EF29C35715001AEC1E /* PerguntaAutorizadorCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PerguntaAutorizadorCell.swift; sourceTree = "<group>"; };
 		EEB3C3F029C35715001AEC1E /* PerguntaAutorizadorCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = PerguntaAutorizadorCell.xib; sourceTree = "<group>"; };
+		EEB3C3F529C3662B001AEC1E /* AutorizadorDadosDetalheVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AutorizadorDadosDetalheVC.swift; sourceTree = "<group>"; };
+		EEB3C3F629C3662B001AEC1E /* AutorizadorDadosDetalheVC.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = AutorizadorDadosDetalheVC.xib; sourceTree = "<group>"; };
+		EEB3C3FB29C36D84001AEC1E /* AutorizadorPerguntaVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AutorizadorPerguntaVC.swift; sourceTree = "<group>"; };
+		EEB3C3FC29C36D84001AEC1E /* AutorizadorPerguntaVC.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = AutorizadorPerguntaVC.xib; sourceTree = "<group>"; };
 		EEB458DC29BEA316006C5E5A /* PrazosAutorizadorVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrazosAutorizadorVC.swift; sourceTree = "<group>"; };
 		EEB458DD29BEA316006C5E5A /* PrazosAutorizadorVC.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = PrazosAutorizadorVC.xib; sourceTree = "<group>"; };
 		EEB458E229BEA385006C5E5A /* PrazoAutorizadorCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrazoAutorizadorCell.swift; sourceTree = "<group>"; };
@@ -901,6 +913,10 @@
 				EEB458DD29BEA316006C5E5A /* PrazosAutorizadorVC.xib */,
 				EEB458E829BF4366006C5E5A /* AutorizadorDetalheVC.swift */,
 				EEB458E929BF4366006C5E5A /* AutorizadorDetalheVC.xib */,
+				EEB3C3F529C3662B001AEC1E /* AutorizadorDadosDetalheVC.swift */,
+				EEB3C3F629C3662B001AEC1E /* AutorizadorDadosDetalheVC.xib */,
+				EEB3C3FB29C36D84001AEC1E /* AutorizadorPerguntaVC.swift */,
+				EEB3C3FC29C36D84001AEC1E /* AutorizadorPerguntaVC.xib */,
 			);
 			path = AutorizadorGuias;
 			sourceTree = "<group>";
@@ -1402,6 +1418,8 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				EEB3C3F929C3662B001AEC1E /* AutorizadorDadosDetalheVC.xib in Resources */,
+				EEB3C3FF29C36D84001AEC1E /* AutorizadorPerguntaVC.xib in Resources */,
 				EE1BF6C129BBDF4700984E07 /* AutorizadorImgCell.xib in Resources */,
 				FCBC680D21ED708B003EE493 /* ChangeDataViewController.xib in Resources */,
 				EECB62C22874D663003A0DCD /* viewPesquisaCop.xib in Resources */,
@@ -1469,6 +1487,8 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				EEB3C3FA29C3662B001AEC1E /* AutorizadorDadosDetalheVC.xib in Resources */,
+				EEB3C40029C36D84001AEC1E /* AutorizadorPerguntaVC.xib in Resources */,
 				EE1BF6C229BBDF4700984E07 /* AutorizadorImgCell.xib in Resources */,
 				FC32983C28AE49DB002FED98 /* filtroValoresCopVC.xib in Resources */,
 				FC0CB7E3284CD08000B4DAEF /* ChangeDataViewController.xib in Resources */,
@@ -1847,6 +1867,7 @@
 				FC0B027621DA896E00AFEBB9 /* CreateAccountRequest.swift in Sources */,
 				FC0F895021EBEDE700045ACD /* InformationsViewController.swift in Sources */,
 				FCF9F2B321DD5367002588F6 /* DatePickerModalViewController.swift in Sources */,
+				EEB3C3FD29C36D84001AEC1E /* AutorizadorPerguntaVC.swift in Sources */,
 				3E7A74D8201284A800864040 /* ExtensionDevice.swift in Sources */,
 				EE1F4AA029B8F9E3003B99AE /* AutorizadorResponse.swift in Sources */,
 				EE1BF6A329BBDEC200984E07 /* AutorizadorBeneficiarioVC.swift in Sources */,
@@ -1881,6 +1902,7 @@
 				3E8BB3492012507B00E05464 /* AppDelegate.swift in Sources */,
 				EE80A262285957FD00CB4BD6 /* boletoDetalheVC.swift in Sources */,
 				EEA403F8285A102A00ECEAEF /* pesquiserCoop.swift in Sources */,
+				EEB3C3F729C3662B001AEC1E /* AutorizadorDadosDetalheVC.swift in Sources */,
 				3E8BB34A2012507B00E05464 /* ExtensionImageView.swift in Sources */,
 				3E8BB34C2012507B00E05464 /* ExtensionString.swift in Sources */,
 				FC1675B221ED2EDF00D0E085 /* PoliclinUnitsViewModel.swift in Sources */,
@@ -1982,6 +2004,7 @@
 				FC10A39928D7D43100B8AEF0 /* NotificationResponse.swift in Sources */,
 				FC0CB7AD284CD08000B4DAEF /* ExtensionDevice.swift in Sources */,
 				FC0CB7AE284CD08000B4DAEF /* APIManager.swift in Sources */,
+				EEB3C3FE29C36D84001AEC1E /* AutorizadorPerguntaVC.swift in Sources */,
 				FC0CB7AF284CD08000B4DAEF /* OwnNetworkResponse.swift in Sources */,
 				EE1F4AA129B8F9E3003B99AE /* AutorizadorResponse.swift in Sources */,
 				EE1BF6A429BBDEC200984E07 /* AutorizadorBeneficiarioVC.swift in Sources */,
@@ -2016,6 +2039,7 @@
 				FC0CB7C7284CD08000B4DAEF /* AppDelegate.swift in Sources */,
 				FC0CB7C8284CD08000B4DAEF /* ExtensionImageView.swift in Sources */,
 				FC0CB7C9284CD08000B4DAEF /* ExtensionString.swift in Sources */,
+				EEB3C3F829C3662B001AEC1E /* AutorizadorDadosDetalheVC.swift in Sources */,
 				FC32982D28AE4994002FED98 /* barcodeVC.swift in Sources */,
 				FC0CB7CA284CD08000B4DAEF /* PoliclinUnitsViewModel.swift in Sources */,
 				FC0CB7CB284CD08000B4DAEF /* UserResponse.swift in Sources */,
@@ -2244,7 +2268,7 @@
 				CODE_SIGN_ENTITLEMENTS = Policlin.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 5;
+				CURRENT_PROJECT_VERSION = 9;
 				DEVELOPMENT_TEAM = 77P7ZBRH25;
 				INFOPLIST_FILE = "App/InfoPlists/Policlin-DEV-Info.plist";
 				IPHONEOS_DEPLOYMENT_TARGET = 10.0;
@@ -2268,7 +2292,7 @@
 				CODE_SIGN_ENTITLEMENTS = Policlin.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 5;
+				CURRENT_PROJECT_VERSION = 9;
 				DEVELOPMENT_TEAM = 77P7ZBRH25;
 				INFOPLIST_FILE = "App/InfoPlists/Policlin-DEV-Info.plist";
 				IPHONEOS_DEPLOYMENT_TARGET = 10.0;
