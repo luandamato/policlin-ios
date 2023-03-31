@@ -18,7 +18,7 @@ class AutorizadorItemCell: UITableViewCell {
     @IBOutlet weak var viewStatus: UIView!
     
     func setup(isEditing: Bool, isSelected: Bool, item: AutorizadorItem) {
-        checkButton.isHidden = !isEditing
+        checkButton.isHidden = !(isEditing && item.statusCod == "1")
         checkButton.isUserInteractionEnabled = false
         checkButton.isSelected = isSelected
         lblNumero.text = "Número WEB: \(item.numeroWEB ?? "0")"

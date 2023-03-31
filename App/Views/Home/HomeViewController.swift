@@ -14,7 +14,8 @@ class HomeViewController: UIViewController {
     @IBOutlet weak var collection: UICollectionView!
     let BANNER_CELL_IDENTIFIER = "BannerCollectionViewCell"
     
-    var imgs = [CellHome(id: 1, img: "medical_guide"),
+    var imgs = [CellHome(id: 10, img: "central_agendamento"),
+                CellHome(id: 1, img: "medical_guide"),
                 CellHome(id: 4, img: "health_insurance"),
                 CellHome(id: 5, img: "home_boleto"),
                 CellHome(id: 3, img: "favorites"),
@@ -22,7 +23,8 @@ class HomeViewController: UIViewController {
                 CellHome(id: 7, img: "extrato_home"),
                 CellHome(id: 6, img: "pesquisa_valores_home"),
                 CellHome(id: 8, img: "home_IR"),
-                CellHome(id: 9, img: "Autorizador")]
+                CellHome(id: 9, img: "autorizador_home")]
+    
     
     @IBOutlet weak var userInfosLabel: UILabel!
     @IBOutlet weak var bannersCollectionView: UICollectionView!
@@ -50,10 +52,16 @@ class HomeViewController: UIViewController {
     func verificaBoleto(){
         MAPPManager.getPermissao(success: { (network) in
             let permiteBoleto = network.boleto?.toBool() ?? false
+            let permiteCentral = network.central?.toBool() ?? false
             let permiteFm = (network.copartFM?.isEmpty) ?? true
             let permiteIR = network.IR?.toBool() ?? false
             if !permiteBoleto{
                 if let index = self.imgs.firstIndex(where: {$0.id == 5}){
+                    self.imgs.remove(at: index)
+                }
+            }
+            if !permiteCentral{
+                if let index = self.imgs.firstIndex(where: {$0.id == 10}){
                     self.imgs.remove(at: index)
                 }
             }
@@ -269,6 +277,12 @@ class HomeViewController: UIViewController {
         }
     }
     
+    @objc func didTapCentral() {
+        self.verifyUserLoggedAlert {
+            self.navigationController?.pushViewController(CentralAtendimentoVC(), animated: true)
+        }
+    }
+    
     func startCarousel() {
         if (!carouselStarted) {
             carouselStarted = true
@@ -384,6 +398,9 @@ extension HomeViewController: UICollectionViewDataSource, UICollectionViewDelega
                 break
             case 9:
                 self.didTapAutorizador()
+                break
+            case 10:
+                self.didTapCentral()
                 break
             default:
                 break

@@ -8,6 +8,8 @@
 
 import UIKit
 import ActionSheetPicker_3_0
+import MobileCoreServices
+import UniformTypeIdentifiers
 
 protocol BeneficiarioDelegate{
     func comeBack(texto: String)
@@ -46,6 +48,8 @@ class NovoAutorizadorVC: UIViewController {
         self.initVm()
         self.setupView()
         self.setupCombos()
+        
+
         
     }
     
@@ -197,13 +201,16 @@ class NovoAutorizadorVC: UIViewController {
         print(vm.req)
         self.showLoader()
         self.vm.sendAutorizador(success: {
-            self.hideLoader()
-            self.navigationController?.popViewController(animated: true)
         },complete: { (msg) in
             self.showSuccessAlert(message: msg)
         }, error: { (msg) in
             self.hideLoader()
             self.showErrorAlert(message: msg)
+        }, finish: { (msg) in
+            self.hideLoader()
+            self.showAlert(title: "Atenção", message: msg, okBlock: {
+                self.navigationController?.popViewController(animated: true)
+            }, cancelBlock: nil)
         })
     }
     
@@ -229,6 +236,20 @@ class NovoAutorizadorVC: UIViewController {
             self.openPhotoLibrary()
         }))
         
+        actionSheet.addAction(UIAlertAction(title: "Documento", style: .default, handler: { (action) in
+            if #available(iOS 14.0, *) {
+                let documentPicker = UIDocumentPickerViewController(forOpeningContentTypes: [.jpeg, .png, .pdf])
+                documentPicker.delegate = self
+                documentPicker.modalPresentationStyle = .overFullScreen
+                documentPicker.allowsMultipleSelection = false
+                self.present(documentPicker, animated: true)
+
+            }
+        }))
+        
+        
+        
+        
         actionSheet.addAction(UIAlertAction(title: "Cancelar", style: .destructive, handler: nil))
         present(actionSheet, animated: true, completion: nil)
     }
@@ -236,7 +257,7 @@ class NovoAutorizadorVC: UIViewController {
     func openCamera(){
         let picker = UIImagePickerController()
         picker.sourceType = .camera
-        picker.allowsEditing = true
+        picker.allowsEditing = false
         picker.delegate = self
         picker.modalPresentationStyle = .overFullScreen
         present(picker, animated: true, completion: nil)
@@ -245,7 +266,7 @@ class NovoAutorizadorVC: UIViewController {
     func openPhotoLibrary(){
         let picker = UIImagePickerController()
         picker.sourceType = .photoLibrary
-        picker.allowsEditing = true
+        picker.allowsEditing = false
         picker.delegate = self
         picker.modalPresentationStyle = .overFullScreen
         present(picker, animated: true, completion: nil)
@@ -256,7 +277,8 @@ class NovoAutorizadorVC: UIViewController {
 // MARK: - Image Picker
 extension NovoAutorizadorVC : UIImagePickerControllerDelegate, UINavigationControllerDelegate{
     func imagePickerController(_ picker: UIImagePickerController, didFinishPickingMediaWithInfo info: [String : Any]) {
-        let img = info[UIImagePickerControllerEditedImage] as! UIImage
+//        let img = info[UIImagePickerControllerEditedImage] as! UIImage
+        let img = info[UIImagePickerControllerOriginalImage] as! UIImage
         picker.dismiss(animated: true, completion: {
 //            self.showLoader()
             self.viewCarrossel.isHidden = false
@@ -269,6 +291,17 @@ extension NovoAutorizadorVC : UIImagePickerControllerDelegate, UINavigationContr
     func imagePickerControllerDidCancel(_ picker: UIImagePickerController) {
         picker.dismiss(animated: true, completion: nil)
     }
+}
+
+extension NovoAutorizadorVC : UIDocumentPickerDelegate{
+    func documentPicker(_ controller: UIDocumentPickerViewController, didPickDocumentAt url: URL) {
+        print("import result : \(url)")
+        self.vm.addDocument(url: url)
+        self.viewCarrossel.isHidden = false
+        self.collectionImgs.reloadData()
+    }
+
+
 }
 
 

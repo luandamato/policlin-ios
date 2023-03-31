@@ -30,7 +30,7 @@ class AutorizadorImgCell: UICollectionViewCell {
                   self.img.image = image
               }
               else{
-                  self.img.image = UIImage(named: "add_document")
+                  self.img.image = UIImage(named: "ic_pdf")
               }
           }
         }.resume()

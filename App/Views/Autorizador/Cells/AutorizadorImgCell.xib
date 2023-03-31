@@ -18,14 +18,14 @@
                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                 <subviews>
                     <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="ic_closed_place_waypoint_alert_32pt.png" translatesAutoresizingMaskIntoConstraints="NO" id="YGS-eH-XXZ">
-                        <rect key="frame" x="5" y="5" width="75" height="75"/>
+                        <rect key="frame" x="10" y="10" width="70" height="70"/>
                     </imageView>
                     <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="cancelImage" translatesAutoresizingMaskIntoConstraints="NO" id="hXM-be-rYs">
-                        <rect key="frame" x="0.0" y="0.0" width="25" height="25"/>
+                        <rect key="frame" x="0.0" y="0.0" width="30" height="30"/>
                         <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                         <constraints>
-                            <constraint firstAttribute="width" constant="25" id="agC-Ma-X0A"/>
-                            <constraint firstAttribute="height" constant="25" id="ojy-Qf-K5P"/>
+                            <constraint firstAttribute="width" constant="30" id="agC-Ma-X0A"/>
+                            <constraint firstAttribute="height" constant="30" id="ojy-Qf-K5P"/>
                         </constraints>
                     </imageView>
                 </subviews>
@@ -35,9 +35,9 @@
                 <constraint firstAttribute="trailing" secondItem="YGS-eH-XXZ" secondAttribute="trailing" id="341-QL-JVV"/>
                 <constraint firstItem="hXM-be-rYs" firstAttribute="top" secondItem="gTV-IL-0wX" secondAttribute="top" id="3OC-oX-qFM"/>
                 <constraint firstItem="hXM-be-rYs" firstAttribute="leading" secondItem="gTV-IL-0wX" secondAttribute="leading" id="7se-1d-dVN"/>
-                <constraint firstItem="YGS-eH-XXZ" firstAttribute="leading" secondItem="gTV-IL-0wX" secondAttribute="leading" constant="5" id="E5p-PP-eRh"/>
+                <constraint firstItem="YGS-eH-XXZ" firstAttribute="leading" secondItem="gTV-IL-0wX" secondAttribute="leading" constant="10" id="E5p-PP-eRh"/>
                 <constraint firstAttribute="bottom" secondItem="YGS-eH-XXZ" secondAttribute="bottom" id="dND-BT-gnm"/>
-                <constraint firstItem="YGS-eH-XXZ" firstAttribute="top" secondItem="gTV-IL-0wX" secondAttribute="top" constant="5" id="eQh-ze-Egs"/>
+                <constraint firstItem="YGS-eH-XXZ" firstAttribute="top" secondItem="gTV-IL-0wX" secondAttribute="top" constant="10" id="eQh-ze-Egs"/>
             </constraints>
             <connections>
                 <outlet property="img" destination="YGS-eH-XXZ" id="81b-7e-NXO"/>

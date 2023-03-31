@@ -394,4 +394,12 @@ class MAPPManager: APIManager {
             error?(err, statusCode)
         }
     }
+    
+    static func getDadosCentralAtendimento(success: ((CentralResponse) -> Void)?, error: ((String, Int) -> Void)? ){
+        postToAPIService(baseURL: API_URL_APIAPP, service: "/apiGetDadosCentral", params: nil, success: { (response) in
+            success?(CentralResponse(json: response))
+        }) { (err, statusCode) in
+            error?(err, statusCode)
+        }
+    }
 }

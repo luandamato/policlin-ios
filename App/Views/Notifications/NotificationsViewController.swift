@@ -142,8 +142,10 @@ extension NotificationsViewController: UITableViewDelegate, UITableViewDataSourc
         } else if let link = viewModel.getNotification(at: indexPath.row).link, let url = URL(string: link) {
             UIApplication.shared.open(url)
         } else if let phone = viewModel.getNotification(at: indexPath.row).telefone?.cleanPhone {
-            if let url = URL(string: "tel://+55\(phone)"), UIApplication.shared.canOpenURL(url) {
-                UIApplication.shared.open(url)
+            if phone.isValidPhone(){
+                if let url = URL(string: "tel://+55\(phone)"), UIApplication.shared.canOpenURL(url) {
+                    UIApplication.shared.open(url)
+                }
             }
         }
     }

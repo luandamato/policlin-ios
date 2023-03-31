@@ -42,9 +42,17 @@ class AutorizadorBeneficiarioVC: UIViewController {
         self.txtSemana.text = "\(self.vm?.req.semanaGestacional ?? 0)"
         self.lblMatricula.text = self.vm?.getMatricula()
         self.lblOrdem.text = self.vm?.getOrdem()
+        
+        self.txtTelefone.setup(textFieldType: .PHONE)
+        self.txtEmai.setup(textFieldType: .EMAIL)
     }
 
     @IBAction func confirmar(_ sender: Any) {
+        self.txtEmai.validate()
+        self.txtTelefone.validate()
+        if !txtEmai.isValid() || !txtTelefone.isValid(){
+            return
+        }
         self.vm?.req.interlocutor = self.lblNome.text
         self.vm?.req.telefone = self.txtTelefone.text
         self.vm?.req.email = self.txtEmai.text

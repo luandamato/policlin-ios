@@ -167,8 +167,10 @@ extension AutorizadorVC: UITableViewDelegate, UITableViewDataSource {
     
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         if isEditingActive {
-            self.select(index: indexPath.row)
-            tableView.reloadRows(at: [indexPath], with: .none)
+            if self.itens[indexPath.row].statusCod == "1"{
+                self.select(index: indexPath.row)
+                tableView.reloadRows(at: [indexPath], with: .none)
+            }
         }
         else{
             let vc = AutorizadorDetalheVC()

@@ -97,14 +97,31 @@ class AutorizadorDetalheVC: UIViewController {
     
     func preencherGuias(){
         viewGuias.isHidden = guias.isEmpty
+        for view in self.stackGuias.subviews {
+            view.removeFromSuperview()
+        }
+        
         if !guias.isEmpty{
             self.stackGuias.isHidden = false
             for guia in self.guias{
                 let stackInfos = UIStackView()
                 stackInfos.axis = .horizontal
-                stackInfos.distribution = .fill
+                stackInfos.distribution = .fillProportionally
                 stackInfos.spacing = 10
                 stackInfos.alignment = .center
+                stackInfos.heightAnchor.constraint(equalToConstant: 40).isActive = true
+                stackInfos.layer.borderWidth = 0
+                stackInfos.layer.borderColor = Colors.hexStringToUIColor(hex: "#858585").cgColor
+                stackInfos.layer.cornerRadius = 8
+                
+                let icon = UIImage(named: "ic_ir")
+                let image = UIImageView()
+                image.heightAnchor.constraint(equalToConstant: 25).isActive = true
+                image.widthAnchor.constraint(equalToConstant: 25).isActive = true
+                image.contentMode = .scaleAspectFit
+                image.backgroundColor = Colors.hexStringToUIColor(hex: "#9E2535").withAlphaComponent(0.5)
+                image.layer.cornerRadius = 5
+                image.image = icon
                 
                 let titulo = UILabel()
                 titulo.text = guia.nome
@@ -116,6 +133,7 @@ class AutorizadorDetalheVC: UIViewController {
                 data.text = guia.data?.components(separatedBy: "T")[0].toDateBR()
                 data.font = UIFont.systemFont(ofSize: 14)
                 
+                stackInfos.addArrangedSubview(image)
                 stackInfos.addArrangedSubview(titulo)
                 stackInfos.addArrangedSubview(data)
                 stackInfos.isUserInteractionEnabled = true
@@ -145,7 +163,7 @@ class AutorizadorDetalheVC: UIViewController {
         MAPPManager.GetAutorizadorPerguntas(id: self.id, success: { (network) in
             self.perguntas = network.sdtAutPerguntas ?? []
             self.tableViewPerguntas.reloadData()
-            self.alturaLista.constant = CGFloat(self.perguntas.count * 100)
+            self.alturaLista.constant = CGFloat(self.perguntas.count * 150)
             self.tableViewPerguntas.isHidden = self.perguntas.isEmpty
             self.viewPerguntas.isHidden = self.perguntas.isEmpty
             self.hideLoader()
@@ -252,16 +270,7 @@ extension AutorizadorDetalheVC: UITableViewDelegate, UITableViewDataSource {
         if let cell = tableView.dequeueReusableCell(withIdentifier: "PerguntaAutorizadorCell") as? PerguntaAutorizadorCell{
             let pergunta = self.perguntas[indexPath.row]
             cell.selectionStyle = .none
-            let dataHora = pergunta.dataPergunta?.components(separatedBy: "T")
-            cell.lblData.text = "Data: \(dataHora?.first?.toDateBR() ?? "-") Hora: \(dataHora?.last ?? "-")"
-            cell.lblPerguntas.text = "Pergunta: \(pergunta.pergunta ?? "")"
-            let dataResposta = pergunta.dataResposta?.components(separatedBy: "T")
-            cell.lblResposta.text = "Data da resposta: \(dataResposta?.first?.toDateBR() ?? "-") Hora \(dataResposta?.last ?? "-")"
-            cell.lblResposta.isHidden = !pergunta.isRespondida()
-            cell.viewArredondar.backgroundColor = Colors.hexStringToUIColor(hex: "#31C719")
-            if !pergunta.isRespondida(){
-                cell.viewArredondar.backgroundColor = Colors.hexStringToUIColor(hex: "#f07d11")
-            }
+            cell.setup(pergunta: pergunta)
             return cell
         }
         return UITableViewCell()

@@ -15,12 +15,14 @@
                 <outlet property="lblCidade" destination="YAx-mW-EWa" id="inU-sl-srd"/>
                 <outlet property="lblCovid" destination="dJY-rM-0QV" id="Fky-gE-t3A"/>
                 <outlet property="lblData" destination="OFp-qh-XgF" id="2RC-Hc-RdE"/>
+                <outlet property="lblEmail" destination="lYn-Na-B6R" id="PpN-Ao-rAU"/>
                 <outlet property="lblMatricula" destination="0Ag-hL-hsu" id="BXe-su-lRV"/>
                 <outlet property="lblNome" destination="E0l-Sa-pac" id="iow-5I-X5S"/>
                 <outlet property="lblOrdem" destination="3Ly-eJ-QjL" id="CRQ-cF-PxB"/>
                 <outlet property="lblPrestador" destination="6Qg-Ua-OWK" id="xK6-mJ-klp"/>
                 <outlet property="lblProtocolo" destination="90z-sU-V1i" id="Fn6-jn-4yv"/>
                 <outlet property="lblSemanaGestacional" destination="WKZ-d4-uAS" id="P4m-lt-AzJ"/>
+                <outlet property="lblTelefone" destination="0nM-Dh-WwQ" id="tVv-l9-Tsr"/>
                 <outlet property="view" destination="i5M-Pr-FkT" id="sfx-zR-JGt"/>
             </connections>
         </placeholder>
@@ -36,10 +38,10 @@
                             <rect key="frame" x="0.0" y="0.0" width="393" height="759"/>
                             <subviews>
                                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Ikg-5l-ZVU">
-                                    <rect key="frame" x="0.0" y="0.0" width="393" height="674"/>
+                                    <rect key="frame" x="0.0" y="0.0" width="393" height="808"/>
                                     <subviews>
                                         <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="15" translatesAutoresizingMaskIntoConstraints="NO" id="uZr-zk-F50">
-                                            <rect key="frame" x="20" y="10" width="353" height="654"/>
+                                            <rect key="frame" x="20" y="10" width="353" height="788"/>
                                             <subviews>
                                                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Dados do beneficiário" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="LcQ-dj-bTe">
                                                     <rect key="frame" x="0.0" y="0.0" width="353" height="18"/>
@@ -139,8 +141,66 @@
                                                         <constraint firstItem="E0l-Sa-pac" firstAttribute="top" secondItem="uMF-F3-cOm" secondAttribute="bottom" constant="8" id="xg9-84-kiA"/>
                                                     </constraints>
                                                 </view>
-                                                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="cin-7G-6qD">
+                                                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="7TK-8u-IcA">
                                                     <rect key="frame" x="0.0" y="168" width="353" height="52"/>
+                                                    <subviews>
+                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Email" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="PiI-pQ-XmH">
+                                                            <rect key="frame" x="0.0" y="5" width="30.333333333333332" height="15"/>
+                                                            <constraints>
+                                                                <constraint firstAttribute="height" constant="15" id="R0K-9y-aYo"/>
+                                                            </constraints>
+                                                            <fontDescription key="fontDescription" type="system" pointSize="12"/>
+                                                            <nil key="textColor"/>
+                                                            <nil key="highlightedColor"/>
+                                                        </label>
+                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Nome do Beneficiário" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lYn-Na-B6R">
+                                                            <rect key="frame" x="0.0" y="28" width="353" height="19"/>
+                                                            <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="15"/>
+                                                            <color key="textColor" red="0.61960784310000006" green="0.1450980392" blue="0.20784313730000001" alpha="1" colorSpace="calibratedRGB"/>
+                                                            <nil key="highlightedColor"/>
+                                                        </label>
+                                                    </subviews>
+                                                    <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                                    <constraints>
+                                                        <constraint firstAttribute="bottom" secondItem="lYn-Na-B6R" secondAttribute="bottom" constant="5" id="6dN-3O-XTt"/>
+                                                        <constraint firstAttribute="trailing" secondItem="lYn-Na-B6R" secondAttribute="trailing" id="8SX-pB-Kqg"/>
+                                                        <constraint firstItem="PiI-pQ-XmH" firstAttribute="leading" secondItem="7TK-8u-IcA" secondAttribute="leading" id="GKE-IQ-yS8"/>
+                                                        <constraint firstItem="PiI-pQ-XmH" firstAttribute="top" secondItem="7TK-8u-IcA" secondAttribute="top" constant="5" id="QMR-Bg-iTN"/>
+                                                        <constraint firstItem="lYn-Na-B6R" firstAttribute="top" secondItem="PiI-pQ-XmH" secondAttribute="bottom" constant="8" id="hlc-3h-Hp9"/>
+                                                        <constraint firstItem="lYn-Na-B6R" firstAttribute="leading" secondItem="7TK-8u-IcA" secondAttribute="leading" id="oes-eO-Zpc"/>
+                                                    </constraints>
+                                                </view>
+                                                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="rAn-xr-ush">
+                                                    <rect key="frame" x="0.0" y="235" width="353" height="52"/>
+                                                    <subviews>
+                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Telefone" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="tKa-wK-Y6K">
+                                                            <rect key="frame" x="0.0" y="5" width="48.333333333333336" height="15"/>
+                                                            <constraints>
+                                                                <constraint firstAttribute="height" constant="15" id="mKR-1L-v7C"/>
+                                                            </constraints>
+                                                            <fontDescription key="fontDescription" type="system" pointSize="12"/>
+                                                            <nil key="textColor"/>
+                                                            <nil key="highlightedColor"/>
+                                                        </label>
+                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Nome do Beneficiário" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="0nM-Dh-WwQ">
+                                                            <rect key="frame" x="0.0" y="28" width="353" height="19"/>
+                                                            <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="15"/>
+                                                            <color key="textColor" red="0.61960784310000006" green="0.1450980392" blue="0.20784313730000001" alpha="1" colorSpace="calibratedRGB"/>
+                                                            <nil key="highlightedColor"/>
+                                                        </label>
+                                                    </subviews>
+                                                    <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                                    <constraints>
+                                                        <constraint firstItem="tKa-wK-Y6K" firstAttribute="top" secondItem="rAn-xr-ush" secondAttribute="top" constant="5" id="Eeb-8k-LoR"/>
+                                                        <constraint firstAttribute="bottom" secondItem="0nM-Dh-WwQ" secondAttribute="bottom" constant="5" id="OZs-pa-iqZ"/>
+                                                        <constraint firstItem="0nM-Dh-WwQ" firstAttribute="top" secondItem="tKa-wK-Y6K" secondAttribute="bottom" constant="8" id="Odx-OK-QBV"/>
+                                                        <constraint firstAttribute="trailing" secondItem="0nM-Dh-WwQ" secondAttribute="trailing" id="PZO-3p-arK"/>
+                                                        <constraint firstItem="tKa-wK-Y6K" firstAttribute="leading" secondItem="rAn-xr-ush" secondAttribute="leading" id="g7W-wr-PuY"/>
+                                                        <constraint firstItem="0nM-Dh-WwQ" firstAttribute="leading" secondItem="rAn-xr-ush" secondAttribute="leading" id="qVC-HB-6qz"/>
+                                                    </constraints>
+                                                </view>
+                                                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="cin-7G-6qD">
+                                                    <rect key="frame" x="0.0" y="302" width="353" height="52"/>
                                                     <subviews>
                                                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Semana Gestacional" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="PpG-hQ-hp0">
                                                             <rect key="frame" x="0.0" y="5" width="115.33333333333333" height="15"/>
@@ -169,20 +229,20 @@
                                                     </constraints>
                                                 </view>
                                                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="e1W-Le-mui">
-                                                    <rect key="frame" x="0.0" y="235" width="353" height="1"/>
+                                                    <rect key="frame" x="0.0" y="369" width="353" height="1"/>
                                                     <color key="backgroundColor" systemColor="systemGray5Color"/>
                                                     <constraints>
                                                         <constraint firstAttribute="height" constant="1" id="93k-xG-DRt"/>
                                                     </constraints>
                                                 </view>
                                                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Dados da Solicitação" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ra1-AW-8ar">
-                                                    <rect key="frame" x="0.0" y="251" width="353" height="18"/>
+                                                    <rect key="frame" x="0.0" y="385" width="353" height="18"/>
                                                     <fontDescription key="fontDescription" type="system" weight="medium" pointSize="15"/>
                                                     <nil key="textColor"/>
                                                     <nil key="highlightedColor"/>
                                                 </label>
                                                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="2cl-Mg-pBQ">
-                                                    <rect key="frame" x="0.0" y="284" width="353" height="52"/>
+                                                    <rect key="frame" x="0.0" y="418" width="353" height="52"/>
                                                     <subviews>
                                                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="N° de protocolo" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="tMM-C3-46f">
                                                             <rect key="frame" x="0.0" y="5" width="89.666666666666671" height="15"/>
@@ -211,7 +271,7 @@
                                                     </constraints>
                                                 </view>
                                                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="9A9-xq-zBr">
-                                                    <rect key="frame" x="0.0" y="351" width="353" height="52"/>
+                                                    <rect key="frame" x="0.0" y="485" width="353" height="52"/>
                                                     <subviews>
                                                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Referente COVID-19" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="aj7-IX-i6h">
                                                             <rect key="frame" x="0.0" y="5" width="114.66666666666667" height="15"/>
@@ -240,20 +300,20 @@
                                                     </constraints>
                                                 </view>
                                                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="5r4-JN-KAK">
-                                                    <rect key="frame" x="0.0" y="418" width="353" height="1"/>
+                                                    <rect key="frame" x="0.0" y="552" width="353" height="1"/>
                                                     <color key="backgroundColor" systemColor="systemGray5Color"/>
                                                     <constraints>
                                                         <constraint firstAttribute="height" constant="1" id="fgV-3H-jHy"/>
                                                     </constraints>
                                                 </view>
                                                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Dados do Atendimento" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Z79-2J-Mmy">
-                                                    <rect key="frame" x="0.0" y="434" width="353" height="18"/>
+                                                    <rect key="frame" x="0.0" y="568" width="353" height="18"/>
                                                     <fontDescription key="fontDescription" type="system" weight="medium" pointSize="15"/>
                                                     <nil key="textColor"/>
                                                     <nil key="highlightedColor"/>
                                                 </label>
                                                 <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" translatesAutoresizingMaskIntoConstraints="NO" id="FGj-dA-n0L">
-                                                    <rect key="frame" x="0.0" y="467" width="353" height="53"/>
+                                                    <rect key="frame" x="0.0" y="601" width="353" height="53"/>
                                                     <subviews>
                                                         <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="cXc-op-Ff6">
                                                             <rect key="frame" x="0.0" y="0.0" width="176.66666666666666" height="53"/>
@@ -316,7 +376,7 @@
                                                     </subviews>
                                                 </stackView>
                                                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Eca-li-LFM">
-                                                    <rect key="frame" x="0.0" y="535" width="353" height="52"/>
+                                                    <rect key="frame" x="0.0" y="669" width="353" height="52"/>
                                                     <subviews>
                                                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Cidade" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Ac4-D5-xAS">
                                                             <rect key="frame" x="0.0" y="5" width="40" height="15"/>
@@ -345,7 +405,7 @@
                                                     </constraints>
                                                 </view>
                                                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="cRl-ir-geu">
-                                                    <rect key="frame" x="0.0" y="602" width="353" height="52"/>
+                                                    <rect key="frame" x="0.0" y="736" width="353" height="52"/>
                                                     <subviews>
                                                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Prestador" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Elt-Go-8cM">
                                                             <rect key="frame" x="0.0" y="5" width="55.333333333333336" height="15"/>

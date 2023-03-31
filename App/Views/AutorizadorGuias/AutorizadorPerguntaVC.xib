@@ -241,7 +241,7 @@
                                                                 <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="40" id="sfF-IG-S1M"/>
                                                             </constraints>
                                                             <color key="tintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-                                                            <state key="normal" title="Enviar Solicitação"/>
+                                                            <state key="normal" title="Enviar Resposta"/>
                                                             <userDefinedRuntimeAttributes>
                                                                 <userDefinedRuntimeAttribute type="number" keyPath="cornerRadius">
                                                                     <real key="value" value="15"/>

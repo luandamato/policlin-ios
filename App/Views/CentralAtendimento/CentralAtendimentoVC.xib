@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="21507" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="21505"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="CentralAtendimentoVC" customModule="Policlin" customModuleProvider="target">
+            <connections>
+                <outlet property="btnEmail" destination="aQl-bu-qTE" id="lxG-dM-1Oh"/>
+                <outlet property="btnLigar" destination="3FU-ot-WoE" id="FOp-05-4cg"/>
+                <outlet property="btnWpp" destination="RPt-1k-qQ7" id="q3X-Ik-Orr"/>
+                <outlet property="lbl" destination="jTk-C3-fGf" id="MU9-ZY-Zbx"/>
+                <outlet property="view" destination="i5M-Pr-FkT" id="sfx-zR-JGt"/>
+                <outlet property="viewWpp" destination="YtW-Su-j5j" id="B0w-ye-Azu"/>
+            </connections>
+        </placeholder>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <view clearsContextBeforeDrawing="NO" contentMode="scaleToFill" id="i5M-Pr-FkT">
+            <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="irK-ri-brA">
+                    <rect key="frame" x="0.0" y="59" width="393" height="759"/>
+                    <subviews>
+                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Aviso" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="jTk-C3-fGf">
+                            <rect key="frame" x="20" y="20" width="353" height="18"/>
+                            <fontDescription key="fontDescription" type="system" weight="medium" pointSize="15"/>
+                            <nil key="textColor"/>
+                            <nil key="highlightedColor"/>
+                        </label>
+                        <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="20" translatesAutoresizingMaskIntoConstraints="NO" id="ieG-Me-S90">
+                            <rect key="frame" x="20" y="569" width="353" height="160"/>
+                            <subviews>
+                                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="3FU-ot-WoE" customClass="CataoUIButton" customModule="Policlin" customModuleProvider="target">
+                                    <rect key="frame" x="0.0" y="0.0" width="353" height="40"/>
+                                    <color key="backgroundColor" red="0.61858862640000001" green="0.1459207833" blue="0.206804812" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                    <constraints>
+                                        <constraint firstAttribute="height" constant="40" id="bCt-nd-SlY"/>
+                                        <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="40" id="eDJ-Jc-YxN"/>
+                                    </constraints>
+                                    <color key="tintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                    <state key="normal" title="FALE COM A CENTRAL"/>
+                                    <userDefinedRuntimeAttributes>
+                                        <userDefinedRuntimeAttribute type="number" keyPath="cornerRadius">
+                                            <real key="value" value="15"/>
+                                        </userDefinedRuntimeAttribute>
+                                        <userDefinedRuntimeAttribute type="number" keyPath="borderWidth">
+                                            <real key="value" value="1"/>
+                                        </userDefinedRuntimeAttribute>
+                                        <userDefinedRuntimeAttribute type="color" keyPath="borderColor">
+                                            <color key="value" red="0.61858862640000001" green="0.1459207833" blue="0.206804812" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                        </userDefinedRuntimeAttribute>
+                                    </userDefinedRuntimeAttributes>
+                                    <connections>
+                                        <action selector="ligar:" destination="-1" eventType="touchUpInside" id="9nY-vU-W5V"/>
+                                    </connections>
+                                </button>
+                                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="aQl-bu-qTE" customClass="CataoUIButton" customModule="Policlin" customModuleProvider="target">
+                                    <rect key="frame" x="0.0" y="60" width="353" height="40"/>
+                                    <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                    <constraints>
+                                        <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="40" id="Bcu-cD-icO"/>
+                                        <constraint firstAttribute="height" constant="40" id="weI-go-2JG"/>
+                                    </constraints>
+                                    <color key="tintColor" red="0.61858862640000001" green="0.1459207833" blue="0.206804812" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                    <state key="normal" title="AGENDAMENTO POR E-MAIL"/>
+                                    <userDefinedRuntimeAttributes>
+                                        <userDefinedRuntimeAttribute type="number" keyPath="cornerRadius">
+                                            <real key="value" value="15"/>
+                                        </userDefinedRuntimeAttribute>
+                                        <userDefinedRuntimeAttribute type="number" keyPath="borderWidth">
+                                            <real key="value" value="1"/>
+                                        </userDefinedRuntimeAttribute>
+                                        <userDefinedRuntimeAttribute type="color" keyPath="borderColor">
+                                            <color key="value" red="0.61858862640000001" green="0.1459207833" blue="0.206804812" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                        </userDefinedRuntimeAttribute>
+                                    </userDefinedRuntimeAttributes>
+                                    <connections>
+                                        <action selector="abrirEmail:" destination="-1" eventType="touchUpInside" id="TXd-g4-FP7"/>
+                                    </connections>
+                                </button>
+                                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="RPt-1k-qQ7" customClass="CataoUIButton" customModule="Policlin" customModuleProvider="target">
+                                    <rect key="frame" x="0.0" y="120" width="353" height="40"/>
+                                    <color key="backgroundColor" red="0.61960784310000006" green="0.1450980392" blue="0.20784313730000001" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                    <constraints>
+                                        <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="40" id="gc8-0t-yhK"/>
+                                        <constraint firstAttribute="height" constant="40" id="xde-9w-9VO"/>
+                                    </constraints>
+                                    <color key="tintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                    <state key="normal" title="AGENDAMENTO PELO WHATSAPP"/>
+                                    <userDefinedRuntimeAttributes>
+                                        <userDefinedRuntimeAttribute type="number" keyPath="cornerRadius">
+                                            <real key="value" value="15"/>
+                                        </userDefinedRuntimeAttribute>
+                                    </userDefinedRuntimeAttributes>
+                                    <connections>
+                                        <action selector="chamarWpp:" destination="-1" eventType="touchUpInside" id="VWQ-uR-6Q4"/>
+                                    </connections>
+                                </button>
+                                <view hidden="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="YtW-Su-j5j">
+                                    <rect key="frame" x="0.0" y="160" width="353" height="40"/>
+                                    <subviews>
+                                        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="8NA-gg-Czw">
+                                            <rect key="frame" x="73" y="0.0" width="207" height="40"/>
+                                            <subviews>
+                                                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="WhatsAppLogo" translatesAutoresizingMaskIntoConstraints="NO" id="24U-Ol-2Jg">
+                                                    <rect key="frame" x="5" y="7.6666666666666288" width="25" height="25"/>
+                                                    <constraints>
+                                                        <constraint firstAttribute="width" constant="25" id="Rp2-Ax-C7P"/>
+                                                        <constraint firstAttribute="height" constant="25" id="l4q-5n-Utg"/>
+                                                    </constraints>
+                                                </imageView>
+                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Chamar no WhatsApp" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="D75-cA-c3N">
+                                                    <rect key="frame" x="35" y="9.9999999999999982" width="167" height="20.333333333333329"/>
+                                                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                                    <nil key="textColor"/>
+                                                    <nil key="highlightedColor"/>
+                                                </label>
+                                            </subviews>
+                                            <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                            <constraints>
+                                                <constraint firstItem="24U-Ol-2Jg" firstAttribute="leading" secondItem="8NA-gg-Czw" secondAttribute="leading" constant="5" id="GbC-SD-vtt"/>
+                                                <constraint firstItem="D75-cA-c3N" firstAttribute="centerY" secondItem="8NA-gg-Czw" secondAttribute="centerY" id="Tfv-lh-630"/>
+                                                <constraint firstItem="D75-cA-c3N" firstAttribute="leading" secondItem="24U-Ol-2Jg" secondAttribute="trailing" constant="5" id="fV9-ef-0vi"/>
+                                                <constraint firstAttribute="trailing" secondItem="D75-cA-c3N" secondAttribute="trailing" constant="5" id="oRi-0r-Ami"/>
+                                                <constraint firstItem="24U-Ol-2Jg" firstAttribute="centerY" secondItem="8NA-gg-Czw" secondAttribute="centerY" id="pNm-Z7-5zg"/>
+                                            </constraints>
+                                        </view>
+                                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="AIy-5W-skk" customClass="CataoUIButton" customModule="Policlin" customModuleProvider="target">
+                                            <rect key="frame" x="0.0" y="0.0" width="353" height="40"/>
+                                            <state key="normal" title="Button"/>
+                                            <buttonConfiguration key="configuration" style="plain" title=" "/>
+                                            <userDefinedRuntimeAttributes>
+                                                <userDefinedRuntimeAttribute type="number" keyPath="borderWidth">
+                                                    <real key="value" value="1"/>
+                                                </userDefinedRuntimeAttribute>
+                                                <userDefinedRuntimeAttribute type="color" keyPath="borderColor">
+                                                    <color key="value" red="0.61858862640000001" green="0.1459207833" blue="0.206804812" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                </userDefinedRuntimeAttribute>
+                                            </userDefinedRuntimeAttributes>
+                                            <connections>
+                                                <action selector="abrirWpp:" destination="-1" eventType="touchUpInside" id="Huf-Lt-S3n"/>
+                                            </connections>
+                                        </button>
+                                    </subviews>
+                                    <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                    <constraints>
+                                        <constraint firstItem="AIy-5W-skk" firstAttribute="top" secondItem="YtW-Su-j5j" secondAttribute="top" id="5Py-Dh-xIb"/>
+                                        <constraint firstAttribute="bottom" secondItem="AIy-5W-skk" secondAttribute="bottom" id="63a-Tb-125"/>
+                                        <constraint firstAttribute="height" constant="40" id="C6T-Z2-zJS"/>
+                                        <constraint firstItem="AIy-5W-skk" firstAttribute="leading" secondItem="YtW-Su-j5j" secondAttribute="leading" id="Jfc-Ib-PsX"/>
+                                        <constraint firstAttribute="trailing" secondItem="AIy-5W-skk" secondAttribute="trailing" id="erv-nn-SaI"/>
+                                        <constraint firstAttribute="bottom" secondItem="8NA-gg-Czw" secondAttribute="bottom" id="gSI-mT-0NC"/>
+                                        <constraint firstItem="8NA-gg-Czw" firstAttribute="centerX" secondItem="YtW-Su-j5j" secondAttribute="centerX" id="i4T-kq-P3Z"/>
+                                        <constraint firstItem="8NA-gg-Czw" firstAttribute="centerY" secondItem="YtW-Su-j5j" secondAttribute="centerY" id="kb9-t7-NI2"/>
+                                        <constraint firstItem="8NA-gg-Czw" firstAttribute="top" secondItem="YtW-Su-j5j" secondAttribute="top" id="uv9-hl-qpe"/>
+                                    </constraints>
+                                </view>
+                            </subviews>
+                        </stackView>
+                    </subviews>
+                    <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                    <constraints>
+                        <constraint firstAttribute="bottom" secondItem="ieG-Me-S90" secondAttribute="bottom" constant="30" id="Hin-iL-ecS"/>
+                        <constraint firstItem="ieG-Me-S90" firstAttribute="leading" secondItem="irK-ri-brA" secondAttribute="leading" constant="20" id="MF3-n9-bkk"/>
+                        <constraint firstItem="jTk-C3-fGf" firstAttribute="leading" secondItem="irK-ri-brA" secondAttribute="leading" constant="20" id="QlD-K0-oas"/>
+                        <constraint firstItem="jTk-C3-fGf" firstAttribute="top" secondItem="irK-ri-brA" secondAttribute="top" constant="20" id="S0R-l4-oBh"/>
+                        <constraint firstAttribute="trailing" secondItem="jTk-C3-fGf" secondAttribute="trailing" constant="20" id="SCZ-Km-4V0"/>
+                        <constraint firstAttribute="trailing" secondItem="ieG-Me-S90" secondAttribute="trailing" constant="20" id="hBw-1L-pJf"/>
+                    </constraints>
+                </view>
+            </subviews>
+            <viewLayoutGuide key="safeArea" id="fnl-2z-Ty3"/>
+            <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+            <constraints>
+                <constraint firstItem="irK-ri-brA" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" id="5Jg-Er-l5l"/>
+                <constraint firstItem="irK-ri-brA" firstAttribute="trailing" secondItem="fnl-2z-Ty3" secondAttribute="trailing" id="YA9-Vr-gDh"/>
+                <constraint firstItem="irK-ri-brA" firstAttribute="bottom" secondItem="fnl-2z-Ty3" secondAttribute="bottom" id="YCY-0Q-eH1"/>
+                <constraint firstItem="irK-ri-brA" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" id="yR0-pK-zZd"/>
+            </constraints>
+            <point key="canvasLocation" x="67.938931297709928" y="19.718309859154932"/>
+        </view>
+    </objects>
+    <resources>
+        <image name="WhatsAppLogo" width="736" height="712"/>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+    </resources>
+</document>
