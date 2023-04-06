@@ -191,7 +191,7 @@ class NovoAutorizadorVC: UIViewController {
     
     func verifyButton(){
         let outrosPreenchido = (!self.txtCidade.isHidden && !(self.txtCidade.text ?? "").isEmpty) || self.txtCidade.isHidden
-        self.btnEnviar.isEnabled = self.vm.req.verifyIsComplete() && !self.vm.imagens.isEmpty && outrosPreenchido
+        self.btnEnviar.isEnabled = self.vm.req.verifyIsComplete() && !self.vm.anexos.isEmpty && outrosPreenchido
     }
     
     
@@ -282,7 +282,10 @@ extension NovoAutorizadorVC : UIImagePickerControllerDelegate, UINavigationContr
         picker.dismiss(animated: true, completion: {
 //            self.showLoader()
             self.viewCarrossel.isHidden = false
-            self.vm.addImage(image: img)
+            self.vm.addImage(image: img, error: {
+                self.showErrorAlert(message: "Imagem maior que o permitido")
+                
+            })
             self.collectionImgs.reloadData()
             self.verifyButton()
         })
@@ -296,7 +299,10 @@ extension NovoAutorizadorVC : UIImagePickerControllerDelegate, UINavigationContr
 extension NovoAutorizadorVC : UIDocumentPickerDelegate{
     func documentPicker(_ controller: UIDocumentPickerViewController, didPickDocumentAt url: URL) {
         print("import result : \(url)")
-        self.vm.addDocument(url: url)
+        self.vm.addDocument(url: url, error: {
+            self.showErrorAlert(message: "Documento maior que o permitido")
+            
+        })
         self.viewCarrossel.isHidden = false
         self.collectionImgs.reloadData()
     }
@@ -308,12 +314,18 @@ extension NovoAutorizadorVC : UIDocumentPickerDelegate{
 extension NovoAutorizadorVC: UICollectionViewDataSource, UICollectionViewDelegate, UICollectionViewDelegateFlowLayout {
 
     func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
-        return self.vm.imagens.count
+        return self.vm.anexos.count
     }
 
     func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
         if let cell = collectionView.dequeueReusableCell(withReuseIdentifier: "AutorizadorImgCell", for: indexPath) as? AutorizadorImgCell{
-            cell.img.image = self.vm.imagens[indexPath.row]
+            let item = self.vm.anexos[indexPath.row]
+            if item.extensao == ".pdf"{
+                cell.img.image = UIImage(named: "ic_pdf")
+            }
+            else{
+                cell.img.image = UIImage(data: Data(base64Encoded:item.arquivoBase64 ?? "") ?? Data())
+            }
             return cell
         }
 
@@ -322,9 +334,9 @@ extension NovoAutorizadorVC: UICollectionViewDataSource, UICollectionViewDelegat
 
 
     func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
-        self.vm.imagens.remove(at: indexPath.row)
+        self.vm.anexos.remove(at: indexPath.row)
         self.collectionImgs.reloadData()
-        self.viewCarrossel.isHidden = self.vm.imagens.isEmpty
+        self.viewCarrossel.isHidden = self.vm.anexos.isEmpty
     }
 
 }

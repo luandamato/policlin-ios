@@ -20,7 +20,7 @@
                     <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="ic_closed_place_waypoint_alert_32pt.png" translatesAutoresizingMaskIntoConstraints="NO" id="YGS-eH-XXZ">
                         <rect key="frame" x="10" y="10" width="70" height="70"/>
                     </imageView>
-                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="cancelImage" translatesAutoresizingMaskIntoConstraints="NO" id="hXM-be-rYs">
+                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="ic_delete" translatesAutoresizingMaskIntoConstraints="NO" id="hXM-be-rYs">
                         <rect key="frame" x="0.0" y="0.0" width="30" height="30"/>
                         <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                         <constraints>
@@ -47,7 +47,7 @@
         </collectionViewCell>
     </objects>
     <resources>
-        <image name="cancelImage" width="48" height="48"/>
         <image name="ic_closed_place_waypoint_alert_32pt.png" width="32" height="32"/>
+        <image name="ic_delete" width="22" height="22"/>
     </resources>
 </document>

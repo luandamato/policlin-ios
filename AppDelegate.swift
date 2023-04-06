@@ -105,7 +105,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate, UNUserNotificationCenterD
         
         app.registerForRemoteNotifications()
     }
-    
+     
     
     // MARK: - RootWindow
     func setupRootWindow(){

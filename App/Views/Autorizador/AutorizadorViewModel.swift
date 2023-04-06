@@ -13,9 +13,7 @@ import TLCustomMask
 class AutorizadorViewModel{
     
     var req = CabecalhoAutorizador()
-    var imagens = [UIImage]()
-    var documentos = [URL]()
-    var indexDocumentos = [Int]()
+    var anexos = [AutorizadorAnexoArquivo]()
     var sucesso = 0
     var falha = 0
     private var user: ProfileResponse?
@@ -65,6 +63,7 @@ class AutorizadorViewModel{
 
     //MARK: novo autorizador
     
+    
     func getPrazo(success: @escaping(PrazosAutorizador)->(), error: @escaping(String)->()){
         MAPPManager.getPrazoAutorizador(success: { prazo in
             success(prazo)
@@ -73,72 +72,58 @@ class AutorizadorViewModel{
         }
     }
     
-    func addImage(image: UIImage){
-        imagens.append(image)
+    func addImage(image: UIImage, error: @escaping()->()){
+        let imageData:Data =  UIImageJPEGRepresentation(image, 0.05)!
+        
+        let imageSize: Int = imageData.count
+//        print("size of image in KB: %f ", Double(imageSize) / 1000.0)
+        if (Double(imageSize) / 1000.0) > 2000{
+            error()
+            return
+        }
+        let anexo = AutorizadorAnexoArquivo()
+        anexo.arquivoBase64 = imageData.base64EncodedString()
+        anexos.append(anexo)
     }
     
-    func addDocument(url: URL){
-        documentos.append(url)
-        indexDocumentos.append(imagens.count)
-        imagens.append(UIImage(named: "ic_pdf")!)
-    }
-    
-    func uploadDocs(numeroWeb: String){
-        for filePath in documentos {
-            
-//            let fileData = NSData(contentsOf: filePath)
-//            let fileStream:String = fileData?.base64EncodedString(options: NSData.Base64EncodingOptions.init(rawValue: 0)) ?? "Erro"
-//
-            do {
-                let fileData = try Data.init(contentsOf: filePath)
-                let fileStream:String = fileData.base64EncodedString()
-                print(fileStream)
-                
-                let anexo = AutorizadorAnexoArquivo()
-                anexo.arquivoBase64 = fileStream
-                anexo.extensao = ".pdf"
-                
-                let req = AutorizadorAnexo()
-                req.numeroWEB = numeroWeb
-                req.sdtAutAnexo = anexo
-                
-                MAPPManager.AddAnexoAutorizador(obj: req, success: {
-                    self.sucesso += 1
-                }) { (msg, status) in
-                    self.falha += 1
-                }
-            } catch {
-                print("error")
-                print(error.localizedDescription)
+    func addDocument(url: URL, error: @escaping()->()){
+        do {
+            let fileData = try Data.init(contentsOf: url)
+            let fileSize: Int = fileData.count
+            if (Double(fileSize) / 1000.0) > 2000 {
+                error()
+                return
             }
-        }
-    }
-    
-    func uploadPhotos(numeroWeb: String, success: @escaping()->(), error: @escaping(String)->(), finish: @escaping(String)->()){
-        self.uploadDocs(numeroWeb: numeroWeb)
-        for i in indexDocumentos{
-            imagens.remove(at: i)
-        }
-        for image in self.imagens{
-            
-            let imageData:Data =  UIImageJPEGRepresentation(image, 0.05)!
+            let fileStream:String = fileData.base64EncodedString()
             
             let anexo = AutorizadorAnexoArquivo()
-            anexo.arquivoBase64 = imageData.base64EncodedString()
+            anexo.arquivoBase64 = fileStream
+            anexo.extensao = ".pdf"
             
+            self.anexos.append(anexo)
+        } catch {
+            print("error")
+            print(error.localizedDescription)
+        }
+    
+    }
+    
+    
+    func uploadAnexos(numeroWeb: String, success: @escaping()->(), error: @escaping(String)->(), finish: @escaping(String)->()){
+        for anexo in self.anexos{
             let req = AutorizadorAnexo()
             req.numeroWEB = numeroWeb
             req.sdtAutAnexo = anexo
             
             MAPPManager.AddAnexoAutorizador(obj: req, success: {
                 self.sucesso += 1
-                if image == self.imagens.last{
+                if anexo == self.anexos.last{
                     self.showMessageFinish(msg: finish)
                     success()
                 }
             }) { (msg, status) in
                 self.falha += 1
-                if image == self.imagens.last{
+                if anexo == self.anexos.last{
                     self.showMessageFinish(msg: finish)
                     success()
                 }
@@ -147,7 +132,7 @@ class AutorizadorViewModel{
     }
     
     func showMessageFinish( msg: @escaping(String)->()){
-        let frase = "\(sucesso) de \(imagens.count + documentos.count) anexos enviados com sucesso. \(falha) falharam ao serem enviadas"
+        let frase = "\(sucesso) de \(anexos.count) anexos enviados com sucesso. \(falha) falharam ao serem enviadas"
         msg(frase)
     }
     
@@ -159,7 +144,7 @@ class AutorizadorViewModel{
         MAPPManager.GravarAutorizador(obj: obj, success: { (response) in
             if let numero = response.sdtAutCabecalho?.numeroWEB{
                 //complete("Solicitação de Autorização criada com sucesso, fazendo upload dos documentos")
-                self.uploadPhotos(numeroWeb: numero, success: success, error: error, finish: finish)
+                self.uploadAnexos(numeroWeb: numero, success: success, error: error, finish: finish)
                 
             }
             else{

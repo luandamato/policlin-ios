@@ -12,6 +12,7 @@ class AutorizadorVC: UIViewController {
     @IBOutlet weak var tableView: UITableView!
     private var itens: [AutorizadorItem] = []
     
+    @IBOutlet weak var viewInformacoes: UIView!
     @IBOutlet weak var viewVazio: UIView!
     @IBOutlet weak var btnNovo: CataoUIButton!
     @IBOutlet weak var btnApagar: CataoUIButton!
@@ -63,6 +64,7 @@ class AutorizadorVC: UIViewController {
         
         viewSelecionarTudo.isUserInteractionEnabled = true
         viewSelecionarTudo.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(didTapSelectAll)))
+        viewInformacoes.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(didTapInfos)))
     }
     
     
@@ -75,6 +77,12 @@ class AutorizadorVC: UIViewController {
         checkSelecionarTudo.isSelected.toggle()
         SelecionarTudo(isSelected: checkSelecionarTudo.isSelected)
         tableView.reloadData()
+    }
+    
+    
+    @objc private func didTapInfos() {
+        guard let url = URL(string: "https://policlinsaude.com.br/infoAutorizador.html") else { return }
+        UIApplication.shared.open(url)
     }
     
     
