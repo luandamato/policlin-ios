@@ -14,6 +14,8 @@ class HomeViewController: UIViewController {
     @IBOutlet weak var collection: UICollectionView!
     let BANNER_CELL_IDENTIFIER = "BannerCollectionViewCell"
     
+    @IBOutlet weak var viewCarrossel: UIView!
+    @IBOutlet weak var alturaLista: NSLayoutConstraint!
     var imgs = [CellHome(id: 10, img: "central_agendamento"),
                 CellHome(id: 1, img: "medical_guide"),
                 CellHome(id: 4, img: "health_insurance"),
@@ -38,15 +40,22 @@ class HomeViewController: UIViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
-        downloadData()
         setup()
         
-        self.collection.translatesAutoresizingMaskIntoConstraints = false
-        self.collection.heightAnchor.constraint(equalToConstant: CGFloat(800)).isActive = true
-        
-        self.verifyUserLogged {
-            self.verificaBoleto()
+        if(APIManager.isConnectedToInternet) {
+            downloadData()
+            self.verifyUserLogged {
+                self.verificaBoleto()
+            }
         }
+        else{
+            viewCarrossel.isHidden = true
+            alturaLista.constant = 190
+            self.showAlert(title: "Aviso", message: "Você não está conectado à internet.", okBlock: nil, cancelBlock: nil)
+            self.imgs = [CellHome(id: 4, img: "health_insurance")]
+            self.collection.reloadData()
+        }
+        
     }
     
     func verificaBoleto(){
@@ -79,6 +88,8 @@ class HomeViewController: UIViewController {
                 }
             }
             self.collection.reloadData()
+            let linhas = (Double(self.imgs.count) / 2.0).rounded(.awayFromZero)
+            self.alturaLista.constant = CGFloat(linhas * 190)
             self.hideLoader()
         }) { (msg, status) in
             self.hideLoader()
@@ -89,10 +100,16 @@ class HomeViewController: UIViewController {
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         setupNavigation(disappear: false)
-        checkUserLogged()
         (UIApplication.shared.windows.first?.rootViewController as? LGSideMenuController)?.isLeftViewSwipeGestureEnabled = true
         (UIApplication.shared.windows.first?.rootViewController as?
          LGSideMenuController)?.delegate = self
+        
+        if(APIManager.isConnectedToInternet) {
+            downloadData()
+            self.verifyUserLogged {
+                self.verificaBoleto()
+            }
+        }
     }
     
     override func viewWillDisappear(_ animated: Bool) {
@@ -104,10 +121,12 @@ class HomeViewController: UIViewController {
     
     func setup() {
         setupBack()
-        setupTaps()
         setupBannersCollection()
         
         self.bannersPageControl.numberOfPages = 0
+        
+        self.collection.translatesAutoresizingMaskIntoConstraints = false
+        self.collection.heightAnchor.constraint(equalToConstant: CGFloat(800)).isActive = true
     }
     
     func setupNavigation(disappear: Bool) {
@@ -191,28 +210,6 @@ class HomeViewController: UIViewController {
         self.collection.registerNib(named: "HomeCell")
     }
     
-    func setupTaps() {
-//        let medicalTap = UITapGestureRecognizer(target: self, action: #selector(didTapMedicalGuide))
-//        medicalGuideImageView.addGestureRecognizer(medicalTap)
-//        
-//        let networkTap = UITapGestureRecognizer(target: self, action: #selector(didTapOwnNetwork))
-//        ownNetworkImageView.addGestureRecognizer(networkTap)
-//        
-//        let favoritesTap = UITapGestureRecognizer(target: self, action: #selector(didTapFavorites))
-//        favoritesImageView.addGestureRecognizer(favoritesTap)
-//        
-//        let healthTap = UITapGestureRecognizer(target: self, action: #selector(didTapHealthInsurance))
-//        healthInsuranceImageView.addGestureRecognizer(healthTap)
-//        
-//        let barCodeTap = UITapGestureRecognizer(target: self, action: #selector(didTapBarCode))
-//        barcode.addGestureRecognizer(barCodeTap)
-//        
-//        let copTap = UITapGestureRecognizer(target: self, action: #selector(didTapCoparticipacao))
-//        coparticipacao.addGestureRecognizer(copTap)
-//        
-//        let extrato = UITapGestureRecognizer(target: self, action: #selector(didTapExtrato))
-//        extratoCop.addGestureRecognizer(extrato)
-    }
     
     func downloadData() {
         self.loaderBanners.startAnimating()
@@ -369,6 +366,7 @@ extension HomeViewController: UICollectionViewDataSource, UICollectionViewDelega
     }
 
     func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
+        
         if collectionView == self.collection{
             let id = self.imgs[indexPath.row].id
             switch id{

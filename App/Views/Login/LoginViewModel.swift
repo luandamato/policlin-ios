@@ -29,10 +29,16 @@ class LoginViewModel {
         req.senha = password
         
         MAPPManager.signIn(request: req, success: { (response) in
+            self.getCarteirinha()
             success()
         }) { (msg, status) in
             error(msg)
         }
+    }
+    
+    
+    func getCarteirinha() {
+        MAPPManager.getCarteirinha(success: nil, error: nil)
     }
     
 }

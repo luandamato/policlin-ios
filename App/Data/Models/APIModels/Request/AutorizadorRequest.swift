@@ -30,11 +30,18 @@ class CabecalhoAutorizador: CataoModel {
     }
 }
 
+class AutorizadorAnexoV2: CataoModel {
+    var numeroWEB: String?
+    var arquivo: String?
+    var extensao: String = ".jpg"
+}
+
 
 class AutorizadorAnexo: CataoModel {
     var numeroWEB: String?
     var sdtAutAnexo: AutorizadorAnexoArquivo?
 }
+
 
 class AutorizadorAnexoArquivo: CataoModel {
     var arquivoBase64: String?
