@@ -11,6 +11,7 @@ import UIKit
 class AutorizadorVC: UIViewController {
     @IBOutlet weak var tableView: UITableView!
     private var itens: [AutorizadorItem] = []
+    private var itensCancelar: [AutorizadorItem] = []
     
     @IBOutlet weak var viewInformacoes: UIView!
     @IBOutlet weak var viewVazio: UIView!
@@ -101,6 +102,9 @@ class AutorizadorVC: UIViewController {
         self.showLoader()
         MAPPManager.getListAutorizador(success: { (network) in
             self.itens = network.sdtAutPesq ?? []
+            self.itensCancelar = self.itens.filter{item in
+                return item.statusCod == "1"
+            }
             self.viewVazio.isHidden = !self.itens.isEmpty
             self.tableView.reloadData()
             self.isEditingActive = false
@@ -112,38 +116,54 @@ class AutorizadorVC: UIViewController {
     }
 
     @IBAction func apagar(_ sender: Any) {
-        let alert = UIAlertController(title: "Apagar Solicitações",
-                                      message: "Tem certeza que deseja apagar essas Solicitações?",
-                                      preferredStyle: .actionSheet)
-            
-        alert.addAction(UIAlertAction(title: "Apagar", style: .destructive , handler:{ (UIAlertAction) in
-            print("Apagar itens dos index \(self.selectedSolicitationsIndex)")
-            
-            let ids: [String] = self.selectedSolicitationsIndex
-                .map({self.itens[$0].numeroWEB})
-                .compactMap({$0})
-            
-            
-            print("Apagar itens dos index \(ids)")
-            self.showLoader()
-            for id in ids{
-                MAPPManager.DeleteAutorizador(id: id,success: {
-                    self.getList()
-                    self.hideLoader()
-                }) { (msg, status) in
-                    self.hideLoader()
-                    self.showErrorAlert(message: msg)
-                }
+        print("Apagar itens dos index \(self.selectedSolicitationsIndex)")
+        let ids: [String] = self.selectedSolicitationsIndex
+            .map({self.itensCancelar[$0].numeroWEB})
+            .compactMap({$0})
+        
+        
+        print("Apagar itens dos index \(ids)")
+        self.showLoader()
+        for id in ids{
+            MAPPManager.DeleteAutorizador(id: id,success: {
+                self.getList()
+                self.hideLoader()
+            }) { (msg, status) in
+                self.hideLoader()
+                self.showErrorAlert(message: msg)
             }
-        }))
-        
-        alert.addAction(UIAlertAction(title: "Cancelar", style: .default , handler:{ (UIAlertAction) in
-            
-        }))
-        
-        self.present(alert, animated: true, completion: {
-            print("completion block")
-        })
+        }
+//        let alert = UIAlertController(title: "Apagar Solicitações",
+//                                      message: "Tem certeza que deseja apagar essas Solicitações?",
+//                                      preferredStyle: .actionSheet)
+//
+//        alert.addAction(UIAlertAction(title: "Apagar", style: .destructive , handler:{ (UIAlertAction) in
+//
+//            let ids: [String] = self.selectedSolicitationsIndex
+//                .map({self.itensCancelar[$0].numeroWEB})
+//                .compactMap({$0})
+//
+//
+//            print("Apagar itens dos index \(ids)")
+//            self.showLoader()
+//            for id in ids{
+//                MAPPManager.DeleteAutorizador(id: id,success: {
+//                    self.getList()
+//                    self.hideLoader()
+//                }) { (msg, status) in
+//                    self.hideLoader()
+//                    self.showErrorAlert(message: msg)
+//                }
+//            }
+//        }))
+//
+//        alert.addAction(UIAlertAction(title: "Cancelar", style: .default , handler:{ (UIAlertAction) in
+//
+//        }))
+//
+//        self.present(alert, animated: true, completion: {
+//            print("completion block")
+//        })
     }
     
     @IBAction func novaSolicitacao(_ sender: Any) {
@@ -158,15 +178,27 @@ extension AutorizadorVC: UITableViewDelegate, UITableViewDataSource {
     }
     
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        return self.itens.count
+        if !isEditingActive{
+            return self.itens.count
+        }
+        return self.itensCancelar.count
     }
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
+        
         if let cell = tableView.dequeueReusableCell(withIdentifier: "AutorizadorItemCell") as? AutorizadorItemCell{
-            cell.selectionStyle = .none
-            cell.setup(isEditing: isEditingActive,
-                       isSelected: self.isSelected(index: indexPath.row),item: self.itens[indexPath.row])
-            return cell
+            if !isEditingActive{
+                cell.selectionStyle = .none
+                cell.setup(isEditing: isEditingActive,
+                           isSelected: self.isSelected(index: indexPath.row),item: self.itens[indexPath.row])
+                return cell
+            }
+            else{
+                cell.selectionStyle = .none
+                cell.setup(isEditing: isEditingActive,
+                           isSelected: self.isSelected(index: indexPath.row),item: self.itensCancelar[indexPath.row])
+                return cell
+            }
         }
         return UITableViewCell()
     }
@@ -175,7 +207,7 @@ extension AutorizadorVC: UITableViewDelegate, UITableViewDataSource {
     
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         if isEditingActive {
-            if self.itens[indexPath.row].statusCod == "1"{
+            if self.itensCancelar[indexPath.row].statusCod == "1"{
                 self.select(index: indexPath.row)
                 tableView.reloadRows(at: [indexPath], with: .none)
             }
@@ -199,7 +231,7 @@ extension AutorizadorVC: UITableViewDelegate, UITableViewDataSource {
     func SelecionarTudo(isSelected: Bool) {
         selectedSolicitationsIndex.removeAll()
         if isSelected {
-            selectedSolicitationsIndex = itens.enumerated().map({$0.offset})
+            selectedSolicitationsIndex = itensCancelar.enumerated().map({$0.offset})
         }
     }
     

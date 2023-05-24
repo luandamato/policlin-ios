@@ -13,7 +13,7 @@ import TLCustomMask
 class AutorizadorViewModel{
     
     var req = CabecalhoAutorizador()
-    var anexos = [AutorizadorAnexoArquivo]()
+    var anexos = [AutorizadorAnexoV2]()
     var sucesso = 0
     var falha = 0
     private var user: ProfileResponse?
@@ -81,27 +81,33 @@ class AutorizadorViewModel{
             error()
             return
         }
-        let anexo = AutorizadorAnexoArquivo()
-        anexo.arquivoBase64 = imageData.base64EncodedString()
+        let anexo = AutorizadorAnexoV2()
+        anexo.arquivo = imageData.base64EncodedString()
         anexos.append(anexo)
     }
     
-    func addDocument(url: URL, error: @escaping()->()){
+    func addDocument(url: URL, errorAction: @escaping(String)->(), succes: @escaping()->()){
         do {
-            let fileData = try Data.init(contentsOf: url)
-            let fileSize: Int = fileData.count
-            if (Double(fileSize) / 1000.0) > 2000 {
-                error()
-                return
+            if url.startAccessingSecurityScopedResource(){
+                let fileData = try Data.init(contentsOf: url)
+                let fileSize: Int = fileData.count
+                if (Double(fileSize) / 1000.0) > 2000 {
+                    errorAction("Documento maior que o permitido")
+                    return
+                }
+                let fileStream:String = fileData.base64EncodedString()
+                url.stopAccessingSecurityScopedResource()
+                
+                let anexo = AutorizadorAnexoV2()
+                anexo.arquivo = fileStream
+                anexo.extensao = ".pdf"
+                
+                self.anexos.append(anexo)
+                succes()
             }
-            let fileStream:String = fileData.base64EncodedString()
-            
-            let anexo = AutorizadorAnexoArquivo()
-            anexo.arquivoBase64 = fileStream
-            anexo.extensao = ".pdf"
-            
-            self.anexos.append(anexo)
+            DispatchQueue.main.async { url.stopAccessingSecurityScopedResource() }
         } catch {
+            errorAction(error.localizedDescription)
             print("error")
             print(error.localizedDescription)
         }
@@ -111,11 +117,9 @@ class AutorizadorViewModel{
     
     func uploadAnexos(numeroWeb: String, success: @escaping()->(), error: @escaping(String)->(), finish: @escaping(String)->()){
         for anexo in self.anexos{
-            let req = AutorizadorAnexo()
-            req.numeroWEB = numeroWeb
-            req.sdtAutAnexo = anexo
+            anexo.numeroWEB = numeroWeb
             
-            MAPPManager.AddAnexoAutorizador(obj: req, success: {
+            MAPPManager.AddAnexoAutorizadorV2(obj: anexo, success: {
                 self.sucesso += 1
                 if anexo == self.anexos.last{
                     self.showMessageFinish(msg: finish)
@@ -132,7 +136,8 @@ class AutorizadorViewModel{
     }
     
     func showMessageFinish( msg: @escaping(String)->()){
-        let frase = "\(sucesso) de \(anexos.count) anexos enviados com sucesso. \(falha) falharam ao serem enviadas"
+//        let frase = "\(sucesso) de \(anexos.count) anexos enviados com sucesso. \(falha) falharam ao serem enviadas"
+        let frase = "Autorizador enviado"
         msg(frase)
     }
     

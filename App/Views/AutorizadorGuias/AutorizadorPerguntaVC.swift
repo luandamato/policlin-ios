@@ -23,6 +23,7 @@ class AutorizadorPerguntaVC: UIViewController {
     @IBOutlet weak var lblPergunta: UILabel!
     @IBOutlet weak var lblDataPErgunta: UILabel!
     
+    @IBOutlet weak var btnEnviar: CataoUIButton!
     @IBOutlet weak var lblDataResposta: UILabel!
     @IBOutlet weak var lblResposta: UILabel!
     var sucesso = 0
@@ -35,9 +36,8 @@ class AutorizadorPerguntaVC: UIViewController {
     var numeroWeb = ""
     var delegate: sendAnswerProtocol?
     
-    var imagens = [UIImage]()
-    var documentos = [URL]()
-    var indexDocumentos = [Int]()
+    
+    var anexos = [AutorizadorRespostaAnexoV2]()
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -68,81 +68,82 @@ class AutorizadorPerguntaVC: UIViewController {
         
         let tap = UITapGestureRecognizer(target: self, action: #selector(UIInputViewController.dismissKeyboard))
         view.addGestureRecognizer(tap)
+        tap.cancelsTouchesInView = false
     }
 
     @objc func dismissKeyboard() {
         view.endEditing(true)
     }
     
-    func addImage(image: UIImage){
-        imagens.append(image)
+    func addImage(image: UIImage, error: @escaping()->()){
+        let imageData:Data =  UIImageJPEGRepresentation(image, 0.05)!
+        
+        let imageSize: Int = imageData.count
+//        print("size of image in KB: %f ", Double(imageSize) / 1000.0)
+        if (Double(imageSize) / 1000.0) > 2000{
+            error()
+            return
+        }
+        let anexo = AutorizadorRespostaAnexoV2()
+        anexo.arquivo = imageData.base64EncodedString()
+        anexo.perguntaID = self.pergunta.perguntaID
+        anexos.append(anexo)
     }
     
-    func uploadPhotos(success: @escaping()->(), error: @escaping(String)->(), finish: @escaping(String)->()){
-        self.uploadDocs()
-        for i in indexDocumentos{
-            imagens.remove(at: i)
+    func addDocument(url: URL, ErrorAction: @escaping(String)->(), succes: @escaping()->()){
+        do {
+            if url.startAccessingSecurityScopedResource(){
+                let fileData = try Data.init(contentsOf: url)
+                let fileSize: Int = fileData.count
+                if (Double(fileSize) / 1000.0) > 2000 {
+                    ErrorAction("Documento maior que o permitido")
+                    return
+                }
+                let fileStream:String = fileData.base64EncodedString()
+                
+                let anexo = AutorizadorRespostaAnexoV2()
+                anexo.arquivo = fileStream
+                anexo.extensao = ".pdf"
+                anexo.perguntaID = self.pergunta.perguntaID
+                
+                self.anexos.append(anexo)
+                succes()
+            }
+            DispatchQueue.main.async { url.stopAccessingSecurityScopedResource() }
+        } catch {
+            ErrorAction(error.localizedDescription)
+            print("error")
+            print(error.localizedDescription)
         }
-        for image in self.imagens{
-            let imageData:Data =  UIImageJPEGRepresentation(image, 0.1)!
-            let anexo = AutorizadorAnexoArquivo()
-            anexo.arquivoBase64 = imageData.base64EncodedString()
+    
+    }
+    
+    
+    func uploadAnexos(numeroWeb: String, success: @escaping()->(), error: @escaping(String)->(), finish: @escaping(String)->()){
+        for anexo in self.anexos{
+            anexo.numeroWEB = numeroWeb
             
-            let req = AutorizadorRespostaAnexo()
-            req.numeroWEB = self.numeroWeb
-            req.perguntaID = self.pergunta.perguntaID
-            req.sdtAutResposta = anexo
-            
-            MAPPManager.AddAnexoRespostaAutorizador(obj: req, success: {
+            MAPPManager.AddAnexoRespostaAutorizadorV2(obj: anexo, success: {
                 self.sucesso += 1
-                if image == self.imagens.last{
+                if anexo == self.anexos.last{
                     self.showMessageFinish(msg: finish)
                     success()
                 }
             }) { (msg, status) in
                 self.falha += 1
-                if image == self.imagens.last{
+                if anexo == self.anexos.last{
                     self.showMessageFinish(msg: finish)
                     success()
                 }
-            }
-        }
-    }
-    
-    func uploadDocs(){
-        for filePath in documentos {
-            
-//            let fileData = NSData(contentsOf: filePath)
-//            let fileStream:String = fileData?.base64EncodedString(options: NSData.Base64EncodingOptions.init(rawValue: 0)) ?? "Erro"
-//
-            do {
-                let fileData = try Data.init(contentsOf: filePath)
-                let fileStream:String = fileData.base64EncodedString()
-                print(fileStream)
-                
-                let anexo = AutorizadorAnexoArquivo()
-                anexo.arquivoBase64 = fileStream
-                anexo.extensao = ".pdf"
-                
-                let req = AutorizadorAnexo()
-                req.numeroWEB = numeroWeb
-                req.sdtAutAnexo = anexo
-                
-                MAPPManager.AddAnexoAutorizador(obj: req, success: {
-                    self.sucesso += 1
-                }) { (msg, status) in
-                    self.falha += 1
-                }
-            } catch {
-                print("error")
-                print(error.localizedDescription)
             }
         }
     }
     
     
     func showMessageFinish( msg: @escaping(String)->()){
-        let frase = "\(sucesso) de \(imagens.count + documentos.count) anexos enviados com sucesso. \(falha) falharam ao serem enviadas"
+//        let frase = "\(sucesso) de \(imagens.count + documentos.count) anexos enviados com sucesso. \(falha) falharam ao serem enviadas"
+//        msg(frase)
+        let frase = "Resposta Enviada"
         msg(frase)
     }
     
@@ -154,8 +155,7 @@ class AutorizadorPerguntaVC: UIViewController {
         obj.perguntaID = self.pergunta.perguntaID
         obj.resposta = self.txtResponder.text
         MAPPManager.ResponderAutorizador(obj: obj, success: {
-            complete("Resposta enviada com sucesso, fazendo upload dos documentos")
-            self.uploadPhotos( success: success, error: error, finish: { msg in
+            self.uploadAnexos(numeroWeb: self.numeroWeb, success: success, error: error, finish: { msg in
                 
                 self.showAlert(title: "Atenção", message: msg, okBlock: {
                     self.delegate?.didComeBack()
@@ -169,13 +169,14 @@ class AutorizadorPerguntaVC: UIViewController {
     
     
     @IBAction func enviar(_ sender: Any) {
-        if txtResponder.text.count < 5 && self.imagens.isEmpty{
+        if txtResponder.text.count < 5 && self.anexos.isEmpty{
             self.showSuccessAlert(message: "Preencha sua resposta ou anexo")
             return
         }
         self.showLoader()
         self.sendResposta(success: {
             self.hideLoader()
+            self.navigationController?.popViewController(animated: true)
         },complete: { (msg) in
             self.showSuccessAlert(message: msg)
         }, error: { (msg) in
@@ -208,7 +209,7 @@ class AutorizadorPerguntaVC: UIViewController {
         
         if #available(iOS 14.0, *) {
             actionSheet.addAction(UIAlertAction(title: "Documento", style: .default, handler: { (action) in
-                    let documentPicker = UIDocumentPickerViewController(forOpeningContentTypes: [.jpeg, .png, .pdf])
+                    let documentPicker = UIDocumentPickerViewController(forOpeningContentTypes: [.pdf])
                     documentPicker.delegate = self
                     documentPicker.modalPresentationStyle = .overFullScreen
                     documentPicker.allowsMultipleSelection = false
@@ -244,10 +245,14 @@ class AutorizadorPerguntaVC: UIViewController {
 // MARK: - Image Picker
 extension AutorizadorPerguntaVC : UIImagePickerControllerDelegate, UINavigationControllerDelegate{
     func imagePickerController(_ picker: UIImagePickerController, didFinishPickingMediaWithInfo info: [String : Any]) {
-        let img = info[UIImagePickerControllerEditedImage] as! UIImage
+//        let img = info[UIImagePickerControllerEditedImage] as! UIImage
+        let img = info[UIImagePickerControllerOriginalImage] as! UIImage	
         picker.dismiss(animated: true, completion: {
             self.viewCarrossel.isHidden = false
-            self.addImage(image: img)
+            self.addImage(image: img, error: {
+                self.showErrorAlert(message: "Imagem maior que o permitido")
+                
+            })
             self.collectionImgs.reloadData()
         })
     }
@@ -261,11 +266,12 @@ extension AutorizadorPerguntaVC : UIImagePickerControllerDelegate, UINavigationC
 extension AutorizadorPerguntaVC : UIDocumentPickerDelegate{
     func documentPicker(_ controller: UIDocumentPickerViewController, didPickDocumentAt url: URL) {
         //print("import result : \(url)")
-        documentos.append(url)
-        indexDocumentos.append(imagens.count)
-        imagens.append(UIImage(named: "ic_pdf")!)
-        self.viewCarrossel.isHidden = false
-        self.collectionImgs.reloadData()
+        self.addDocument(url: url, ErrorAction: { msg in
+            self.showErrorAlert(message: msg)
+        }, succes: {
+            self.viewCarrossel.isHidden = false
+            self.collectionImgs.reloadData()
+        })
     }
 
 
@@ -279,7 +285,7 @@ extension AutorizadorPerguntaVC: UICollectionViewDataSource, UICollectionViewDel
             return self.pergunta.anexos?.count ?? 0
         }
         else{
-            return self.imagens.count
+            return self.anexos.count
         }
     }
 
@@ -290,7 +296,13 @@ extension AutorizadorPerguntaVC: UICollectionViewDataSource, UICollectionViewDel
                 cell.setImageFromStringrURL(stringUrl: anexo?.link ?? "")
             }
             else{
-                cell.img.image = self.imagens[indexPath.row]
+                let item = self.anexos[indexPath.row]
+                if item.extensao == ".pdf"{
+                    cell.img.image = UIImage(named: "ic_pdf")
+                }
+                else{
+                    cell.img.image = UIImage(data: Data(base64Encoded:item.arquivo ?? "") ?? Data())
+                }
             }
             return cell
         }
@@ -301,9 +313,9 @@ extension AutorizadorPerguntaVC: UICollectionViewDataSource, UICollectionViewDel
 
     func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
         if !self.respondido{
-            self.imagens.remove(at: indexPath.row)
+            self.anexos.remove(at: indexPath.row)
             self.collectionImgs.reloadData()
-            self.viewCarrossel.isHidden = self.imagens.isEmpty
+            self.viewCarrossel.isHidden = self.anexos.isEmpty
         }
         else{
             guard let url = URL(string: self.pergunta.anexos?[indexPath.row].link ?? "") else { return }

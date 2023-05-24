@@ -98,11 +98,11 @@ class NovoAutorizadorVC: UIViewController {
         collectionImgs.registerNib(named: "AutorizadorImgCell")
         
         viewDisableData.isHidden = false
-        btnEnviar.isEnabled = false
         self.viewCarrossel.isHidden = true
         
         lblPrazo.isUserInteractionEnabled = true
         lblPrazo.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(didTapPrazo)))
+        self.verifyButton()
     }
     
     
@@ -190,15 +190,28 @@ class NovoAutorizadorVC: UIViewController {
     }
     
     func verifyButton(){
-        let outrosPreenchido = (!self.txtCidade.isHidden && !(self.txtCidade.text ?? "").isEmpty) || self.txtCidade.isHidden
-        self.btnEnviar.isEnabled = self.vm.req.verifyIsComplete() && !self.vm.anexos.isEmpty && outrosPreenchido
+        
+        btnEnviar.isEnabled = true
+//        let outrosPreenchido = (!self.txtCidade.isHidden && !(self.txtCidade.text ?? "").isEmpty) || self.txtCidade.isHidden
+//        self.btnEnviar.isEnabled = self.vm.req.verifyIsComplete() && !self.vm.anexos.isEmpty && outrosPreenchido
     }
     
     
     @IBAction func enviar(_ sender: Any) {
         vm.req.cidadeAtendimento = self.txtCidade.text ?? ""
         vm.req.prestador = self.txtPrestador.text ?? ""
-        print(vm.req)
+        if !vm.req.getInfoFaltante().isEmpty{
+            self.showAlert(title: "Atenção", message: "Para prosseguir preencha o campo \(vm.req.getInfoFaltante())", okBlock: nil, cancelBlock: nil)
+            return
+        }
+        else if !self.txtCidade.isHidden && (self.txtCidade.text ?? "").isEmpty{
+            self.showAlert(title: "Atenção", message: "Para prosseguir preencha o campo Cidade de Atendimento", okBlock: nil, cancelBlock: nil)
+            return
+        }
+        else if self.vm.anexos.isEmpty{
+            self.showAlert(title: "Atenção", message: "Para prosseguir anexe um arquivo", okBlock: nil, cancelBlock: nil)
+            return
+        }
         self.showLoader()
         self.vm.sendAutorizador(success: {
         },complete: { (msg) in
@@ -238,7 +251,7 @@ class NovoAutorizadorVC: UIViewController {
         
         actionSheet.addAction(UIAlertAction(title: "Documento", style: .default, handler: { (action) in
             if #available(iOS 14.0, *) {
-                let documentPicker = UIDocumentPickerViewController(forOpeningContentTypes: [.jpeg, .png, .pdf])
+                let documentPicker = UIDocumentPickerViewController(forOpeningContentTypes: [.pdf])
                 documentPicker.delegate = self
                 documentPicker.modalPresentationStyle = .overFullScreen
                 documentPicker.allowsMultipleSelection = false
@@ -298,13 +311,14 @@ extension NovoAutorizadorVC : UIImagePickerControllerDelegate, UINavigationContr
 
 extension NovoAutorizadorVC : UIDocumentPickerDelegate{
     func documentPicker(_ controller: UIDocumentPickerViewController, didPickDocumentAt url: URL) {
-        print("import result : \(url)")
-        self.vm.addDocument(url: url, error: {
-            self.showErrorAlert(message: "Documento maior que o permitido")
-            
+//        print("import result : \(url)")
+        self.vm.addDocument(url: url, errorAction: { msg in
+            self.showErrorAlert(message: msg)
+        }, succes: {
+            self.viewCarrossel.isHidden = false
+            self.collectionImgs.reloadData()
+            self.verifyButton()
         })
-        self.viewCarrossel.isHidden = false
-        self.collectionImgs.reloadData()
     }
 
 
@@ -324,7 +338,7 @@ extension NovoAutorizadorVC: UICollectionViewDataSource, UICollectionViewDelegat
                 cell.img.image = UIImage(named: "ic_pdf")
             }
             else{
-                cell.img.image = UIImage(data: Data(base64Encoded:item.arquivoBase64 ?? "") ?? Data())
+                cell.img.image = UIImage(data: Data(base64Encoded:item.arquivo ?? "") ?? Data())
             }
             return cell
         }
@@ -337,6 +351,7 @@ extension NovoAutorizadorVC: UICollectionViewDataSource, UICollectionViewDelegat
         self.vm.anexos.remove(at: indexPath.row)
         self.collectionImgs.reloadData()
         self.viewCarrossel.isHidden = self.vm.anexos.isEmpty
+        self.verifyButton()
     }
 
 }

@@ -11,6 +11,7 @@
     <objects>
         <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="AutorizadorPerguntaVC" customModule="Policlin" customModuleProvider="target">
             <connections>
+                <outlet property="btnEnviar" destination="hsz-xV-g55" id="3fq-H5-I1J"/>
                 <outlet property="campoResponder" destination="3Q4-Zm-5On" id="BGW-cM-UkC"/>
                 <outlet property="collectionImgs" destination="gDA-ws-jwn" id="P0V-DE-gDz"/>
                 <outlet property="lblDataPErgunta" destination="86J-AY-trj" id="rHA-UG-ShL"/>
@@ -31,10 +32,10 @@
             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
             <subviews>
                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="NW5-I1-shh">
-                    <rect key="frame" x="0.0" y="59" width="393" height="759"/>
+                    <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                     <subviews>
                         <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="pcK-EP-GRQ">
-                            <rect key="frame" x="0.0" y="0.0" width="393" height="759"/>
+                            <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                             <subviews>
                                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="OPj-uK-dvJ">
                                     <rect key="frame" x="0.0" y="0.0" width="393" height="567"/>

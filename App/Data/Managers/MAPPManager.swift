@@ -319,6 +319,15 @@ class MAPPManager: APIManager {
         }
     }
     
+    
+    static func AddAnexoAutorizadorV2(obj: AutorizadorAnexoV2 , success: (() -> Void)?, error: ((String, Int) -> Void)? ){
+        postToAPIService(baseURL: API_URL_MAPP, service: "/apiAutorizadorGravarAnexo", params: obj.toDictionary() as? [String : Any], success: { (response) in
+            success?()
+        }) { (err, statusCode) in
+            error?(err, statusCode)
+        }
+    }
+    
     static func DeleteAutorizador(id: String, success: (() -> Void)?, error: ((String, Int) -> Void)? ){
         let p = ["numeroWEB": id] as? [String : Any]
         postToAPIService(baseURL: API_URL_APIAPP, service: DELETE_AUTORIZADOR, params: p, success: { (response) in
@@ -389,6 +398,15 @@ class MAPPManager: APIManager {
     
     static func AddAnexoRespostaAutorizador(obj: AutorizadorRespostaAnexo , success: (() -> Void)?, error: ((String, Int) -> Void)? ){
         postToAPIService(baseURL: API_URL_APIAPP, service: "/apiAutorizadorGravarRespostaAnexo", params: obj.toDictionary() as? [String : Any], success: { (response) in
+            success?()
+        }) { (err, statusCode) in
+            error?(err, statusCode)
+        }
+    }
+    
+    
+    static func AddAnexoRespostaAutorizadorV2(obj: AutorizadorRespostaAnexoV2 , success: (() -> Void)?, error: ((String, Int) -> Void)? ){
+        postToAPIService(baseURL: API_URL_MAPP, service: "/apiAutorizadorGravarRespostaAnexo", params: obj.toDictionary() as? [String : Any], success: { (response) in
             success?()
         }) { (err, statusCode) in
             error?(err, statusCode)

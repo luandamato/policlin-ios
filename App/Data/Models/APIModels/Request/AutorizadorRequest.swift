@@ -28,6 +28,25 @@ class CabecalhoAutorizador: CataoModel {
     func verifyIsComplete() -> Bool{
         return (semanaGestacional != nil && cidadeCod != nil && interlocutor != nil && telefone != nil && email != nil && referenteCOVID != nil  && cidadeDes != nil && agendado != nil) && ((agendado == "S" && dataAtendimento != nil) || agendado == "N")
     }
+    
+    func getInfoFaltante() -> String{
+        var retorno = ""
+        if interlocutor == nil{
+            retorno = "Dados do beneficiário"
+        }
+        else if referenteCOVID == nil{
+            retorno = "Referente Covid"
+        }
+        else if agendado == nil || (agendado == "S" && dataAtendimento == nil){
+            retorno = "Agendamento"
+        }
+        else if cidadeDes == nil{
+            retorno = "Local de Atendimento"
+        }
+        
+        return retorno
+    }
+    
 }
 
 class AutorizadorAnexoV2: CataoModel {
@@ -61,4 +80,11 @@ class AutorizadorRespostaAnexo: CataoModel {
     var numeroWEB: String?
     var perguntaID: String?
     var sdtAutResposta: AutorizadorAnexoArquivo?
+}
+
+class AutorizadorRespostaAnexoV2: CataoModel {
+    var numeroWEB: String?
+    var perguntaID: String?
+    var arquivo: String?
+    var extensao: String = ".jpg"
 }

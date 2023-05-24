@@ -43,9 +43,10 @@ class AutorizadorDetalheVC: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         
-        self.title = "Detalhe"
         self.setupViews()
+        self.title = "Detalhe"
     }
+    
     
     func setupViews(){
         viewPrazos.isUserInteractionEnabled = true
