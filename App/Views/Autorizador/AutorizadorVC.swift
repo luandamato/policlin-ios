@@ -13,8 +13,11 @@ class AutorizadorVC: UIViewController {
     private var itens: [AutorizadorItem] = []
     private var itensCancelar: [AutorizadorItem] = []
     
+    @IBOutlet weak var lblVazio: UILabel!
     @IBOutlet weak var viewInformacoes: UIView!
-    @IBOutlet weak var viewVazio: UIView!
+    
+    @IBOutlet weak var stack: UIStackView!
+    @IBOutlet weak var btnNovoVazio: CataoUIButton!
     @IBOutlet weak var btnNovo: CataoUIButton!
     @IBOutlet weak var btnApagar: CataoUIButton!
     @IBOutlet weak var viewSelecionarTudo: UIView!
@@ -65,7 +68,6 @@ class AutorizadorVC: UIViewController {
         
         viewSelecionarTudo.isUserInteractionEnabled = true
         viewSelecionarTudo.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(didTapSelectAll)))
-        viewInformacoes.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(didTapInfos)))
     }
     
     
@@ -96,23 +98,43 @@ class AutorizadorVC: UIViewController {
         self.tableView.registerNib(named: "AutorizadorItemCell")
         self.tableView.delegate = self
         self.tableView.dataSource = self
+        
+        viewInformacoes.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(didTapInfos)))
     }
     
     func getList(){
         self.showLoader()
         MAPPManager.getListAutorizador(success: { (network) in
+            self.stack.isHidden = false
+            self.lblVazio.isHidden = false
+            self.btnNovoVazio.isHidden = false
+            
             self.itens = network.sdtAutPesq ?? []
             self.itensCancelar = self.itens.filter{item in
                 return item.statusCod == "1"
             }
-            self.viewVazio.isHidden = !self.itens.isEmpty
+            if self.itens.isEmpty{
+                self.setupEmptyList()
+            }
             self.tableView.reloadData()
             self.isEditingActive = false
             self.hideLoader()
         }) { (msg, status) in
             self.hideLoader()
-            self.showErrorAlert(message: msg)
+            self.setupEmptyList()
+            //self.showErrorAlert(message: msg)
         }
+    }
+    
+    func setupEmptyList(){
+//        viewSelecionarTudo.isHidden = true
+//        tableView.isHidden = true
+//        btnApagar.isHidden = true
+//        btnNovo.isHidden = true
+        stack.isHidden = true
+        
+        lblVazio.isHidden = false
+        btnNovoVazio.isHidden = false
     }
 
     @IBAction func apagar(_ sender: Any) {

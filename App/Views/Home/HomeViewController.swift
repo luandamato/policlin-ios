@@ -25,7 +25,8 @@ class HomeViewController: UIViewController {
                 CellHome(id: 7, img: "extrato_home"),
                 CellHome(id: 6, img: "pesquisa_valores_home"),
                 CellHome(id: 8, img: "home_IR"),
-                CellHome(id: 9, img: "autorizador_home")]
+                CellHome(id: 9, img: "autorizador_home"),
+                CellHome(id: 11, img: "central_agendamento")]
     
     
     @IBOutlet weak var userInfosLabel: UILabel!
@@ -64,6 +65,7 @@ class HomeViewController: UIViewController {
             let permiteCentral = network.central?.toBool() ?? false
             let permiteFm = (network.copartFM?.isEmpty) ?? true
             let permiteIR = network.IR?.toBool() ?? false
+            let permiteAutorizador = network.autorizador?.toBool() ?? false
             if !permiteBoleto{
                 if let index = self.imgs.firstIndex(where: {$0.id == 5}){
                     self.imgs.remove(at: index)
@@ -84,6 +86,11 @@ class HomeViewController: UIViewController {
             }
             if !permiteIR{
                 if let index = self.imgs.firstIndex(where: {$0.id == 8}){
+                    self.imgs.remove(at: index)
+                }
+            }
+            if !permiteAutorizador{
+                if let index = self.imgs.firstIndex(where: {$0.id == 9}){
                     self.imgs.remove(at: index)
                 }
             }
@@ -280,6 +287,12 @@ class HomeViewController: UIViewController {
         }
     }
     
+    @objc func didTapToken() {
+        self.verifyUserLoggedAlert {
+            self.navigationController?.pushViewController(TokenVC(), animated: true)
+        }
+    }
+    
     func startCarousel() {
         if (!carouselStarted) {
             carouselStarted = true
@@ -399,6 +412,9 @@ extension HomeViewController: UICollectionViewDataSource, UICollectionViewDelega
                 break
             case 10:
                 self.didTapCentral()
+                break
+            case 11:
+                self.didTapToken()
                 break
             default:
                 break

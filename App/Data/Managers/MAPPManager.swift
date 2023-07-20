@@ -420,4 +420,12 @@ class MAPPManager: APIManager {
             error?(err, statusCode)
         }
     }
+    
+    static func getTokenAtendimento(success: ((TokenAtendimentoResponse) -> Void)?, error: ((String, Int) -> Void)? ){
+        postToAPIService(baseURL: API_URL_APIAPP, service: "/apiTokenAtendimento", params: nil, success: { (response) in
+            success?(TokenAtendimentoResponse(json: response))
+        }) { (err, statusCode) in
+            error?(err, statusCode)
+        }
+    }
 }

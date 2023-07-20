@@ -44,7 +44,7 @@ extension PrazosAutorizadorVC: UITableViewDelegate, UITableViewDataSource {
         let cell = tableView.dequeueReusableCell(withIdentifier: "PrazoAutorizadorCell") as! PrazoAutorizadorCell
         var item = self.itens[indexPath.row]
         cell.selectionStyle = .none
-        cell.lblPrazo.text = "Prazo: \(item.prazo ?? "") Dias"
+        cell.lblPrazo.text = "Prazo: \(item.prazo ?? "")"
         cell.lblServico.text = "Serviço: \(item.servico ?? "")"
         return cell
     }
