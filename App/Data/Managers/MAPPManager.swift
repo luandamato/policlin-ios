@@ -421,8 +421,9 @@ class MAPPManager: APIManager {
         }
     }
     
-    static func getTokenAtendimento(success: ((TokenAtendimentoResponse) -> Void)?, error: ((String, Int) -> Void)? ){
-        postToAPIService(baseURL: API_URL_APIAPP, service: "/apiTokenAtendimento", params: nil, success: { (response) in
+    static func getTokenAtendimento(ordem: String, success: ((TokenAtendimentoResponse) -> Void)?, error: ((String, Int) -> Void)? ){
+        let p = ["ordemToken": ordem] as? [String : Any]
+        postToAPIService(baseURL: API_URL_APIAPP, service: "/apiTokenAtendimento", params: p, success: { (response) in
             success?(TokenAtendimentoResponse(json: response))
         }) { (err, statusCode) in
             error?(err, statusCode)

@@ -75,11 +75,11 @@
 	<key>NSCameraUsageDescription</key>
 	<string>Precisamos acessar a sua câmera para você tirar a sua foto</string>
 	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
-	<string>Precisamos da sua localização para informar a distância</string>
+	<string>Precisamos da sua localização para obter os médicos mais próximos à você</string>
 	<key>NSLocationAlwaysUsageDescription</key>
-	<string>Precisamos da sua localização para informar a distância</string>
+	<string>Precisamos da sua localização para obter os médicos mais próximos à você</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>Precisamos da sua localização para informar a distância</string>
+	<string>Precisamos da sua localização para obter os médicos mais próximos à você</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>Precisamos acessar a sua galeria para você escolher a sua foto</string>
 	<key>UIBackgroundModes</key>

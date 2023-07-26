@@ -26,7 +26,7 @@ class HomeViewController: UIViewController {
                 CellHome(id: 6, img: "pesquisa_valores_home"),
                 CellHome(id: 8, img: "home_IR"),
                 CellHome(id: 9, img: "autorizador_home"),
-                CellHome(id: 11, img: "central_agendamento")]
+                CellHome(id: 11, img: "Gerar_Token")]
     
     
     @IBOutlet weak var userInfosLabel: UILabel!

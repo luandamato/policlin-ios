@@ -13,7 +13,8 @@ class TokenViewModel{
     var validade = Float(1)
     
     func fetchInfos(success: @escaping ()->(), error: @escaping (String)->()) {
-        MAPPManager.getTokenAtendimento(success: { (response) in
+        let ordem = UserDefaults.standard.string(forKey: KEY_USER_ORDEM) ?? ""
+        MAPPManager.getTokenAtendimento(ordem: ordem, success: { (response) in
             self.token = response.tokenAtendimento ?? "ERRO"
             self.validade = Float(truncating: response.minutosValidade ?? 3)
             success()
