@@ -429,4 +429,12 @@ class MAPPManager: APIManager {
             error?(err, statusCode)
         }
     }
+    
+    static func getBeneficiariosToken(success: ((listaBeneficiario) -> Void)?, error: ((String, Int) -> Void)? ){
+        postToAPIService(baseURL: API_URL_APIAPP, service: "/apiListaBeneficiario", params: nil, success: { (response) in
+            success?(listaBeneficiario(json: response))
+        }) { (err, statusCode) in
+            error?(err, statusCode)
+        }
+    }
 }

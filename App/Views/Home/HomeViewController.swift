@@ -63,6 +63,7 @@ class HomeViewController: UIViewController {
         MAPPManager.getPermissao(success: { (network) in
             let permiteBoleto = network.boleto?.toBool() ?? false
             let permiteCentral = network.central?.toBool() ?? false
+            let permiteToken = network.gerarToken?.toBool() ?? false
             let permiteFm = (network.copartFM?.isEmpty) ?? true
             let permiteIR = network.IR?.toBool() ?? false
             let permiteAutorizador = network.autorizador?.toBool() ?? false
@@ -91,6 +92,11 @@ class HomeViewController: UIViewController {
             }
             if !permiteAutorizador{
                 if let index = self.imgs.firstIndex(where: {$0.id == 9}){
+                    self.imgs.remove(at: index)
+                }
+            }
+            if !permiteToken{
+                if let index = self.imgs.firstIndex(where: {$0.id == 11}){
                     self.imgs.remove(at: index)
                 }
             }

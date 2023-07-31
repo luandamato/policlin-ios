@@ -2,12 +2,6 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-	<key>NSDownloadsFolderUsageDescription</key>
-	<string>Precisamos acessar seus documentos para você anexar</string>
-	<key>NSDocumentsFolderUsageDescription</key>
-	<string>Precisamos acessar seus documentos para você anexar</string>
-	<key>NSFileProviderDomainUsageDescription</key>
-	<string>Precisamos acessar seus documentos para você anexar</string>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
@@ -74,6 +68,12 @@
 	</dict>
 	<key>NSCameraUsageDescription</key>
 	<string>Precisamos acessar a sua câmera para você tirar a sua foto</string>
+	<key>NSDocumentsFolderUsageDescription</key>
+	<string>Precisamos acessar seus documentos para você anexar</string>
+	<key>NSDownloadsFolderUsageDescription</key>
+	<string>Precisamos acessar seus documentos para você anexar</string>
+	<key>NSFileProviderDomainUsageDescription</key>
+	<string>Precisamos acessar seus documentos para você anexar</string>
 	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
 	<string>Precisamos da sua localização para obter os médicos mais próximos à você</string>
 	<key>NSLocationAlwaysUsageDescription</key>
@@ -84,6 +84,7 @@
 	<string>Precisamos acessar a sua galeria para você escolher a sua foto</string>
 	<key>UIBackgroundModes</key>
 	<array>
+		<string>audio</string>
 		<string>remote-notification</string>
 	</array>
 	<key>UILaunchStoryboardName</key>

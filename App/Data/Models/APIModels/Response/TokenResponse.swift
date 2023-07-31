@@ -12,3 +12,12 @@ class TokenAtendimentoResponse: CataoModel{
     var tokenAtendimento: String?
     var minutosValidade: NSNumber?
 }
+
+class BeneficiarioTokenResponse: CataoModel{
+    var matricula: String?
+    var ordem: String?
+    var Nome_Beneficiario: String?
+}
+class listaBeneficiario: CataoModel{
+    var listaBeneficiario:[BeneficiarioTokenResponse]?
+}

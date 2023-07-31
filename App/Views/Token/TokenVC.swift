@@ -10,12 +10,16 @@ import UIKit
 
 class TokenVC: UIViewController {
 
+    @IBOutlet weak var viewBeneficiario: UIView!
     @IBOutlet weak var lblExpira: UILabel!
     @IBOutlet weak var btnNovoToken: CataoUIButton!
     @IBOutlet weak var lblToken: UILabel!
     @IBOutlet weak var progressBar: UIProgressView!
     @IBOutlet weak var lblTimer: UILabel!
+    @IBOutlet weak var lblBeneficiario: UILabel!
     var timer: Timer?
+    var notificationDate: Date?
+    private var dependentes: [BeneficiarioTokenResponse] = []
     
     let model = TokenViewModel()
     
@@ -25,11 +29,25 @@ class TokenVC: UIViewController {
         super.viewDidLoad()
         self.title = "Token de Atendimento"
         self.configureWithoutToken()
+        self.verificaDependentes()
+        self.lblBeneficiario.text = model.getUserSelected()
     }
     
     override func viewWillDisappear(_ animated: Bool) {
         super.viewWillDisappear(animated)
-        timer?.invalidate()
+        configureWithoutToken()
+    }
+    
+    func verificaDependentes(){
+        self.showLoader()
+        self.model.getDependents(success: { (lista) in
+            self.dependentes = lista
+            self.hideLoader()
+            self.viewBeneficiario.isHidden = lista.count <= 1
+        }, error: {(msg) in
+            self.hideLoader()
+            self.showErrorAlert(message: msg)
+        })
     }
     
     func setTimer(){
@@ -42,14 +60,9 @@ class TokenVC: UIViewController {
     
 
     @objc func updateCounter() {
-        if(validade != 0) {
+        if(validade > 0) {
             validade -= 1
             lblTimer.text = self.timeString(time: TimeInterval(validade))
-            print("------------------------------------")
-            print(validade)
-            print(self.model.getValidade())
-            print("(\(validade)*100)/\(self.model.getValidade()*60)")
-            print(Float((validade*1)/(self.model.getValidade()*60)))
             self.progressBar.progress = Float((validade*1)/(self.model.getValidade()*60))
         }
         else{
@@ -59,6 +72,7 @@ class TokenVC: UIViewController {
     }
     
     func configureWithoutToken(){
+        timer?.invalidate()
         self.lblToken.text = "- - -"
         self.lblTimer.text = ""
         self.lblExpira.text = "Sem Token disponível"
@@ -74,7 +88,14 @@ class TokenVC: UIViewController {
             return String(format: "%02i:%02i", minute, second)
         }
 
-
+    @IBAction func gotoBeneficiarios(_ sender: Any) {
+        let vc = DepentesTokenVC()
+        vc.vm = self.model
+        vc.delegate = self
+        vc.itens = self.dependentes
+        self.navigationController?.pushViewController(vc, animated: true)
+    }
+    
     @IBAction func GerarToken(_ sender: Any) {
         self.showLoader()
         model.fetchInfos(success: {
@@ -87,4 +108,10 @@ class TokenVC: UIViewController {
         })
     }
 
+}
+extension TokenVC: BeneficiarioDelegate{
+    func comeBack(texto: String) {
+        self.lblBeneficiario.text = texto
+    }
+    
 }

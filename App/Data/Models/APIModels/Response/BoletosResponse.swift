@@ -28,6 +28,7 @@ class acessoBotoes: CataoModel {
     var boleto: String?
     var IR: String?
     var central: String?
+    var gerarToken: String?
     var autorizador: String?
     var copartFM: String?
     var codAcao: Int?
