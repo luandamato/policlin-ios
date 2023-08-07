@@ -42,7 +42,12 @@ class HomeViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         setup()
-        
+        let alturaTela = UIScreen.main.bounds.height
+//        let safeAreaHeight = self.view.frame.height - self.topLayoutGuide.length - self.bottomLayoutGuide.length
+//        if #available(iOS 11.0, *) {
+//            alturaTela = view.safeAreaLayoutGuide.layoutFrame.height
+//        }
+        self.alturaLista.constant = alturaTela - 355
         if(APIManager.isConnectedToInternet) {
             downloadData()
             self.verifyUserLogged {
@@ -101,11 +106,13 @@ class HomeViewController: UIViewController {
                 }
             }
             self.collection.reloadData()
-            let linhas = (Double(self.imgs.count) / 2.0).rounded(.awayFromZero)
-            self.alturaLista.constant = CGFloat(linhas * 190)
+//            let linhas = (Double(self.imgs.count) / 2.0).rounded(.awayFromZero)
+//            self.alturaLista.constant = CGFloat(linhas * 190)
             self.hideLoader()
         }) { (msg, status) in
             self.hideLoader()
+//            let linhas = (Double(self.imgs.count) / 2.0).rounded(.awayFromZero)
+//            self.alturaLista.constant = CGFloat(linhas * 190)
             self.showErrorAlert(message: msg)
         }
     }
@@ -117,12 +124,12 @@ class HomeViewController: UIViewController {
         (UIApplication.shared.windows.first?.rootViewController as?
          LGSideMenuController)?.delegate = self
         
-        if(APIManager.isConnectedToInternet) {
-            downloadData()
-            self.verifyUserLogged {
-                self.verificaBoleto()
-            }
-        }
+//        if(APIManager.isConnectedToInternet) {
+//            downloadData()
+//            self.verifyUserLogged {
+//                self.verificaBoleto()
+//            }
+//        }
     }
     
     override func viewWillDisappear(_ animated: Bool) {

@@ -106,7 +106,7 @@ class AutorizadorVC: UIViewController {
         self.showLoader()
         MAPPManager.getListAutorizador(success: { (network) in
             self.stack.isHidden = false
-            self.lblVazio.isHidden = false
+            self.lblVazio.isHidden = true
             self.btnNovoVazio.isHidden = false
             
             self.itens = network.sdtAutPesq ?? []

@@ -31,6 +31,15 @@ class TokenVC: UIViewController {
         self.configureWithoutToken()
         self.verificaDependentes()
         self.lblBeneficiario.text = model.getUserSelected()
+        self.addObservable()
+    }
+    
+    func addObservable(){
+        let notificationCenter = NotificationCenter.default
+        notificationCenter.addObserver(self, selector: #selector(movingToBackground), name: NSNotification.Name.UIApplicationDidEnterBackground, object: nil)
+        
+        notificationCenter.addObserver(self, selector: #selector(movingToForeground), name: NSNotification.Name.UIApplicationWillEnterForeground, object: nil)
+
     }
     
     override func viewWillDisappear(_ animated: Bool) {
@@ -48,6 +57,15 @@ class TokenVC: UIViewController {
             self.hideLoader()
             self.showErrorAlert(message: msg)
         })
+    }
+    
+    @objc func movingToBackground() {
+        notificationDate = Date()
+    }
+
+    @objc func movingToForeground() {
+        let deltaTime: Int = Int(Date().timeIntervalSince(notificationDate!))
+        validade -= Float(deltaTime - 2)
     }
     
     func setTimer(){

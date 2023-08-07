@@ -2292,7 +2292,7 @@
 				CODE_SIGN_ENTITLEMENTS = Policlin.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 4;
+				CURRENT_PROJECT_VERSION = 7;
 				DEVELOPMENT_TEAM = 77P7ZBRH25;
 				GCC_PREPROCESSOR_DEFINITIONS = (
 					"$(inherited)",
@@ -2325,7 +2325,7 @@
 				CODE_SIGN_ENTITLEMENTS = Policlin.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 4;
+				CURRENT_PROJECT_VERSION = 7;
 				DEVELOPMENT_TEAM = 77P7ZBRH25;
 				GCC_PREPROCESSOR_DEFINITIONS = (
 					"$(inherited)",
@@ -2358,7 +2358,7 @@
 				CODE_SIGN_ENTITLEMENTS = Policlin.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 7;
 				DEVELOPMENT_TEAM = 77P7ZBRH25;
 				INFOPLIST_FILE = "App/InfoPlists/Policlin-DEV-Info.plist";
 				IPHONEOS_DEPLOYMENT_TARGET = 10.0;
@@ -2382,7 +2382,7 @@
 				CODE_SIGN_ENTITLEMENTS = Policlin.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 7;
 				DEVELOPMENT_TEAM = 77P7ZBRH25;
 				INFOPLIST_FILE = "App/InfoPlists/Policlin-DEV-Info.plist";
 				IPHONEOS_DEPLOYMENT_TARGET = 10.0;
