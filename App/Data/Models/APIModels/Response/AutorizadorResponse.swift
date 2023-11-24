@@ -41,6 +41,7 @@ class CabecalhoAutorizadorResponse: CataoModel {
     var ordem: String?
     var cidadeCod: Int?
     var interlocutor: String?
+    var nome: String?
     var telefone: String?
     var email: String?
     var referenteCOVID: String?

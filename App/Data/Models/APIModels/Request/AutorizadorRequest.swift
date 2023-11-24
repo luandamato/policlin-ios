@@ -16,9 +16,10 @@ class CabecalhoAutorizador: CataoModel {
     var semanaGestacional: Int? = 0
     var cidadeCod: Int?
     var interlocutor: String?
+    var ordem: String?
     var telefone: String?
     var email: String?
-    var referenteCOVID: String?
+    var referenteCOVID = "N"
     var agendado: String?
     var dataAtendimento: String?
     var prestador: String?

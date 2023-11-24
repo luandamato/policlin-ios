@@ -156,6 +156,24 @@ extension UIViewController {
         self.present(alert, animated: true, completion: nil)
     }
     
+    func showAlert(title: String, message: String, okBlock:(() -> Void)?){
+        
+        let alert = UIAlertController(title: title, message: message, preferredStyle: .alert)
+        
+        var titleOkAction = "Ok"
+        
+        let ok = UIAlertAction(title: titleOkAction, style: .default) { (action) in
+            if let okBl = okBlock {
+                okBl()
+            }
+            alert.dismiss(animated: true, completion: nil);
+        }
+        
+        alert.addAction(ok)
+        
+        self.present(alert, animated: true, completion: nil)
+    }
+    
     
     // MARK: - Loader
     /**

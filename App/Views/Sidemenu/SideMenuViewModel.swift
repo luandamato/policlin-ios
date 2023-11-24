@@ -22,4 +22,8 @@ class SideMenuViewModel {
         return UserDefaults.standard.string(forKey: KEY_USER_PLAN_DESC)
     }
     
+    func logoff() {
+        AppDelegate.logoff()
+    }
+    
 }

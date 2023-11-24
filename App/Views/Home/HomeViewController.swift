@@ -43,10 +43,6 @@ class HomeViewController: UIViewController {
         super.viewDidLoad()
         setup()
         let alturaTela = UIScreen.main.bounds.height
-//        let safeAreaHeight = self.view.frame.height - self.topLayoutGuide.length - self.bottomLayoutGuide.length
-//        if #available(iOS 11.0, *) {
-//            alturaTela = view.safeAreaLayoutGuide.layoutFrame.height
-//        }
         self.alturaLista.constant = alturaTela - 355
         if(APIManager.isConnectedToInternet) {
             downloadData()
@@ -72,6 +68,8 @@ class HomeViewController: UIViewController {
             let permiteFm = (network.copartFM?.isEmpty) ?? true
             let permiteIR = network.IR?.toBool() ?? false
             let permiteAutorizador = network.autorizador?.toBool() ?? false
+            let permiteListaUsuario = network.selecaoBeneficiarioAutorizador?.toBool() ?? false
+            UserDefaults.standard.set(permiteListaUsuario, forKey: KEY_LISTA_USUARIOS)
             if !permiteBoleto{
                 if let index = self.imgs.firstIndex(where: {$0.id == 5}){
                     self.imgs.remove(at: index)
@@ -106,13 +104,9 @@ class HomeViewController: UIViewController {
                 }
             }
             self.collection.reloadData()
-//            let linhas = (Double(self.imgs.count) / 2.0).rounded(.awayFromZero)
-//            self.alturaLista.constant = CGFloat(linhas * 190)
             self.hideLoader()
         }) { (msg, status) in
             self.hideLoader()
-//            let linhas = (Double(self.imgs.count) / 2.0).rounded(.awayFromZero)
-//            self.alturaLista.constant = CGFloat(linhas * 190)
             self.showErrorAlert(message: msg)
         }
     }

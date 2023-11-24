@@ -120,6 +120,11 @@ class AutorizadorPerguntaVC: UIViewController {
     
     
     func uploadAnexos(numeroWeb: String, success: @escaping()->(), error: @escaping(String)->(), finish: @escaping(String)->()){
+        if self.anexos.count == 0 {
+            self.showMessageFinish(msg: finish)
+            success()
+            return
+        }
         for anexo in self.anexos{
             anexo.numeroWEB = numeroWeb
             

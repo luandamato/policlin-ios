@@ -21,6 +21,7 @@ class ProfileViewController: UIViewController {
     
     @IBOutlet weak var phoneView: UIView!
     @IBOutlet weak var passwordView: UIView!
+    @IBOutlet weak var deleteAccountView: UIView!
     
     // MARK: - Variables
     private let viewModel = ProfileViewModel()
@@ -46,6 +47,7 @@ class ProfileViewController: UIViewController {
         self.phoneView.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(didTapPhone)))
         self.passwordView.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(didTapPassword)))
         self.pictureImageView.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(didTapPicture)))
+        self.deleteAccountView.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(didTapDelete)))
     }
     
     private func setupView() {
@@ -82,6 +84,10 @@ class ProfileViewController: UIViewController {
     
     @objc func didTapPicture() {
         self.openPhotoSheet()
+    }
+    
+    @objc func didTapDelete() {
+        self.navigationController?.pushViewController(DeleteUserVC(), animated: true)
     }
     
     func openPhotoSheet(){

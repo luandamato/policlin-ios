@@ -13,6 +13,7 @@ class AutorizadorDadosDetalheVC: UIViewController {
     @IBOutlet weak var lblMatricula: UILabel!
     @IBOutlet weak var lblOrdem: UILabel!
     @IBOutlet weak var lblNome: UILabel!
+    @IBOutlet weak var lblInterlocutor: UILabel!
     @IBOutlet weak var lblEmail: UILabel!
     @IBOutlet weak var lblProtocolo: UILabel!
     @IBOutlet weak var lblCovid: UILabel!
@@ -33,7 +34,8 @@ class AutorizadorDadosDetalheVC: UIViewController {
         self.title = "Dados da Solicitação"
         lblMatricula.text = autorizador?.matricula
         lblOrdem.text = autorizador?.ordem
-        lblNome.text = autorizador?.interlocutor
+        lblNome.text = autorizador?.nome
+        lblInterlocutor.text = autorizador?.interlocutor
         lblEmail.text = autorizador?.email
         lblTelefone.text = autorizador?.telefone
         lblSemanaGestacional.text = "\(autorizador?.semanaGestacional ?? 0)"

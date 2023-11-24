@@ -437,4 +437,12 @@ class MAPPManager: APIManager {
             error?(err, statusCode)
         }
     }
+    
+    static func deleteUser(success: (() -> Void)?, error: ((String, Int) -> Void)? ){
+        postToAPIService(baseURL: API_URL_APIAPP, service: "/apiExcluirCadastroApp", params: nil, success: { (response) in
+            success?()
+        }) { (err, statusCode) in
+            error?(err, statusCode)
+        }
+    }
 }

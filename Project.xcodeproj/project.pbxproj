@@ -75,6 +75,10 @@
 		EE2E16E7286F922600B3A027 /* HomeCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = EE2E16E3286F922600B3A027 /* HomeCell.xib */; };
 		EE5C289C29BB785100D3F9CE /* AutorizadorRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE5C289B29BB785100D3F9CE /* AutorizadorRequest.swift */; };
 		EE5C289D29BB785100D3F9CE /* AutorizadorRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE5C289B29BB785100D3F9CE /* AutorizadorRequest.swift */; };
+		EE709E2C2ACB3A54009C52CB /* AutorizadorListaBeneficiariosVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE709E2A2ACB3A53009C52CB /* AutorizadorListaBeneficiariosVC.swift */; };
+		EE709E2D2ACB3A54009C52CB /* AutorizadorListaBeneficiariosVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE709E2A2ACB3A53009C52CB /* AutorizadorListaBeneficiariosVC.swift */; };
+		EE709E2E2ACB3A54009C52CB /* AutorizadorListaBeneficiariosVC.xib in Resources */ = {isa = PBXBuildFile; fileRef = EE709E2B2ACB3A54009C52CB /* AutorizadorListaBeneficiariosVC.xib */; };
+		EE709E2F2ACB3A54009C52CB /* AutorizadorListaBeneficiariosVC.xib in Resources */ = {isa = PBXBuildFile; fileRef = EE709E2B2ACB3A54009C52CB /* AutorizadorListaBeneficiariosVC.xib */; };
 		EE7AEB122857B16A00EB7C76 /* barcodeVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE7AEB102857B16A00EB7C76 /* barcodeVC.swift */; };
 		EE7AEB132857B16A00EB7C76 /* barcodeVC.xib in Resources */ = {isa = PBXBuildFile; fileRef = EE7AEB112857B16A00EB7C76 /* barcodeVC.xib */; };
 		EE80A25B28591AFD00CB4BD6 /* boletosCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE80A25928591AFD00CB4BD6 /* boletosCell.swift */; };
@@ -82,6 +86,8 @@
 		EE80A25F2859239800CB4BD6 /* BoletosResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE80A25E2859239800CB4BD6 /* BoletosResponse.swift */; };
 		EE80A262285957FD00CB4BD6 /* boletoDetalheVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE80A260285957FD00CB4BD6 /* boletoDetalheVC.swift */; };
 		EE80A263285957FD00CB4BD6 /* boletoDetalheVC.xib in Resources */ = {isa = PBXBuildFile; fileRef = EE80A261285957FD00CB4BD6 /* boletoDetalheVC.xib */; };
+		EE8336D72A8AA63D008BADB0 /* DeleteUserViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE8336D62A8AA63D008BADB0 /* DeleteUserViewModel.swift */; };
+		EE8336D82A8AA63D008BADB0 /* DeleteUserViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE8336D62A8AA63D008BADB0 /* DeleteUserViewModel.swift */; };
 		EE899C5629D4B78F007C3600 /* CentralAtendimentoVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE899C5429D4B78F007C3600 /* CentralAtendimentoVC.swift */; };
 		EE899C5729D4B78F007C3600 /* CentralAtendimentoVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE899C5429D4B78F007C3600 /* CentralAtendimentoVC.swift */; };
 		EE899C5829D4B78F007C3600 /* CentralAtendimentoVC.xib in Resources */ = {isa = PBXBuildFile; fileRef = EE899C5529D4B78F007C3600 /* CentralAtendimentoVC.xib */; };
@@ -113,6 +119,10 @@
 		EEAD99652A73EE8D00A779C0 /* DependentsCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEAD99622A73EE8D00A779C0 /* DependentsCell.swift */; };
 		EEAD99662A73EE8D00A779C0 /* DependentsCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = EEAD99632A73EE8D00A779C0 /* DependentsCell.xib */; };
 		EEAD99672A73EE8D00A779C0 /* DependentsCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = EEAD99632A73EE8D00A779C0 /* DependentsCell.xib */; };
+		EEAD99722A8562EA00A779C0 /* DeleteUserVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEAD99702A8562EA00A779C0 /* DeleteUserVC.swift */; };
+		EEAD99732A8562EA00A779C0 /* DeleteUserVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEAD99702A8562EA00A779C0 /* DeleteUserVC.swift */; };
+		EEAD99742A8562EA00A779C0 /* DeleteUserVC.xib in Resources */ = {isa = PBXBuildFile; fileRef = EEAD99712A8562EA00A779C0 /* DeleteUserVC.xib */; };
+		EEAD99752A8562EA00A779C0 /* DeleteUserVC.xib in Resources */ = {isa = PBXBuildFile; fileRef = EEAD99712A8562EA00A779C0 /* DeleteUserVC.xib */; };
 		EEB3C3F129C35715001AEC1E /* PerguntaAutorizadorCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEB3C3EF29C35715001AEC1E /* PerguntaAutorizadorCell.swift */; };
 		EEB3C3F229C35716001AEC1E /* PerguntaAutorizadorCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEB3C3EF29C35715001AEC1E /* PerguntaAutorizadorCell.swift */; };
 		EEB3C3F329C35716001AEC1E /* PerguntaAutorizadorCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = EEB3C3F029C35715001AEC1E /* PerguntaAutorizadorCell.xib */; };
@@ -477,6 +487,8 @@
 		EE2E16E2286F922600B3A027 /* HomeCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeCell.swift; sourceTree = "<group>"; };
 		EE2E16E3286F922600B3A027 /* HomeCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = HomeCell.xib; sourceTree = "<group>"; };
 		EE5C289B29BB785100D3F9CE /* AutorizadorRequest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AutorizadorRequest.swift; sourceTree = "<group>"; };
+		EE709E2A2ACB3A53009C52CB /* AutorizadorListaBeneficiariosVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AutorizadorListaBeneficiariosVC.swift; sourceTree = "<group>"; };
+		EE709E2B2ACB3A54009C52CB /* AutorizadorListaBeneficiariosVC.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = AutorizadorListaBeneficiariosVC.xib; sourceTree = "<group>"; };
 		EE7AEB102857B16A00EB7C76 /* barcodeVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = barcodeVC.swift; sourceTree = "<group>"; };
 		EE7AEB112857B16A00EB7C76 /* barcodeVC.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = barcodeVC.xib; sourceTree = "<group>"; };
 		EE80A25928591AFD00CB4BD6 /* boletosCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = boletosCell.swift; sourceTree = "<group>"; };
@@ -484,6 +496,7 @@
 		EE80A25E2859239800CB4BD6 /* BoletosResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BoletosResponse.swift; sourceTree = "<group>"; };
 		EE80A260285957FD00CB4BD6 /* boletoDetalheVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = boletoDetalheVC.swift; sourceTree = "<group>"; };
 		EE80A261285957FD00CB4BD6 /* boletoDetalheVC.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = boletoDetalheVC.xib; sourceTree = "<group>"; };
+		EE8336D62A8AA63D008BADB0 /* DeleteUserViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeleteUserViewModel.swift; sourceTree = "<group>"; };
 		EE899C5429D4B78F007C3600 /* CentralAtendimentoVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CentralAtendimentoVC.swift; sourceTree = "<group>"; };
 		EE899C5529D4B78F007C3600 /* CentralAtendimentoVC.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = CentralAtendimentoVC.xib; sourceTree = "<group>"; };
 		EE899C5A29D4BE9A007C3600 /* CentralResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CentralResponse.swift; sourceTree = "<group>"; };
@@ -504,6 +517,8 @@
 		EEAD995C2A73EE6C00A779C0 /* DepentesTokenVC.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = DepentesTokenVC.xib; sourceTree = "<group>"; };
 		EEAD99622A73EE8D00A779C0 /* DependentsCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DependentsCell.swift; sourceTree = "<group>"; };
 		EEAD99632A73EE8D00A779C0 /* DependentsCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = DependentsCell.xib; sourceTree = "<group>"; };
+		EEAD99702A8562EA00A779C0 /* DeleteUserVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeleteUserVC.swift; sourceTree = "<group>"; };
+		EEAD99712A8562EA00A779C0 /* DeleteUserVC.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = DeleteUserVC.xib; sourceTree = "<group>"; };
 		EEB3C3EF29C35715001AEC1E /* PerguntaAutorizadorCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PerguntaAutorizadorCell.swift; sourceTree = "<group>"; };
 		EEB3C3F029C35715001AEC1E /* PerguntaAutorizadorCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = PerguntaAutorizadorCell.xib; sourceTree = "<group>"; };
 		EEB3C3F529C3662B001AEC1E /* AutorizadorDadosDetalheVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AutorizadorDadosDetalheVC.swift; sourceTree = "<group>"; };
@@ -748,6 +763,7 @@
 		3E6622241FE7EB2600736C9B /* Views */ = {
 			isa = PBXGroup;
 			children = (
+				EEAD996F2A8562CB00A779C0 /* DeleteUser */,
 				EEF273092A6981D700FA620A /* Token */,
 				EE899C5329D4B727007C3600 /* CentralAtendimento */,
 				EE1BF69F29BBDDB000984E07 /* AutorizadorGuias */,
@@ -954,6 +970,8 @@
 				EEB3C3F629C3662B001AEC1E /* AutorizadorDadosDetalheVC.xib */,
 				EEB3C3FB29C36D84001AEC1E /* AutorizadorPerguntaVC.swift */,
 				EEB3C3FC29C36D84001AEC1E /* AutorizadorPerguntaVC.xib */,
+				EE709E2A2ACB3A53009C52CB /* AutorizadorListaBeneficiariosVC.swift */,
+				EE709E2B2ACB3A54009C52CB /* AutorizadorListaBeneficiariosVC.xib */,
 			);
 			path = AutorizadorGuias;
 			sourceTree = "<group>";
@@ -1052,6 +1070,16 @@
 				EEAD99632A73EE8D00A779C0 /* DependentsCell.xib */,
 			);
 			path = Cell;
+			sourceTree = "<group>";
+		};
+		EEAD996F2A8562CB00A779C0 /* DeleteUser */ = {
+			isa = PBXGroup;
+			children = (
+				EEAD99702A8562EA00A779C0 /* DeleteUserVC.swift */,
+				EEAD99712A8562EA00A779C0 /* DeleteUserVC.xib */,
+				EE8336D62A8AA63D008BADB0 /* DeleteUserViewModel.swift */,
+			);
+			path = DeleteUser;
 			sourceTree = "<group>";
 		};
 		EECB62BC2874D355003A0DCD /* Cells */ = {
@@ -1503,6 +1531,7 @@
 				FC16D11221EA7A7D007943DD /* PreferencesViewController.xib in Resources */,
 				FC10A39328D7CEEF00B8AEF0 /* NotificationsViewController.xib in Resources */,
 				FC0B028C21DBAD3A00AFEBB9 /* QualificationCollectionViewCell.xib in Resources */,
+				EE709E2E2ACB3A54009C52CB /* AutorizadorListaBeneficiariosVC.xib in Resources */,
 				EEB3C3F329C35716001AEC1E /* PerguntaAutorizadorCell.xib in Resources */,
 				FCC7296C21E9F23B005A8894 /* ImageDescTableViewCell.xib in Resources */,
 				EEA40409285A7FD600ECEAEF /* filtroValoresCopVC.xib in Resources */,
@@ -1525,6 +1554,7 @@
 				EECB62C02874D387003A0DCD /* pesquisaCopCell.xib in Resources */,
 				EEA403FF285A240E00ECEAEF /* ListaValoresCopVC.xib in Resources */,
 				FC16D12821EAD62D007943DD /* HealthInsuranceViewController.xib in Resources */,
+				EEAD99742A8562EA00A779C0 /* DeleteUserVC.xib in Resources */,
 				FC73F18221DEABF600803B84 /* SideMenuViewController.xib in Resources */,
 				FC0F895621EC004800045ACD /* MedicalGuidePhotoTableViewCell.xib in Resources */,
 				FC08259121D8F6EF0026C063 /* CreateAccountViewController.xib in Resources */,
@@ -1576,6 +1606,7 @@
 				FC0CB7E8284CD08000B4DAEF /* ImageCollectionViewCell.xib in Resources */,
 				FC10A39B28D7DC0000B8AEF0 /* NotificationsViewController.xib in Resources */,
 				FC0CB7E9284CD08000B4DAEF /* PreferencesViewController.xib in Resources */,
+				EE709E2F2ACB3A54009C52CB /* AutorizadorListaBeneficiariosVC.xib in Resources */,
 				EEB3C3F429C35716001AEC1E /* PerguntaAutorizadorCell.xib in Resources */,
 				FC32983628AE49C1002FED98 /* viewPesquisaCop.xib in Resources */,
 				FC0CB7EA284CD08000B4DAEF /* QualificationCollectionViewCell.xib in Resources */,
@@ -1598,6 +1629,7 @@
 				FC0CB7F3284CD08000B4DAEF /* InformationTableViewCell.xib in Resources */,
 				FC0CB7F4284CD08000B4DAEF /* HealthInsuranceViewController.xib in Resources */,
 				EE2E16E7286F922600B3A027 /* HomeCell.xib in Resources */,
+				EEAD99752A8562EA00A779C0 /* DeleteUserVC.xib in Resources */,
 				FC0CB7F5284CD08000B4DAEF /* SideMenuViewController.xib in Resources */,
 				FC0CB7F6284CD08000B4DAEF /* MedicalGuidePhotoTableViewCell.xib in Resources */,
 				FC0CB7F7284CD08000B4DAEF /* CreateAccountViewController.xib in Resources */,
@@ -1941,6 +1973,7 @@
 				FC17C88721E7F2D90026A401 /* StringListModalViewModel.swift in Sources */,
 				FC224CDE21E2935C00A7C8AD /* MedicalGuideRequest.swift in Sources */,
 				FC16D12721EAD62D007943DD /* HealthInsuranceViewModel.swift in Sources */,
+				EE709E2C2ACB3A54009C52CB /* AutorizadorListaBeneficiariosVC.swift in Sources */,
 				3E8BB33E2012507B00E05464 /* HomeViewController.swift in Sources */,
 				FC0B029121DBB2C500AFEBB9 /* AppStructs.swift in Sources */,
 				FC0B027621DA896E00AFEBB9 /* CreateAccountRequest.swift in Sources */,
@@ -1952,6 +1985,7 @@
 				EE1BF6A329BBDEC200984E07 /* AutorizadorBeneficiarioVC.swift in Sources */,
 				3E8BB3402012507B00E05464 /* APIManager.swift in Sources */,
 				FC16D11B21EAC73F007943DD /* OwnNetworkResponse.swift in Sources */,
+				EEAD99722A8562EA00A779C0 /* DeleteUserVC.swift in Sources */,
 				FC16D12621EAD62D007943DD /* HealthInsuranceViewController.swift in Sources */,
 				FC08259E21D97D3A0026C063 /* GeneralMethods.swift in Sources */,
 				3E7A74DC2012858100864040 /* ExtensionLabel.swift in Sources */,
@@ -1988,6 +2022,7 @@
 				3E8BB34A2012507B00E05464 /* ExtensionImageView.swift in Sources */,
 				3E8BB34C2012507B00E05464 /* ExtensionString.swift in Sources */,
 				FC1675B221ED2EDF00D0E085 /* PoliclinUnitsViewModel.swift in Sources */,
+				EE8336D72A8AA63D008BADB0 /* DeleteUserViewModel.swift in Sources */,
 				3E8BB34D2012507B00E05464 /* UserResponse.swift in Sources */,
 				FC3CEB8D28454CD000EDAA4D /* InformationPhoneTableViewCell.swift in Sources */,
 				EE80A25F2859239800CB4BD6 /* BoletosResponse.swift in Sources */,
@@ -2085,6 +2120,7 @@
 				FC0CB7A9284CD08000B4DAEF /* AppStructs.swift in Sources */,
 				FC0CB7AA284CD08000B4DAEF /* CreateAccountRequest.swift in Sources */,
 				FC32982B28AE48C2002FED98 /* BoletosResponse.swift in Sources */,
+				EE709E2D2ACB3A54009C52CB /* AutorizadorListaBeneficiariosVC.swift in Sources */,
 				FC0CB7AB284CD08000B4DAEF /* InformationsViewController.swift in Sources */,
 				FC0CB7AC284CD08000B4DAEF /* DatePickerModalViewController.swift in Sources */,
 				FC10A39928D7D43100B8AEF0 /* NotificationResponse.swift in Sources */,
@@ -2096,6 +2132,7 @@
 				EE1BF6A429BBDEC200984E07 /* AutorizadorBeneficiarioVC.swift in Sources */,
 				FC32983328AE49B5002FED98 /* pesquisaCopCell.swift in Sources */,
 				FC0CB7B0284CD08000B4DAEF /* HealthInsuranceViewController.swift in Sources */,
+				EEAD99732A8562EA00A779C0 /* DeleteUserVC.swift in Sources */,
 				FC32983E28AE49E4002FED98 /* valorCopCell.swift in Sources */,
 				FC0CB7B1284CD08000B4DAEF /* GeneralMethods.swift in Sources */,
 				FC32983528AE49BD002FED98 /* viewPesquisaCop.swift in Sources */,
@@ -2132,6 +2169,7 @@
 				FC32982D28AE4994002FED98 /* barcodeVC.swift in Sources */,
 				FC0CB7CA284CD08000B4DAEF /* PoliclinUnitsViewModel.swift in Sources */,
 				FC0CB7CB284CD08000B4DAEF /* UserResponse.swift in Sources */,
+				EE8336D82A8AA63D008BADB0 /* DeleteUserViewModel.swift in Sources */,
 				FC0CB7CC284CD08000B4DAEF /* InformationPhoneTableViewCell.swift in Sources */,
 				FC0CB7CD284CD08000B4DAEF /* MedicalGuideDetailViewModel.swift in Sources */,
 				FC0CB7CE284CD08000B4DAEF /* CheckSessionRequest.swift in Sources */,
@@ -2292,7 +2330,7 @@
 				CODE_SIGN_ENTITLEMENTS = Policlin.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 7;
+				CURRENT_PROJECT_VERSION = 9;
 				DEVELOPMENT_TEAM = 77P7ZBRH25;
 				GCC_PREPROCESSOR_DEFINITIONS = (
 					"$(inherited)",
@@ -2325,7 +2363,7 @@
 				CODE_SIGN_ENTITLEMENTS = Policlin.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 7;
+				CURRENT_PROJECT_VERSION = 9;
 				DEVELOPMENT_TEAM = 77P7ZBRH25;
 				GCC_PREPROCESSOR_DEFINITIONS = (
 					"$(inherited)",
@@ -2363,7 +2401,7 @@
 				INFOPLIST_FILE = "App/InfoPlists/Policlin-DEV-Info.plist";
 				IPHONEOS_DEPLOYMENT_TARGET = 10.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
-				MARKETING_VERSION = 1.0.16;
+				MARKETING_VERSION = 1.0.20;
 				OTHER_SWIFT_FLAGS = "$(inherited) -D COCOAPODS";
 				PRODUCT_BUNDLE_IDENTIFIER = br.com.policlinsaude.dev;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -2387,7 +2425,7 @@
 				INFOPLIST_FILE = "App/InfoPlists/Policlin-DEV-Info.plist";
 				IPHONEOS_DEPLOYMENT_TARGET = 10.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
-				MARKETING_VERSION = 1.0.16;
+				MARKETING_VERSION = 1.0.20;
 				OTHER_SWIFT_FLAGS = "$(inherited) -D COCOAPODS";
 				PRODUCT_BUNDLE_IDENTIFIER = br.com.policlinsaude.dev;
 				PRODUCT_NAME = "$(TARGET_NAME)";

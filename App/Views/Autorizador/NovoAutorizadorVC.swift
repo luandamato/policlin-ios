@@ -16,8 +16,6 @@ protocol BeneficiarioDelegate{
 }
 
 class NovoAutorizadorVC: UIViewController {
-
-    
     @IBOutlet weak var lblPrazo: UILabel!
     @IBOutlet weak var lblNome: UILabel!
     @IBOutlet weak var viewAviso: UIView!
@@ -39,6 +37,7 @@ class NovoAutorizadorVC: UIViewController {
     
     private var listaSimNao: [CombosResponse] = []
     private var listaCidade: [CombosResponse] = []
+    private var gotoListDepedents = false
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -48,19 +47,51 @@ class NovoAutorizadorVC: UIViewController {
         self.initVm()
         self.setupView()
         self.setupCombos()
-        
-
-        
     }
     
     func initVm(){
         self.showLoader()
         self.vm.fetchUser(success: {
             self.hideLoader()
+            self.verifyBeneficiary()
         }) { (msg) in
             self.hideLoader()
             self.showErrorAlert(message: msg)
         }
+    }
+    
+    func verifyBeneficiary(){
+        if (UserDefaults.standard.bool(forKey: KEY_LISTA_USUARIOS)){
+            self.showLoader()
+            self.vm.getDependents(success: { (lista) in
+                self.hideLoader()
+                if (lista.count <= 1){
+                    self.navigateToConfirmBeneficiary()
+                }
+                else{
+                    self.gotoListDepedents = true
+                    let vc = AutorizadorListaBeneficiariosVC()
+                    vc.vm = self.vm
+                    vc.delegate = self
+                    vc.itens = self.vm.dependets
+                    self.navigationController?.pushViewController(vc, animated: true)
+                }
+            }, error: {(msg) in
+                self.hideLoader()
+                self.showErrorAlert(message: msg)
+            })
+        } else{
+            vm.setDefaultUser()
+            navigateToConfirmBeneficiary()
+        }
+    }
+    
+    func navigateToConfirmBeneficiary(){
+        self.gotoListDepedents = false
+        let vc = AutorizadorBeneficiarioVC()
+        vc.vm = self.vm
+        vc.delegate = self
+        self.navigationController?.pushViewController(vc, animated: true)
     }
     
     func setupCombos(){
@@ -119,10 +150,7 @@ class NovoAutorizadorVC: UIViewController {
     }
 
     @IBAction func gotoDadosBeneficiario(_ sender: Any) {
-        let vc = AutorizadorBeneficiarioVC()
-        vc.vm = self.vm
-        vc.delegate = self
-        self.navigationController?.pushViewController(vc, animated: true)
+        verifyBeneficiary()
     }
     
     @IBAction func openCovid(_ sender: Any) {
@@ -358,9 +386,12 @@ extension NovoAutorizadorVC: UICollectionViewDataSource, UICollectionViewDelegat
 
 extension NovoAutorizadorVC: BeneficiarioDelegate{
     func comeBack(texto: String) {
+        if (gotoListDepedents){
+            navigateToConfirmBeneficiary()
+            return
+        }
         self.verifyButton()
         self.lblNome.text = texto
         self.lblNome.isHidden = false
     }
-    
 }

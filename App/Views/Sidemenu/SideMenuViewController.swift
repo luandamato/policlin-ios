@@ -16,6 +16,7 @@ class SideMenuViewController: LGSideMenuController {
     @IBOutlet weak var userNameLabel: UILabel!
     @IBOutlet weak var userPlanLabel: UILabel!
     
+    @IBOutlet weak var deleteView: UIView!
     @IBOutlet weak var homeView: UIView!
     @IBOutlet weak var profileView: UIView!
     @IBOutlet weak var preferencesView: UIView!
@@ -23,6 +24,7 @@ class SideMenuViewController: LGSideMenuController {
     @IBOutlet weak var unitsView: UIView!
     @IBOutlet weak var linksView: UIView!
     @IBOutlet weak var cibView: UIView!
+    @IBOutlet weak var logoffView: UIView!
     
     private let viewModel = SideMenuViewModel()
     
@@ -51,11 +53,13 @@ class SideMenuViewController: LGSideMenuController {
     func setupTaps() {
         self.homeView.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(didTapHome)))
         self.profileView.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(didTapProfile)))
+        self.deleteView.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(didTapDelete)))
         self.preferencesView.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(didTapPreferences)))
         self.informationsView.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(didTapInformations)))
         self.unitsView.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(didTapUnits)))
         self.linksView.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(didTapLinks)))
         self.cibView.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(didTapCIB)))
+        self.logoffView.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(didTapLogoff)))
     }
     
     // MARK: - Actions
@@ -72,6 +76,14 @@ class SideMenuViewController: LGSideMenuController {
             self.hideLeftView()
             let nav = ((UIApplication.shared.windows.first?.rootViewController as? LGSideMenuController)?.rootViewController as? UINavigationController)
             nav?.pushViewController(ProfileViewController(), animated: true)
+        }
+    }
+    
+    @objc func didTapDelete() {
+        self.verifyUserLoggedAlert {
+            self.hideLeftView()
+            let nav = ((UIApplication.shared.windows.first?.rootViewController as? LGSideMenuController)?.rootViewController as? UINavigationController)
+            nav?.pushViewController(DeleteUserVC(), animated: true)
         }
     }
     
@@ -109,6 +121,14 @@ class SideMenuViewController: LGSideMenuController {
     
     private func hideLeftView() {
         (UIApplication.shared.windows.first?.rootViewController as? LGSideMenuController)?.hideLeftView()
+    }
+    
+    @objc func didTapLogoff() {
+        self.showAlert(title: "Efetuar Logoff", message: "Deseja realmente sair do aplicativo?", okBlock: {
+            self.viewModel.logoff()
+        }) {
+            
+        }
     }
 
 }

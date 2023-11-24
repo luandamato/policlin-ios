@@ -17,14 +17,13 @@ class AutorizadorViewModel{
     var sucesso = 0
     var falha = 0
     private var user: ProfileResponse?
+    var dependets: [BeneficiarioTokenResponse] = []
+    var userSelected = BeneficiarioTokenResponse()
     
 //MARK: User - novo autorizador
     func fetchUser(success: @escaping()->(), error: @escaping(String)->()) {
         MAPPManager.getUser(success: { (response) in
             self.user = response
-//            self.req.interlocutor = self.getName()
-//            self.req.telefone = self.getPhone()
-//            self.req.email = self.getMail()
             success()
         }) { (msg, status) in
             error(msg)
@@ -48,16 +47,45 @@ class AutorizadorViewModel{
     }
     
     func getMatricula() -> String? {
-        return "\(user?.matricula?.paddingToLeft(upTo: 10, using: "0") ?? "")"
+        return "\(userSelected.matricula?.paddingToLeft(upTo: 10, using: "0") ?? "")"
     }
     
     func getOrdem() -> String? {
-        return "\(user?.ordem?.paddingToLeft(upTo: 2, using: "0") ?? "")"
+        return "\(userSelected.ordem?.paddingToLeft(upTo: 2, using: "0") ?? "")"
     }
     
+    func getBeneficiaryName() -> String {
+        return userSelected.Nome_Beneficiario ?? ""
+    }
     
     func getMatriculaOrdem() -> String? {
         return "\(user?.matricula?.paddingToLeft(upTo: 10, using: "0") ?? "")-\(user?.ordem?.paddingToLeft(upTo: 2, using: "0") ?? "")"
+    }
+    
+    func getDependents(success: @escaping ([BeneficiarioTokenResponse])->(), error: @escaping (String)->()) {
+        MAPPManager.getBeneficiariosToken(success: { (response) in
+            self.dependets = response.listaBeneficiario ?? []
+            success(self.dependets)
+        }) { (msg, status) in
+            error(msg)
+        }
+    }
+    
+    func setDefaultUser(){
+        let u = BeneficiarioTokenResponse()
+        u.Nome_Beneficiario = user?.nome
+        u.matricula = user?.matricula
+        u.ordem = user?.ordem
+        userSelected = u
+    }
+    
+    func setUserSelected(user: BeneficiarioTokenResponse){
+        self.userSelected = user
+    }
+    
+    func getUserSelected() -> String{
+        let matricula = "\(userSelected.matricula?.paddingToLeft(upTo: 10, using: "0") ?? "")-\(userSelected.ordem?.paddingToLeft(upTo: 2, using: "0") ?? "")"
+        return "\(userSelected.Nome_Beneficiario ?? "") \(matricula)"
     }
     
 

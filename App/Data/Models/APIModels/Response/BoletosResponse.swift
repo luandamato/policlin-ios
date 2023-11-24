@@ -30,6 +30,7 @@ class acessoBotoes: CataoModel {
     var central: String?
     var gerarToken: String?
     var autorizador: String?
+    var selecaoBeneficiarioAutorizador: String?
     var copartFM: String?
     var codAcao: Int?
     var msgInterna, msgExterna: String?
