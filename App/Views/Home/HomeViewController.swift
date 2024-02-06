@@ -44,19 +44,6 @@ class HomeViewController: UIViewController {
         setup()
         let alturaTela = UIScreen.main.bounds.height
         self.alturaLista.constant = alturaTela - 355
-        if(APIManager.isConnectedToInternet) {
-            downloadData()
-            self.verifyUserLogged {
-                self.verificaBoleto()
-            }
-        }
-        else{
-            viewCarrossel.isHidden = true
-            alturaLista.constant = 190
-            self.showAlert(title: "Aviso", message: "Você não está conectado à internet.", okBlock: nil, cancelBlock: nil)
-            self.imgs = [CellHome(id: 4, img: "health_insurance")]
-            self.collection.reloadData()
-        }
         
     }
     
@@ -118,12 +105,20 @@ class HomeViewController: UIViewController {
         (UIApplication.shared.windows.first?.rootViewController as?
          LGSideMenuController)?.delegate = self
         
-//        if(APIManager.isConnectedToInternet) {
-//            downloadData()
-//            self.verifyUserLogged {
-//                self.verificaBoleto()
-//            }
-//        }
+        if(APIManager.isConnectedToInternet) {
+            downloadData()
+            self.verifyUserLogged {
+                self.checkUserLogged()
+                self.verificaBoleto()
+            }
+        }
+        else{
+            viewCarrossel.isHidden = true
+            alturaLista.constant = 190
+            self.showAlert(title: "Aviso", message: "Você não está conectado à internet.", okBlock: nil, cancelBlock: nil)
+            self.imgs = [CellHome(id: 4, img: "health_insurance")]
+            self.collection.reloadData()
+        }
     }
     
     override func viewWillDisappear(_ animated: Bool) {
@@ -439,18 +434,17 @@ extension HomeViewController: UICollectionViewDataSource, UICollectionViewDelega
 
 extension HomeViewController: LGSideMenuDelegate {
     func didTransformRootView(sideMenuController: LGSideMenuController, percentage: CGFloat) {
-        
+        checkUserLogged()
     }
     
     func didTransformLeftView(sideMenuController: LGSideMenuController, percentage: CGFloat) {
-        
     }
     
     func didTransformRightView(sideMenuController: LGSideMenuController, percentage: CGFloat) {
-        
     }
     
     func didHideLeftView(_ leftView: UIView, sideMenuController: LGSideMenuController) {
+        print("Controle: didHideLeftView")
         checkUserLogged()
     }
 }

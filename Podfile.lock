@@ -205,7 +205,7 @@ PODS:
 
 DEPENDENCIES:
   - ActionSheetPicker-3.0 (~> 2.3.0)
-  - Alamofire (~> 4.5)
+  - Alamofire
   - Crashlytics
   - EVReflection/MoyaRxSwift
   - Fabric
@@ -290,6 +290,6 @@ SPEC CHECKSUMS:
   TLCustomMask: 32bcd873851167c2d2a3726b048766b737873710
   VMaskTextField: e77fe33633f999c5c38e70bed0afece0625624a4
 
-PODFILE CHECKSUM: dd7056e0aed45f8d12de266a7edb6ae71102ecea
+PODFILE CHECKSUM: 693826ae846a65f3130bd0b6931865428b057084
 
 COCOAPODS: 1.12.0

@@ -15,7 +15,7 @@ def myPods
     pod 'Crashlytics'
     pod 'NVActivityIndicatorView'
     pod 'VMaskTextField'
-    pod 'Alamofire', '~> 4.5'
+    pod 'Alamofire'
     pod 'EVReflection/MoyaRxSwift'
     pod 'SDWebImage', '~> 4.0'
     pod 'VMaskTextField'

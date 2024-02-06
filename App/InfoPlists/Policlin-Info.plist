@@ -67,13 +67,13 @@
 		</dict>
 	</dict>
 	<key>NSCameraUsageDescription</key>
-	<string>Precisamos acessar a sua câmera para você tirar a sua foto</string>
+	<string>Precisamos acessar a sua câmera para você tirar a sua foto e anexar no Autorizador de Guias</string>
 	<key>NSDocumentsFolderUsageDescription</key>
-	<string>Precisamos acessar seus documentos para você anexar</string>
+	<string>Precisamos acessar seus documentos para você anexar no Autorizador de Guias</string>
 	<key>NSDownloadsFolderUsageDescription</key>
-	<string>Precisamos acessar seus documentos para você anexar</string>
+	<string>Precisamos acessar seus documentos para você anexar no Autorizador de Guias</string>
 	<key>NSFileProviderDomainUsageDescription</key>
-	<string>Precisamos acessar seus documentos para você anexar</string>
+	<string>Precisamos acessar seus documentos para você anexar no Autorizador de Guias</string>
 	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
 	<string>Precisamos da sua localização para obter os médicos mais próximos à você</string>
 	<key>NSLocationAlwaysUsageDescription</key>
@@ -81,7 +81,7 @@
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>Precisamos da sua localização para obter os médicos mais próximos à você</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>Precisamos acessar a sua galeria para você escolher a sua foto</string>
+	<string>Precisamos acessar a sua galeria para você escolher a sua foto  e anexar no Autorizador de Guias</string>
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>remote-notification</string>
