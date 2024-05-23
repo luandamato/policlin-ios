@@ -110,8 +110,8 @@ class AppDelegate: UIResponder, UIApplicationDelegate, UNUserNotificationCenterD
     // MARK: - RootWindow
     func setupRootWindow(){
         self.window = UIWindow(frame: UIScreen.main.bounds);
-        
-        if UserDefaults.standard.string(forKey: KEY_USER_TOKEN) != nil {
+        let token = UserDefaults.standard.string(forKey: KEY_USER_TOKEN)
+        if token != nil && !((token ?? "").isEmpty) {
             self.window?.rootViewController = getHomeViewController()
         } else {
             let loginVC = LoginViewController()

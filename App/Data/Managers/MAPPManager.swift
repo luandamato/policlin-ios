@@ -12,6 +12,7 @@ class MAPPManager: APIManager {
     
     static func signIn(request: LoginRequest, success: ((UserResponse) -> Void)?, error: ((String, Int) -> Void)? ){
         postToAPIService(service: POST_LOGIN, params: (request.toDictionary() as? [String : Any]), success: { (response) in
+            
             let user = UserResponse(json: response)
             UserDefaults.standard.set(user.token, forKey: KEY_USER_TOKEN)
             UserDefaults.standard.set(user.inf?.descricaoPlano, forKey: KEY_USER_PLAN_DESC)

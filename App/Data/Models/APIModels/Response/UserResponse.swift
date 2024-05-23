@@ -12,7 +12,7 @@ import EVReflection
 class UserResponse: CataoModel {
 //    var token: String?
     var inf: Inf?
-    var codAcao: Int?
+    var codAcao: String?
     var msgInterna, msgExterna: String?
     
 }

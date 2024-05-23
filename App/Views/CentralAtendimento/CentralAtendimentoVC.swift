@@ -19,7 +19,7 @@ class CentralAtendimentoVC: UIViewController {
     var dados: CentralResponse?
     override func viewDidLoad() {
         super.viewDidLoad()
-        self.title = "Central de Agendamento"
+        self.title = "Central de Atendimento"
         self.getDados()
     }
     

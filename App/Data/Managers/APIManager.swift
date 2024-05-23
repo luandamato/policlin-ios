@@ -10,14 +10,14 @@ import Foundation
 import Alamofire
 
 class APIManager {
-    
     static let ERROR_UNKNOW = "Erro desconhecido"
+    private static var modalOpenned = false
     
     class var isConnectedToInternet:Bool {
         return NetworkReachabilityManager()!.isReachable
     }
     
-    private static var headers: HTTPHeaders? {
+    private static var headers: HTTPHeaders {
         var dic: [String: String] = [:]
        
         if let token = UserDefaults.standard.string(forKey: KEY_USER_TOKEN) {
@@ -26,6 +26,7 @@ class APIManager {
         
         dic["versao"] = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String
         dic["plataforma"] = "I"
+        dic["verOS"] = UIDevice.current.systemVersion
         return dic
     }
  
@@ -40,7 +41,8 @@ class APIManager {
                 parameters["token"] = token
             }
             print("\n\n\n\nPOST \((baseURL == nil) ? API_URL_MAPP + service : baseURL! + service)")
-            print(parameters as Any)
+            print("HEADERS \n \(headers as Any)")
+            print("BODY \n \(parameters as Any)")
             
 //            let configuration = URLSessionConfiguration.default
 //            configuration.requestCachePolicy = .reloadIgnoringLocalAndRemoteCacheData // or whatever you want
@@ -237,12 +239,12 @@ class APIManager {
     static func responseBlock(response: DataResponse<String>, success: ((String) -> Void)? , error: ((String, Int) -> Void)?) {
         switch response.result {
         case .success (let data):
-//            print(data)
-            print(response.response?.statusCode)
+            print(data)
+//            print(response.response?.statusCode)
             if let statusCode = response.response?.statusCode, (statusCode < 200 || statusCode >= 300) {
                 if let errorBlock = error {
                     let errorJson = ErrorResponse(json: data)
-                    if errorJson.codAcao == "450" { // atualizar app
+                    if errorJson.codAcao == "450" || errorJson.codAcao == "455" { // atualizar app
                         openUpdateAppModal(message: errorJson.msgExterna)
                     } else {
                         if let resp = response.response {
@@ -271,8 +273,9 @@ class APIManager {
             }
             else if let successBlock = success {
                 let errorJson = ErrorResponse(json: data)
-                if errorJson.codAcao == "450" { // atualizar app
+                if errorJson.codAcao == "450" || errorJson.codAcao == "455" { // atualizar app
                     openUpdateAppModal(message: errorJson.msgExterna)
+                    successBlock(data)
                 } else if errorJson.msgExterna != nil && errorJson.msgExterna != "" {
                     error?(errorJson.msgExterna!, 400)
                 } else {
@@ -299,7 +302,9 @@ class APIManager {
         }
     }
     
-    private static func openUpdateAppModal(message: String?) {
+    static func openUpdateAppModal(message: String?) {
+        if self.modalOpenned { return }
+        
         guard let controller = UIApplication.topViewController() else { return }
         
         let msg: String
@@ -316,6 +321,7 @@ class APIManager {
         )
         
         let ok = UIAlertAction(title: "Ok", style: .default) { (action) in
+            self.modalOpenned = false
             if let url = URL(string: "itms-apps://apple.com/app/id1450431580") {
                 UIApplication.shared.open(url)
             }
@@ -325,6 +331,7 @@ class APIManager {
         
         controller.hideLoader()
         controller.present(alert, animated: true, completion: nil)
+        self.modalOpenned = true
     }
     
 }

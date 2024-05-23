@@ -11,12 +11,13 @@ import LGSideMenuController
 
 class HomeViewController: UIViewController {
     
+    var forceUpdate = false
     @IBOutlet weak var collection: UICollectionView!
     let BANNER_CELL_IDENTIFIER = "BannerCollectionViewCell"
     
     @IBOutlet weak var viewCarrossel: UIView!
     @IBOutlet weak var alturaLista: NSLayoutConstraint!
-    var imgs = [CellHome(id: 10, img: "central_agendamento"),
+    var imgs = [CellHome(id: 10, img: "Central_de_atendimento"),
                 CellHome(id: 1, img: "medical_guide"),
                 CellHome(id: 4, img: "health_insurance"),
                 CellHome(id: 5, img: "home_boleto"),
@@ -196,7 +197,8 @@ class HomeViewController: UIViewController {
     
     func checkUserLogged() {
         guard viewModel.isUserLogged else { return }
-        viewModel.checkUserLogged { (isLogged, message) in
+        viewModel.checkUserLogged { (isLogged, message, update) in
+            self.forceUpdate = update
             if isLogged { return }
             self.showLogoffUserModal(message: message)
         } errorBlock: { errorMsg in
@@ -381,9 +383,19 @@ extension HomeViewController: UICollectionViewDataSource, UICollectionViewDelega
     }
 
     func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
-        
         if collectionView == self.collection{
             let id = self.imgs[indexPath.row].id
+            
+            if self.forceUpdate{
+                if id == 4{
+                    self.didTapHealthInsurance()
+                }
+                else{
+                    APIManager.openUpdateAppModal(message: nil)
+                }
+                return
+            }
+            
             switch id{
             case 1:
                 self.didTapMedicalGuide()
