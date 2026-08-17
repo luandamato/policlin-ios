@@ -29,7 +29,7 @@ class LoginViewModel {
         req.senha = password
         
         MAPPManager.signIn(request: req, success: { (response) in
-            if response.codAcao == "455" && response.inf == nil{
+            if response.codAcao == "455" || response.inf == nil{
                 error("Credenciais incorretas")
                 return
             }

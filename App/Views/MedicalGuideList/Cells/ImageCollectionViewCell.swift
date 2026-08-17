@@ -8,8 +8,9 @@
 
 import UIKit
 
-class ImageCollectionViewCell: UICollectionViewCell {
+class ImageCollectionViewCell: UICollectionViewCell, UIScrollViewDelegate {
 
+    @IBOutlet weak var scrollZoom: UIScrollView!
     @IBOutlet weak var pictureImageView: UIImageView!
     
     override func awakeFromNib() {
@@ -17,7 +18,7 @@ class ImageCollectionViewCell: UICollectionViewCell {
     }
     
     func setup(img: String?, rotate: Bool = false) {
-        
+        scrollZoom.delegate = self
         
         if (rotate) {
 //            guard let str = img else { return }
@@ -29,6 +30,10 @@ class ImageCollectionViewCell: UICollectionViewCell {
             self.pictureImageView.setBlobImage(string: img)
         }
     }
+    
+    func viewForZooming(in scrollView: UIScrollView) -> UIView? {
+        return pictureImageView
+      }
 
 }
 

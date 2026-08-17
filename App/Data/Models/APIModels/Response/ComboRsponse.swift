@@ -65,6 +65,8 @@ class itensExtratoCopart: CataoModel{
 
 class ListaExtratoCopart: CataoModel {
     var extratoCopart: [ExtratoCopartResponse]?
+    var valorTotalDep: String?
+    var valorGeral: String?
     var valorTotal: String?
     var codAcao: Int?
     var msgInterna, msgExterna: String?

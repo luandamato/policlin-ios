@@ -18,14 +18,20 @@ class filtroValoresCopVC: UIViewController, UITableViewDelegate, UITableViewData
     @IBOutlet weak var viewVazio: UIView!
     @IBOutlet weak var tableView: UITableView!
     @IBOutlet weak var btnFiltrar: CataoUIButton!
-    @IBOutlet weak var lblValor: UILabel!
-    @IBOutlet weak var viewValor: UIView!
     @IBOutlet weak var viewBloquearAno: UIView!
     @IBOutlet weak var viewBloquearMes: UIView!
+    @IBOutlet weak var lblMatricula: UILabel!
+    
+    @IBOutlet weak var lblValorMatricula: UILabel!
+    @IBOutlet weak var lblValorDeps: UILabel!
+    @IBOutlet weak var lblValor: UILabel!
+    @IBOutlet weak var viewValor: UIView!
     
     var lista1: [ExtratoCopartResponse]?
     var pesquisar = true
     var valorTotal = ""
+    var valorGeral = ""
+    var valorDeps = ""
     
     var ano = 0
     var mes = 0
@@ -137,6 +143,8 @@ class filtroValoresCopVC: UIViewController, UITableViewDelegate, UITableViewData
             self.lista1 = network.extratoCopart
             self.tableView.reloadData()
             self.hideLoader()
+            self.valorGeral = network.valorGeral ?? "00,00"
+            self.valorDeps = network.valorTotalDep ?? "00,00"
             self.valorTotal = network.valorTotal ?? "00,00"
             self.pesquisar = false
             self.exibirLista()
@@ -156,7 +164,11 @@ class filtroValoresCopVC: UIViewController, UITableViewDelegate, UITableViewData
             self.viewBloquearMes.isHidden = false
             self.tableView.isHidden = false
             self.viewValor.isHidden = false
-            self.lblValor.text = "R$ \(self.valorTotal)"
+            self.lblValor.text = "R$ \(self.valorGeral)"
+            self.lblValorMatricula.text = "R$ \(self.valorTotal)"
+            self.lblValorDeps.text = "R$ \(self.valorDeps)"
+            let matricula = UserDefaults.standard.string(forKey: KEY_USER_MATRICULA) ?? ""
+            self.lblMatricula.text = "Valor Total da Matrícula : \(matricula)"
             self.btnFiltrar.setTitle("Limpar", for: .normal)
         }
         else{

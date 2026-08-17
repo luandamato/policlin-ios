@@ -25,10 +25,10 @@ class HomeViewModel {
         }
     }
     
-    func checkUserLogged(completion: @escaping (Bool, String?, Bool) -> (), errorBlock: @escaping (String)->()) {
+    func checkUserLogged(completion: @escaping (Bool, String?, Bool, Bool) -> (), errorBlock: @escaping (String)->()) {
         guard let matricula = UserDefaults.standard.string(forKey: KEY_USER_MATRICULA),
               let ordem = UserDefaults.standard.string(forKey: KEY_USER_ORDEM) else {
-            completion(false, "Você precisa fazer login.", false)
+            completion(false, "Você precisa fazer login.", false, false)
             return
         }
         let request = CheckSessionRequest()
@@ -37,12 +37,12 @@ class HomeViewModel {
         
         MAPPManager.checkUserLogged(request: request) { response in
             if response.codAcao == "5" {
-                completion(false, response.msgExterna, false)
+                completion(false, response.msgExterna, false, false)
             } else {
-                completion(true, nil, response.codAcao == "455")
+                completion(true, nil, response.codAcao == "455", response.codAcao == "450")
             }
         } error: { (message, _) in
-            completion(false, message, false)
+            completion(false, message, false, false)
         }
     }
     

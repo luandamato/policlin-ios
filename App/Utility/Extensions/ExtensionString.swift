@@ -6,6 +6,7 @@
 //  Copyright © 2017 Catao. All rights reserved.
 //
 
+import Foundation
 import UIKit
 
 protocol Localizable {
@@ -352,7 +353,7 @@ extension String {
             } else if (maxAge != nil) {
                 return yearsOld <= maxAge!
             } else {
-                return Date().days(from: birthday) > 0
+                return true
             }
         }
         

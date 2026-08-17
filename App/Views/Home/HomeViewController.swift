@@ -12,6 +12,7 @@ import LGSideMenuController
 class HomeViewController: UIViewController {
     
     var forceUpdate = false
+    var optionalUpdate = false
     @IBOutlet weak var collection: UICollectionView!
     let BANNER_CELL_IDENTIFIER = "BannerCollectionViewCell"
     
@@ -197,8 +198,9 @@ class HomeViewController: UIViewController {
     
     func checkUserLogged() {
         guard viewModel.isUserLogged else { return }
-        viewModel.checkUserLogged { (isLogged, message, update) in
+        viewModel.checkUserLogged { (isLogged, message, update, optional) in
             self.forceUpdate = update
+            self.optionalUpdate = optional
             if isLogged { return }
             self.showLogoffUserModal(message: message)
         } errorBlock: { errorMsg in
@@ -446,18 +448,26 @@ extension HomeViewController: UICollectionViewDataSource, UICollectionViewDelega
 
 extension HomeViewController: LGSideMenuDelegate {
     func didTransformRootView(sideMenuController: LGSideMenuController, percentage: CGFloat) {
-        checkUserLogged()
+        //protocol
     }
     
     func didTransformLeftView(sideMenuController: LGSideMenuController, percentage: CGFloat) {
+        //protocol
     }
     
     func didTransformRightView(sideMenuController: LGSideMenuController, percentage: CGFloat) {
+        //protocol
     }
     
-    func didHideLeftView(_ leftView: UIView, sideMenuController: LGSideMenuController) {
-        print("Controle: didHideLeftView")
-        checkUserLogged()
+    func willShowLeftView(sideMenuController: LGSideMenuController) {
+        if self.optionalUpdate{
+                APIManager.openUpdateAppModal(message: nil)
+        }
     }
+//    func willHideLeftView(sideMenuController: LGSideMenuController) {
+//        if self.optionalUpdate{
+//                APIManager.openUpdateAppModal(message: nil)
+//        }
+//    }
 }
 

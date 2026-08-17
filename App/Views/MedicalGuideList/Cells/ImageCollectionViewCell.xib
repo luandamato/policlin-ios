@@ -1,11 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="14460.31" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
-    <device id="retina4_7" orientation="portrait">
-        <adaptation id="fullscreen"/>
-    </device>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="32700.99.1234" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina4_7" orientation="portrait" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="14460.20"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="22685"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
@@ -19,21 +17,35 @@
                 <rect key="frame" x="0.0" y="0.0" width="208" height="164"/>
                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                 <subviews>
-                    <imageView userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="uot-gN-XNQ">
-                        <rect key="frame" x="0.0" y="0.0" width="208" height="164"/>
-                    </imageView>
+                    <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" bounces="NO" maximumZoomScale="9" translatesAutoresizingMaskIntoConstraints="NO" id="jxz-FD-ugT">
+                        <rect key="frame" x="0.0" y="20" width="208" height="144"/>
+                        <subviews>
+                            <imageView userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="uot-gN-XNQ">
+                                <rect key="frame" x="0.0" y="0.0" width="208" height="144"/>
+                            </imageView>
+                        </subviews>
+                        <constraints>
+                            <constraint firstItem="uot-gN-XNQ" firstAttribute="top" secondItem="jxz-FD-ugT" secondAttribute="top" id="178-5t-Zzj"/>
+                            <constraint firstAttribute="bottom" secondItem="uot-gN-XNQ" secondAttribute="bottom" id="BcQ-8b-RkA"/>
+                            <constraint firstItem="uot-gN-XNQ" firstAttribute="leading" secondItem="jxz-FD-ugT" secondAttribute="leading" id="RmB-EZ-2WH"/>
+                            <constraint firstAttribute="trailing" secondItem="uot-gN-XNQ" secondAttribute="trailing" id="gs1-he-gX7"/>
+                            <constraint firstItem="uot-gN-XNQ" firstAttribute="centerY" secondItem="jxz-FD-ugT" secondAttribute="centerY" id="ihK-bR-KCe"/>
+                            <constraint firstItem="uot-gN-XNQ" firstAttribute="centerX" secondItem="jxz-FD-ugT" secondAttribute="centerX" id="t0q-BM-Xu2"/>
+                        </constraints>
+                    </scrollView>
                 </subviews>
             </view>
-            <constraints>
-                <constraint firstItem="uot-gN-XNQ" firstAttribute="leading" secondItem="gTV-IL-0wX" secondAttribute="leading" id="CP6-1O-lCB"/>
-                <constraint firstAttribute="bottom" secondItem="uot-gN-XNQ" secondAttribute="bottom" id="TKq-0p-3T7"/>
-                <constraint firstItem="uot-gN-XNQ" firstAttribute="top" secondItem="gTV-IL-0wX" secondAttribute="top" id="beM-Wa-DnV"/>
-                <constraint firstAttribute="trailing" secondItem="uot-gN-XNQ" secondAttribute="trailing" id="ybq-sQ-7xQ"/>
-            </constraints>
             <viewLayoutGuide key="safeArea" id="ZTg-uK-7eu"/>
+            <constraints>
+                <constraint firstItem="jxz-FD-ugT" firstAttribute="leading" secondItem="ZTg-uK-7eu" secondAttribute="leading" id="Q1l-8H-ggG"/>
+                <constraint firstItem="jxz-FD-ugT" firstAttribute="top" secondItem="ZTg-uK-7eu" secondAttribute="top" id="ZLU-4C-661"/>
+                <constraint firstItem="jxz-FD-ugT" firstAttribute="trailing" secondItem="ZTg-uK-7eu" secondAttribute="trailing" id="b7B-0N-LIP"/>
+                <constraint firstItem="jxz-FD-ugT" firstAttribute="bottom" secondItem="ZTg-uK-7eu" secondAttribute="bottom" id="oC5-Qt-Sfr"/>
+            </constraints>
             <size key="customSize" width="208" height="164"/>
             <connections>
                 <outlet property="pictureImageView" destination="uot-gN-XNQ" id="WO6-zO-6yO"/>
+                <outlet property="scrollZoom" destination="jxz-FD-ugT" id="Vx5-rK-UGJ"/>
             </connections>
             <point key="canvasLocation" x="-73.599999999999994" y="99.850074962518747"/>
         </collectionViewCell>

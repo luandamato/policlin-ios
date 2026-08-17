@@ -303,13 +303,13 @@ class APIManager {
     }
     
     static func openUpdateAppModal(message: String?) {
-        if self.modalOpenned { return }
+//        if self.modalOpenned { return }
         
         guard let controller = UIApplication.topViewController() else { return }
         
         let msg: String
         if message.isNullOrEmpty() {
-            msg = "É necessário atualizar o aplicativo para continuar usando"
+            msg = "Você precisa atualizar o app"
         } else {
             msg = message!
         }
