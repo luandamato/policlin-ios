@@ -8,7 +8,9 @@
 
 import Foundation
 
-class CheckSessionRequest: CataoModel {
+struct CheckSessionRequest: Codable, BaseResponseProtocol {
+    var msgInterna, msgExterna: String?
+    var codAcao: Int?
     var matricula: String?
     var ordem: String?
 }

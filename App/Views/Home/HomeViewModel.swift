@@ -31,15 +31,15 @@ class HomeViewModel {
             completion(false, "Você precisa fazer login.", false, false)
             return
         }
-        let request = CheckSessionRequest()
+        var request = CheckSessionRequest()
         request.matricula = matricula
         request.ordem = ordem
         
         MAPPManager.checkUserLogged(request: request) { response in
-            if response.codAcao == "5" {
+            if response.codAcao == 5 {
                 completion(false, response.msgExterna, false, false)
             } else {
-                completion(true, nil, response.codAcao == "455", response.codAcao == "450")
+                completion(true, nil, response.codAcao == 455, response.codAcao == 450)
             }
         } error: { (message, _) in
             completion(false, message, false, false)

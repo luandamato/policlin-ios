@@ -8,17 +8,21 @@
 
 import Foundation
 
-class BannersResponse: CataoModel {
+struct BannersResponse: Codable, BaseResponseProtocol {
+    var msgInterna, msgExterna: String?
+    var codAcao: Int?
     var lista: [Banner]?
 }
 
-class Banner: CataoModel {
+struct Banner: Codable, BaseResponseProtocol {
+    var msgInterna, msgExterna: String?
+    var codAcao: Int?
     var id: String?
     var imagem: String?
     var url: String?
 }
 
-class CellHome{
+struct CellHome{
     var id: Int?
     var imagem: String?
     

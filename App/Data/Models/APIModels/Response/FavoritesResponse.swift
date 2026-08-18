@@ -8,11 +8,15 @@
 
 import Foundation
 
-class FavoritesResponse: CataoModel {
+struct FavoritesResponse: Codable, BaseResponseProtocol {
+    var msgInterna, msgExterna: String?
+    var codAcao: Int?
     var lista: [InfFavorite]?
 }
 
-class InfFavorite: CataoModel {
+struct InfFavorite: Codable, BaseResponseProtocol {
+    var msgInterna, msgExterna: String?
+    var codAcao: Int?
     var inf: MedicalGuide?
 }
 

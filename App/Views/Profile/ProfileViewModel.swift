@@ -30,14 +30,14 @@ class ProfileViewModel {
         user?.celular = UserDefaults.standard.string(forKey: KEY_USER_CELULAR)
         user?.cpf = UserDefaults.standard.string(forKey: KEY_USER_CPF)
         user?.dtaNasc = UserDefaults.standard.string(forKey: KEY_USER_DTANASC)
-        user?.matricula = UserDefaults.standard.string(forKey: KEY_USER_MATRICULA)
-        user?.ordem = UserDefaults.standard.string(forKey: KEY_USER_ORDEM)
+        user?.matricula = Int(UserDefaults.standard.string(forKey: KEY_USER_MATRICULA) ?? "0")
+        user?.ordem = Int(UserDefaults.standard.string(forKey: KEY_USER_ORDEM) ?? "0")
         user?.foto_Perfil = UserDefaults.standard.string(forKey: KEY_USER_PICTURE)
     }
     
     func uploadNewPhoto(image: UIImage, success: @escaping()->(), error: @escaping(String)->()) {
         let imageData:Data =  UIImageJPEGRepresentation(image, 0.3)!
-        let req = AvatarRequest()
+        var req = AvatarRequest()
         req.avatar = imageData.base64EncodedString()
         
         MAPPManager.updateAvatar(request: req, success: {
@@ -77,7 +77,10 @@ class ProfileViewModel {
     }
     
     func getMatriculaOrdem() -> String? {
-        return "\(user?.matricula?.paddingToLeft(upTo: 10, using: "0") ?? "")-\(user?.ordem?.paddingToLeft(upTo: 2, using: "0") ?? "")"
+        let matricula = user?.matricula.map(String.init)?.paddingToLeft(upTo: 10, using: "0") ?? ""
+        let ordem = user?.ordem.map(String.init)?.paddingToLeft(upTo: 2, using: "0") ?? ""
+
+        return "\(matricula)-\(ordem)"
     }
     
     

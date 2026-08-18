@@ -8,16 +8,22 @@
 
 import Foundation
 
-class TokenAtendimentoResponse: CataoModel{
+struct TokenAtendimentoResponse: Codable, BaseResponseProtocol {
+    var msgInterna, msgExterna: String?
+    var codAcao: Int?
     var tokenAtendimento: String?
-    var minutosValidade: NSNumber?
+    var minutosValidade: Int?
 }
 
-class BeneficiarioTokenResponse: CataoModel{
-    var matricula: String?
-    var ordem: String?
+struct BeneficiarioTokenResponse: Codable, BaseResponseProtocol {
+    var msgInterna, msgExterna: String?
+    var codAcao: Int?
+    @StringOrInt var matricula: String?
+    @StringOrInt var ordem: String?
     var Nome_Beneficiario: String?
 }
-class listaBeneficiario: CataoModel{
+struct listaBeneficiario: Codable, BaseResponseProtocol {
+    var msgInterna, msgExterna: String?
+    var codAcao: Int?
     var listaBeneficiario:[BeneficiarioTokenResponse]?
 }

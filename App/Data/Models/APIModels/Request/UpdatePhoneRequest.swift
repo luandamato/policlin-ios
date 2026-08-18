@@ -8,7 +8,9 @@
 
 import Foundation
 
-class UpdatePhoneRequest: CataoModel {
+struct UpdatePhoneRequest: Codable, BaseResponseProtocol {
+    var msgInterna, msgExterna: String?
+    var codAcao: Int?
     var DDD: String?
     var telefone: String?
 }

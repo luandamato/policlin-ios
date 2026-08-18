@@ -51,13 +51,13 @@ class HomeViewController: UIViewController {
     
     func verificaBoleto(){
         MAPPManager.getPermissao(success: { (network) in
-            let permiteBoleto = network.boleto?.toBool() ?? false
-            let permiteCentral = network.central?.toBool() ?? false
-            let permiteToken = network.gerarToken?.toBool() ?? false
+            let permiteBoleto = network.boleto ?? false
+            let permiteCentral = network.central ?? false
+            let permiteToken = network.gerarToken ?? false
             let permiteFm = (network.copartFM?.isEmpty) ?? true
-            let permiteIR = network.IR?.toBool() ?? false
-            let permiteAutorizador = network.autorizador?.toBool() ?? false
-            let permiteListaUsuario = network.selecaoBeneficiarioAutorizador?.toBool() ?? false
+            let permiteIR = network.IR ?? false
+            let permiteAutorizador = network.autorizador ?? false
+            let permiteListaUsuario = network.selecaoBeneficiarioAutorizador ?? false
             UserDefaults.standard.set(permiteListaUsuario, forKey: KEY_LISTA_USUARIOS)
             if !permiteBoleto{
                 if let index = self.imgs.firstIndex(where: {$0.id == 5}){

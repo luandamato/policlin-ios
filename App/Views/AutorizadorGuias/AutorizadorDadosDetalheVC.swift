@@ -32,8 +32,8 @@ class AutorizadorDadosDetalheVC: UIViewController {
         let covid = (autorizador?.referenteCOVID?.lowercased() == "s") ? "Sim" : "Não"
         let agendado = (autorizador?.agendado?.lowercased() == "s") ? "Sim" : "Não"
         self.title = "Dados da Solicitação"
-        lblMatricula.text = autorizador?.matricula
-        lblOrdem.text = autorizador?.ordem
+        lblMatricula.text = String(autorizador?.matricula ?? "")
+        lblOrdem.text = "\(String(autorizador?.ordem ?? ""))"
         lblNome.text = autorizador?.nome
         lblInterlocutor.text = autorizador?.interlocutor
         lblEmail.text = autorizador?.email

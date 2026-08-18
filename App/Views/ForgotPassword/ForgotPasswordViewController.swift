@@ -60,7 +60,7 @@ class ForgotPasswordViewController: UIViewController {
     // MARK: - UITextFieldDelegate
     @IBAction func didTapRecoverPassword(_ sender: Any) {
         if(self.viewModel.validateTextFields([matriculaTextField, ordemTextField, emailTextField])) {
-            let req = RecoverPasswordRequest()
+            var req = RecoverPasswordRequest()
             req.matricula = self.matriculaTextField.text
             req.ordem = self.ordemTextField.text
             req.email = self.emailTextField.text

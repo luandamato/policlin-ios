@@ -7,7 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		261A61A5BC95A7566AA0A4B6 /* Pods_Policlin_DEV.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1334917C1F8F2A9166C412B8 /* Pods_Policlin_DEV.framework */; };
+		16C07E87E4DB9453D918B483 /* Pods_Policlin_DEV.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 2A35F0E439DA4AB96FA02639 /* Pods_Policlin_DEV.framework */; };
 		3E372C572093921F00F01D13 /* ExtensionTableView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E372C562093921F00F01D13 /* ExtensionTableView.swift */; };
 		3E7A74D8201284A800864040 /* ExtensionDevice.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E7A74D7201284A800864040 /* ExtensionDevice.swift */; };
 		3E7A74DA2012854F00864040 /* ExtensionUIImage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E7A74D92012854F00864040 /* ExtensionUIImage.swift */; };
@@ -40,8 +40,8 @@
 		3E8BB35D2012507B00E05464 /* ForgotPasswordViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 3E50D7421FEAC1B400667F60 /* ForgotPasswordViewController.xib */; };
 		3E8BB3672012507B00E05464 /* HomeViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 3E50D7131FE93D4D00667F60 /* HomeViewController.xib */; };
 		3EB554AB209A5C0F0034FF27 /* CataoModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EB554AA209A5C0F0034FF27 /* CataoModel.swift */; };
+		4FA3843ED88E1328FF070751 /* Pods_Policlin.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C8D56C7944523FAC31094BDA /* Pods_Policlin.framework */; };
 		8DE7D63C2190736900C5D01F /* ExtensionButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8DE7D63B2190736900C5D01F /* ExtensionButton.swift */; };
-		8FA3006CC91C9D0465BCC011 /* Pods_Policlin.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 780023B8328D9A7A460F6241 /* Pods_Policlin.framework */; };
 		BEB1E592207FBF880090D3C4 /* BaseModalViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEB1E590207FBF880090D3C4 /* BaseModalViewController.swift */; };
 		BEB1E595207FBF880090D3C4 /* BaseModalViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = BEB1E591207FBF880090D3C4 /* BaseModalViewController.xib */; };
 		BEBFEE7320585C2F00E350AD /* ErrorResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEBFEE7220585C2F00E350AD /* ErrorResponse.swift */; };
@@ -430,8 +430,8 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		1334917C1F8F2A9166C412B8 /* Pods_Policlin_DEV.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_Policlin_DEV.framework; sourceTree = BUILT_PRODUCTS_DIR; };
-		19D92DBCC33F58A1A587C064 /* Pods-Policlin DEV.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Policlin DEV.debug.xcconfig"; path = "Target Support Files/Pods-Policlin DEV/Pods-Policlin DEV.debug.xcconfig"; sourceTree = "<group>"; };
+		2A35F0E439DA4AB96FA02639 /* Pods_Policlin_DEV.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_Policlin_DEV.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		38DABA6D5C0D02CC08E42855 /* Pods-Policlin.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Policlin.release.xcconfig"; path = "Target Support Files/Pods-Policlin/Pods-Policlin.release.xcconfig"; sourceTree = "<group>"; };
 		3E0711C01FE83BBA006CFB62 /* AdSupport.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AdSupport.framework; path = System/Library/Frameworks/AdSupport.framework; sourceTree = SDKROOT; };
 		3E372C562093921F00F01D13 /* ExtensionTableView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExtensionTableView.swift; sourceTree = "<group>"; };
 		3E50D70D1FE92F6800667F60 /* LoginViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginViewModel.swift; sourceTree = "<group>"; };
@@ -464,14 +464,14 @@
 		3E7A74DB2012858100864040 /* ExtensionLabel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExtensionLabel.swift; sourceTree = "<group>"; };
 		3E8BB36F2012507B00E05464 /* Policlin.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Policlin.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		3EB554AA209A5C0F0034FF27 /* CataoModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CataoModel.swift; sourceTree = "<group>"; };
-		5D91BC28F84A411B6F50CE82 /* Pods-Policlin.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Policlin.debug.xcconfig"; path = "Target Support Files/Pods-Policlin/Pods-Policlin.debug.xcconfig"; sourceTree = "<group>"; };
-		780023B8328D9A7A460F6241 /* Pods_Policlin.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_Policlin.framework; sourceTree = BUILT_PRODUCTS_DIR; };
-		796F629CE0965C70E384FF97 /* Pods-Policlin.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Policlin.release.xcconfig"; path = "Target Support Files/Pods-Policlin/Pods-Policlin.release.xcconfig"; sourceTree = "<group>"; };
+		4647B3058EBC6032B8318994 /* Pods-Policlin DEV.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Policlin DEV.release.xcconfig"; path = "Target Support Files/Pods-Policlin DEV/Pods-Policlin DEV.release.xcconfig"; sourceTree = "<group>"; };
+		7B614CDCA7867E8D9CEA9EE4 /* Pods-Policlin DEV.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Policlin DEV.debug.xcconfig"; path = "Target Support Files/Pods-Policlin DEV/Pods-Policlin DEV.debug.xcconfig"; sourceTree = "<group>"; };
 		8DE7D63B2190736900C5D01F /* ExtensionButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExtensionButton.swift; sourceTree = "<group>"; };
-		AEDE85BC6BC38E7A0DCEC6EB /* Pods-Policlin DEV.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Policlin DEV.release.xcconfig"; path = "Target Support Files/Pods-Policlin DEV/Pods-Policlin DEV.release.xcconfig"; sourceTree = "<group>"; };
+		8FD5862280FACC32AE81EAC2 /* Pods-Policlin.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Policlin.debug.xcconfig"; path = "Target Support Files/Pods-Policlin/Pods-Policlin.debug.xcconfig"; sourceTree = "<group>"; };
 		BEB1E590207FBF880090D3C4 /* BaseModalViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BaseModalViewController.swift; sourceTree = "<group>"; };
 		BEB1E591207FBF880090D3C4 /* BaseModalViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = BaseModalViewController.xib; sourceTree = "<group>"; };
 		BEBFEE7220585C2F00E350AD /* ErrorResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ErrorResponse.swift; sourceTree = "<group>"; };
+		C8D56C7944523FAC31094BDA /* Pods_Policlin.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_Policlin.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		EE1BF6A229BBDEC200984E07 /* AutorizadorBeneficiarioVC.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = AutorizadorBeneficiarioVC.swift; path = App/Views/Autorizador/AutorizadorBeneficiarioVC.swift; sourceTree = SOURCE_ROOT; };
 		EE1BF6A529BBDED900984E07 /* AutorizadorBeneficiarioVC.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; name = AutorizadorBeneficiarioVC.xib; path = App/Views/Autorizador/AutorizadorBeneficiarioVC.xib; sourceTree = SOURCE_ROOT; };
 		EE1BF6A829BBDF1C00984E07 /* AutorizadorVC.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = AutorizadorVC.swift; path = App/Views/Autorizador/AutorizadorVC.swift; sourceTree = SOURCE_ROOT; };
@@ -658,7 +658,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				3E8BB3522012507B00E05464 /* AdSupport.framework in Frameworks */,
-				8FA3006CC91C9D0465BCC011 /* Pods_Policlin.framework in Frameworks */,
+				4FA3843ED88E1328FF070751 /* Pods_Policlin.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -667,7 +667,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				FC0CB7E0284CD08000B4DAEF /* AdSupport.framework in Frameworks */,
-				261A61A5BC95A7566AA0A4B6 /* Pods_Policlin_DEV.framework in Frameworks */,
+				16C07E87E4DB9453D918B483 /* Pods_Policlin_DEV.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -677,10 +677,10 @@
 		0D40D48B85047F6A025EC2C6 /* Pods */ = {
 			isa = PBXGroup;
 			children = (
-				5D91BC28F84A411B6F50CE82 /* Pods-Policlin.debug.xcconfig */,
-				796F629CE0965C70E384FF97 /* Pods-Policlin.release.xcconfig */,
-				19D92DBCC33F58A1A587C064 /* Pods-Policlin DEV.debug.xcconfig */,
-				AEDE85BC6BC38E7A0DCEC6EB /* Pods-Policlin DEV.release.xcconfig */,
+				8FD5862280FACC32AE81EAC2 /* Pods-Policlin.debug.xcconfig */,
+				38DABA6D5C0D02CC08E42855 /* Pods-Policlin.release.xcconfig */,
+				7B614CDCA7867E8D9CEA9EE4 /* Pods-Policlin DEV.debug.xcconfig */,
+				4647B3058EBC6032B8318994 /* Pods-Policlin DEV.release.xcconfig */,
 			);
 			path = Pods;
 			sourceTree = "<group>";
@@ -689,8 +689,8 @@
 			isa = PBXGroup;
 			children = (
 				3E0711C01FE83BBA006CFB62 /* AdSupport.framework */,
-				780023B8328D9A7A460F6241 /* Pods_Policlin.framework */,
-				1334917C1F8F2A9166C412B8 /* Pods_Policlin_DEV.framework */,
+				C8D56C7944523FAC31094BDA /* Pods_Policlin.framework */,
+				2A35F0E439DA4AB96FA02639 /* Pods_Policlin_DEV.framework */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -1427,13 +1427,13 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 3E8BB36C2012507B00E05464 /* Build configuration list for PBXNativeTarget "Policlin" */;
 			buildPhases = (
-				3D8150767D8117E5061CF252 /* [CP] Check Pods Manifest.lock */,
+				2DB718E9251635D63E9B86AB /* [CP] Check Pods Manifest.lock */,
 				3E8BB32C2012507B00E05464 /* Sources */,
 				3E8BB3512012507B00E05464 /* Frameworks */,
 				3E8BB3542012507B00E05464 /* Resources */,
 				3E8BB3692012507B00E05464 /* ShellScript */,
-				862F6433478049FB6BC3D43F /* [CP] Embed Pods Frameworks */,
-				8166EB0ED436B4C9FB0BD607 /* [CP] Copy Pods Resources */,
+				B0E0A8D2CC0694AE68C94695 /* [CP] Embed Pods Frameworks */,
+				2893FFCA9CE52CA00BCBE53B /* [CP] Copy Pods Resources */,
 			);
 			buildRules = (
 			);
@@ -1448,13 +1448,13 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = FC0CB80A284CD08000B4DAEF /* Build configuration list for PBXNativeTarget "Policlin DEV" */;
 			buildPhases = (
-				8D9DB46E5CD343047F730747 /* [CP] Check Pods Manifest.lock */,
+				19D489A972A83F4AB69D40F5 /* [CP] Check Pods Manifest.lock */,
 				FC0CB77C284CD08000B4DAEF /* Sources */,
 				FC0CB7DF284CD08000B4DAEF /* Frameworks */,
 				FC0CB7E2284CD08000B4DAEF /* Resources */,
 				FC0CB807284CD08000B4DAEF /* ShellScript */,
-				839B0C77581978D635ED5508 /* [CP] Embed Pods Frameworks */,
-				7AAE6AFBCAF89D80776572E8 /* [CP] Copy Pods Resources */,
+				47F161ED2C67625FC59B3E3D /* [CP] Embed Pods Frameworks */,
+				6B930D7FE236C45C756F8E4B /* [CP] Copy Pods Resources */,
 			);
 			buildRules = (
 			);
@@ -1663,7 +1663,49 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXShellScriptBuildPhase section */
-		3D8150767D8117E5061CF252 /* [CP] Check Pods Manifest.lock */ = {
+		19D489A972A83F4AB69D40F5 /* [CP] Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
+				"${PODS_ROOT}/Manifest.lock",
+			);
+			name = "[CP] Check Pods Manifest.lock";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/Pods-Policlin DEV-checkManifestLockResult.txt",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
+		2893FFCA9CE52CA00BCBE53B /* [CP] Copy Pods Resources */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-Policlin/Pods-Policlin-resources.sh",
+				"${PODS_CONFIGURATION_BUILD_DIR}/GoogleMaps/GoogleMapsResources.bundle",
+				"${PODS_CONFIGURATION_BUILD_DIR}/GooglePlaces/GooglePlacesResources.bundle",
+			);
+			name = "[CP] Copy Pods Resources";
+			outputPaths = (
+				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/GoogleMapsResources.bundle",
+				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/GooglePlacesResources.bundle",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-Policlin/Pods-Policlin-resources.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
+		2DB718E9251635D63E9B86AB /* [CP] Check Pods Manifest.lock */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -1696,49 +1738,10 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Fabric/run\" 243c9db4f3712db5600b05370e322214a407b7ca 06aae887c92b0f1d4e10e7351ab3a63af9390ac3a93e47596db9eced6cfec362\n";
+			shellScript = "
+";
 		};
-		7AAE6AFBCAF89D80776572E8 /* [CP] Copy Pods Resources */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-Policlin DEV/Pods-Policlin DEV-resources.sh",
-				"${PODS_ROOT}/GoogleMaps/Maps/Frameworks/GoogleMaps.framework/Resources/GoogleMaps.bundle",
-				"${PODS_ROOT}/GooglePlaces/Frameworks/GooglePlaces.framework/Resources/GooglePlaces.bundle",
-			);
-			name = "[CP] Copy Pods Resources";
-			outputPaths = (
-				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/GoogleMaps.bundle",
-				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/GooglePlaces.bundle",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-Policlin DEV/Pods-Policlin DEV-resources.sh\"\n";
-			showEnvVarsInLog = 0;
-		};
-		8166EB0ED436B4C9FB0BD607 /* [CP] Copy Pods Resources */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-Policlin/Pods-Policlin-resources.sh",
-				"${PODS_ROOT}/GoogleMaps/Maps/Frameworks/GoogleMaps.framework/Resources/GoogleMaps.bundle",
-				"${PODS_ROOT}/GooglePlaces/Frameworks/GooglePlaces.framework/Resources/GooglePlaces.bundle",
-			);
-			name = "[CP] Copy Pods Resources";
-			outputPaths = (
-				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/GoogleMaps.bundle",
-				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/GooglePlaces.bundle",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-Policlin/Pods-Policlin-resources.sh\"\n";
-			showEnvVarsInLog = 0;
-		};
-		839B0C77581978D635ED5508 /* [CP] Embed Pods Frameworks */ = {
+		47F161ED2C67625FC59B3E3D /* [CP] Embed Pods Frameworks */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -1747,7 +1750,6 @@
 				"${PODS_ROOT}/Target Support Files/Pods-Policlin DEV/Pods-Policlin DEV-frameworks.sh",
 				"${BUILT_PRODUCTS_DIR}/ActionSheetPicker-3.0/ActionSheetPicker_3_0.framework",
 				"${BUILT_PRODUCTS_DIR}/Alamofire/Alamofire.framework",
-				"${BUILT_PRODUCTS_DIR}/EVReflection/EVReflection.framework",
 				"${BUILT_PRODUCTS_DIR}/FirebaseCore/FirebaseCore.framework",
 				"${BUILT_PRODUCTS_DIR}/FirebaseCoreDiagnostics/FirebaseCoreDiagnostics.framework",
 				"${BUILT_PRODUCTS_DIR}/FirebaseCoreInternal/FirebaseCoreInternal.framework",
@@ -1762,8 +1764,9 @@
 				"${BUILT_PRODUCTS_DIR}/Moya/Moya.framework",
 				"${BUILT_PRODUCTS_DIR}/NVActivityIndicatorView/NVActivityIndicatorView.framework",
 				"${BUILT_PRODUCTS_DIR}/PromisesObjC/FBLPromises.framework",
-				"${BUILT_PRODUCTS_DIR}/Result/Result.framework",
 				"${BUILT_PRODUCTS_DIR}/RxAlamofire/RxAlamofire.framework",
+				"${BUILT_PRODUCTS_DIR}/RxCocoa/RxCocoa.framework",
+				"${BUILT_PRODUCTS_DIR}/RxRelay/RxRelay.framework",
 				"${BUILT_PRODUCTS_DIR}/RxSwift/RxSwift.framework",
 				"${BUILT_PRODUCTS_DIR}/SDWebImage/SDWebImage.framework",
 				"${BUILT_PRODUCTS_DIR}/TLCustomMask/TLCustomMask.framework",
@@ -1774,7 +1777,6 @@
 			outputPaths = (
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/ActionSheetPicker_3_0.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/Alamofire.framework",
-				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/EVReflection.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/FirebaseCore.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/FirebaseCoreDiagnostics.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/FirebaseCoreInternal.framework",
@@ -1789,8 +1791,9 @@
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/Moya.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/NVActivityIndicatorView.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/FBLPromises.framework",
-				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/Result.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/RxAlamofire.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/RxCocoa.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/RxRelay.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/RxSwift.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/SDWebImage.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/TLCustomMask.framework",
@@ -1802,7 +1805,27 @@
 			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-Policlin DEV/Pods-Policlin DEV-frameworks.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
-		862F6433478049FB6BC3D43F /* [CP] Embed Pods Frameworks */ = {
+		6B930D7FE236C45C756F8E4B /* [CP] Copy Pods Resources */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-Policlin DEV/Pods-Policlin DEV-resources.sh",
+				"${PODS_CONFIGURATION_BUILD_DIR}/GoogleMaps/GoogleMapsResources.bundle",
+				"${PODS_CONFIGURATION_BUILD_DIR}/GooglePlaces/GooglePlacesResources.bundle",
+			);
+			name = "[CP] Copy Pods Resources";
+			outputPaths = (
+				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/GoogleMapsResources.bundle",
+				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/GooglePlacesResources.bundle",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-Policlin DEV/Pods-Policlin DEV-resources.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
+		B0E0A8D2CC0694AE68C94695 /* [CP] Embed Pods Frameworks */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -1811,7 +1834,6 @@
 				"${PODS_ROOT}/Target Support Files/Pods-Policlin/Pods-Policlin-frameworks.sh",
 				"${BUILT_PRODUCTS_DIR}/ActionSheetPicker-3.0/ActionSheetPicker_3_0.framework",
 				"${BUILT_PRODUCTS_DIR}/Alamofire/Alamofire.framework",
-				"${BUILT_PRODUCTS_DIR}/EVReflection/EVReflection.framework",
 				"${BUILT_PRODUCTS_DIR}/FirebaseCore/FirebaseCore.framework",
 				"${BUILT_PRODUCTS_DIR}/FirebaseCoreDiagnostics/FirebaseCoreDiagnostics.framework",
 				"${BUILT_PRODUCTS_DIR}/FirebaseCoreInternal/FirebaseCoreInternal.framework",
@@ -1826,8 +1848,9 @@
 				"${BUILT_PRODUCTS_DIR}/Moya/Moya.framework",
 				"${BUILT_PRODUCTS_DIR}/NVActivityIndicatorView/NVActivityIndicatorView.framework",
 				"${BUILT_PRODUCTS_DIR}/PromisesObjC/FBLPromises.framework",
-				"${BUILT_PRODUCTS_DIR}/Result/Result.framework",
 				"${BUILT_PRODUCTS_DIR}/RxAlamofire/RxAlamofire.framework",
+				"${BUILT_PRODUCTS_DIR}/RxCocoa/RxCocoa.framework",
+				"${BUILT_PRODUCTS_DIR}/RxRelay/RxRelay.framework",
 				"${BUILT_PRODUCTS_DIR}/RxSwift/RxSwift.framework",
 				"${BUILT_PRODUCTS_DIR}/SDWebImage/SDWebImage.framework",
 				"${BUILT_PRODUCTS_DIR}/TLCustomMask/TLCustomMask.framework",
@@ -1838,7 +1861,6 @@
 			outputPaths = (
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/ActionSheetPicker_3_0.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/Alamofire.framework",
-				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/EVReflection.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/FirebaseCore.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/FirebaseCoreDiagnostics.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/FirebaseCoreInternal.framework",
@@ -1853,8 +1875,9 @@
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/Moya.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/NVActivityIndicatorView.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/FBLPromises.framework",
-				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/Result.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/RxAlamofire.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/RxCocoa.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/RxRelay.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/RxSwift.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/SDWebImage.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/TLCustomMask.framework",
@@ -1864,28 +1887,6 @@
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
 			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-Policlin/Pods-Policlin-frameworks.sh\"\n";
-			showEnvVarsInLog = 0;
-		};
-		8D9DB46E5CD343047F730747 /* [CP] Check Pods Manifest.lock */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-			);
-			inputPaths = (
-				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
-				"${PODS_ROOT}/Manifest.lock",
-			);
-			name = "[CP] Check Pods Manifest.lock";
-			outputFileListPaths = (
-			);
-			outputPaths = (
-				"$(DERIVED_FILE_DIR)/Pods-Policlin DEV-checkManifestLockResult.txt",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
 			showEnvVarsInLog = 0;
 		};
 		FC0CB807284CD08000B4DAEF /* ShellScript */ = {
@@ -2324,7 +2325,7 @@
 		};
 		3E8BB36D2012507B00E05464 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 5D91BC28F84A411B6F50CE82 /* Pods-Policlin.debug.xcconfig */;
+			baseConfigurationReference = 8FD5862280FACC32AE81EAC2 /* Pods-Policlin.debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = Policlin.entitlements;
@@ -2342,7 +2343,7 @@
 					"PB_NO_PACKED_STRUCTS=1",
 				);
 				INFOPLIST_FILE = "App/InfoPlists/Policlin-Info.plist";
-				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
 				MARKETING_VERSION = 1.1.2;
 				OTHER_SWIFT_FLAGS = "$(inherited) -D COCOAPODS -D PROD_ENVEIRONMENT";
@@ -2357,7 +2358,7 @@
 		};
 		3E8BB36E2012507B00E05464 /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 796F629CE0965C70E384FF97 /* Pods-Policlin.release.xcconfig */;
+			baseConfigurationReference = 38DABA6D5C0D02CC08E42855 /* Pods-Policlin.release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = Policlin.entitlements;
@@ -2375,7 +2376,7 @@
 					"PB_NO_PACKED_STRUCTS=1",
 				);
 				INFOPLIST_FILE = "App/InfoPlists/Policlin-Info.plist";
-				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
 				MARKETING_VERSION = 1.1.2;
 				OTHER_SWIFT_FLAGS = "$(inherited) -D COCOAPODS -D PROD_ENVEIRONMENT";
@@ -2390,7 +2391,7 @@
 		};
 		FC0CB80B284CD08000B4DAEF /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 19D92DBCC33F58A1A587C064 /* Pods-Policlin DEV.debug.xcconfig */;
+			baseConfigurationReference = 7B614CDCA7867E8D9CEA9EE4 /* Pods-Policlin DEV.debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = "AppIcon-DEV";
 				CODE_SIGN_ENTITLEMENTS = Policlin.entitlements;
@@ -2414,7 +2415,7 @@
 		};
 		FC0CB80C284CD08000B4DAEF /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = AEDE85BC6BC38E7A0DCEC6EB /* Pods-Policlin DEV.release.xcconfig */;
+			baseConfigurationReference = 4647B3058EBC6032B8318994 /* Pods-Policlin DEV.release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = "AppIcon-DEV";
 				CODE_SIGN_ENTITLEMENTS = Policlin.entitlements;

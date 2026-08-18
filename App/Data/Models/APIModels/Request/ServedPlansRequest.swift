@@ -8,7 +8,9 @@
 
 import UIKit
 
-class ServedPlansRequest: CataoModel {
+struct ServedPlansRequest: Codable, BaseResponseProtocol {
+    var msgInterna, msgExterna: String?
+    var codAcao: Int?
     var PROUF: String?
     var PRSCOD: String?
     var PROCLS: String?

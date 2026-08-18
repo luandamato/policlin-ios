@@ -8,11 +8,15 @@
 
 import Foundation
 
-class NovoAutorizador: CataoModel {
+struct NovoAutorizador: Codable, BaseResponseProtocol {
+    var msgInterna, msgExterna: String?
+    var codAcao: Int?
     var sdtAutCabecalho: CabecalhoAutorizador?
 }
 
-class CabecalhoAutorizador: CataoModel {
+struct CabecalhoAutorizador: Codable, BaseResponseProtocol {
+    var msgInterna, msgExterna: String?
+    var codAcao: Int?
     var semanaGestacional: Int? = 0
     var cidadeCod: Int?
     var interlocutor: String?
@@ -50,20 +54,26 @@ class CabecalhoAutorizador: CataoModel {
     
 }
 
-class AutorizadorAnexoV2: CataoModel {
+struct AutorizadorAnexoV2: Codable, BaseResponseProtocol {
+    var msgInterna, msgExterna: String?
+    var codAcao: Int?
     var numeroWEB: String?
     var arquivo: String?
     var extensao: String = ".jpg"
 }
 
 
-class AutorizadorAnexo: CataoModel {
+struct AutorizadorAnexo: Codable, BaseResponseProtocol {
+    var msgInterna, msgExterna: String?
+    var codAcao: Int?
     var numeroWEB: String?
     var sdtAutAnexo: AutorizadorAnexoArquivo?
 }
 
 
-class AutorizadorAnexoArquivo: CataoModel {
+struct AutorizadorAnexoArquivo: Codable, BaseResponseProtocol {
+    var msgInterna, msgExterna: String?
+    var codAcao: Int?
     var arquivoBase64: String?
     var extensao: String = ".jpg"
     var observacao = ""
@@ -71,19 +81,25 @@ class AutorizadorAnexoArquivo: CataoModel {
     var medicoSolicitante = ""
 }
 
-class RespostaAutorizador: CataoModel{
+struct RespostaAutorizador: Codable, BaseResponseProtocol {
+    var msgInterna, msgExterna: String?
+    var codAcao: Int?
     var numeroWEB: String?
     var perguntaID: String?
     var resposta: String?
 }
 
-class AutorizadorRespostaAnexo: CataoModel {
+struct AutorizadorRespostaAnexo: Codable, BaseResponseProtocol {
+    var msgInterna, msgExterna: String?
+    var codAcao: Int?
     var numeroWEB: String?
     var perguntaID: String?
     var sdtAutResposta: AutorizadorAnexoArquivo?
 }
 
-class AutorizadorRespostaAnexoV2: CataoModel {
+struct AutorizadorRespostaAnexoV2: Codable, BaseResponseProtocol {
+    var msgInterna, msgExterna: String?
+    var codAcao: Int?
     var numeroWEB: String?
     var perguntaID: String?
     var arquivo: String?

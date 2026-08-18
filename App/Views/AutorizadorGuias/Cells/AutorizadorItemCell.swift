@@ -18,7 +18,7 @@ class AutorizadorItemCell: UITableViewCell {
     @IBOutlet weak var viewStatus: UIView!
     
     func setup(isEditing: Bool, isSelected: Bool, item: AutorizadorItem) {
-        checkButton.isHidden = !(isEditing && item.statusCod == "1")
+        checkButton.isHidden = !(isEditing && item.statusCod == 1)
         checkButton.isUserInteractionEnabled = false
         checkButton.isSelected = isSelected
         lblNumero.text = "Número WEB: \(item.numeroWEB ?? "0")"
@@ -27,27 +27,27 @@ class AutorizadorItemCell: UITableViewCell {
         LblNome.text = item.nome
         
         viewStatus.layer.cornerRadius = 8
-        if item.statusCod == "1"{
+        if item.statusCod == 1{
             //verde - enviado
             self.viewStatus.layer.backgroundColor = Colors.hexStringToUIColor(hex: "#31C719").cgColor
         }
-        else if item.statusCod == "2"{
+        else if item.statusCod == 2{
             //amarelo - em analise
             self.viewStatus.layer.backgroundColor = Colors.hexStringToUIColor(hex: "#f5d505").cgColor
         }
-        else if item.statusCod == "7"{
+        else if item.statusCod == 7{
             //vermelho - cancelado
             self.viewStatus.layer.backgroundColor = Colors.hexStringToUIColor(hex: "#ff0000").cgColor
         }
-        else if item.statusCod == "3"{
+        else if item.statusCod == 3{
             //azul - finalizado
             self.viewStatus.layer.backgroundColor = Colors.hexStringToUIColor(hex: "#005fd4").cgColor
         }
-        else if item.statusCod == "5"{
+        else if item.statusCod == 5{
             //laranja - aguardando resposta
             self.viewStatus.layer.backgroundColor = Colors.hexStringToUIColor(hex: "#f07d11").cgColor
         }
-        else if item.statusCod == "6"{
+        else if item.statusCod == 6{
             //lilas - respondido
             self.viewStatus.layer.backgroundColor = Colors.hexStringToUIColor(hex: "#5a24b3").cgColor
         }

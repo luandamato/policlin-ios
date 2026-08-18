@@ -8,6 +8,8 @@
 
 import Foundation
 
-class AvatarRequest: CataoModel {
+struct AvatarRequest: Codable, BaseResponseProtocol {
+    var msgInterna, msgExterna: String?
+    var codAcao: Int?
     var avatar: String?
 }

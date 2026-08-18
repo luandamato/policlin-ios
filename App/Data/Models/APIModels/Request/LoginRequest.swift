@@ -7,11 +7,12 @@
 //
 
 import UIKit
-import EVReflection
 import Firebase
 import FirebaseMessaging
 
-class LoginRequest: CataoModel {
+struct LoginRequest: Codable, BaseResponseProtocol {
+    var msgInterna, msgExterna: String?
+    var codAcao: Int?
     var matricula: String?
     var ordem: String?
     var senha: String?

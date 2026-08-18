@@ -7,8 +7,6 @@
 //
 
 import UIKit
-import Crashlytics
-import Fabric
 import Firebase
 import UserNotifications
 //import FirebaseInstanceID
@@ -30,10 +28,9 @@ class AppDelegate: UIResponder, UIApplicationDelegate, UNUserNotificationCenterD
     
     var window: UIWindow?
 
-    func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplicationLaunchOptionsKey: Any]?) -> Bool {
+    func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         UIApplication.shared.isStatusBarHidden = false
         setupRootWindow()
-        setupCrashlytics()
         GMSServices.provideAPIKey("AIzaSyDMr11bJnB7fTNb2fBgKHqjB9n5DLVr7I4")
         GMSPlacesClient.provideAPIKey("AIzaSyDMr11bJnB7fTNb2fBgKHqjB9n5DLVr7I4")
         setupFirebaseNotifications(app: application)
@@ -64,7 +61,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate, UNUserNotificationCenterD
         UIApplication.shared.statusBarStyle = .lightContent
         UINavigationBar.appearance().barTintColor = Colors.MAIN_COLOR
         UINavigationBar.appearance().tintColor = UIColor.white
-        UINavigationBar.appearance().titleTextAttributes = [NSAttributedStringKey.foregroundColor : UIColor.white]
+        UINavigationBar.appearance().titleTextAttributes = [NSAttributedString.Key.foregroundColor : UIColor.white]
     }
     
     // MARK: - Firebase
@@ -77,32 +74,22 @@ class AppDelegate: UIResponder, UIApplicationDelegate, UNUserNotificationCenterD
             FirebaseApp.configure(options: FirebaseOptions(contentsOfFile: file!)!)
         }
     }
-    
-    // MARK: - Crashlytics
-    func setupCrashlytics(){
-        Fabric.with([Crashlytics.self])
-    }
 
     // MARK: - Firebase Push Notifications
     func setupFirebaseNotifications(app: UIApplication){
        
         setupFirebase()
-        
-        if #available(iOS 10.0, *) {
-            // For iOS 10 display notification (sent via APNS)
-            UNUserNotificationCenter.current().delegate = self
-            
-            let authOptions: UNAuthorizationOptions = [.alert, .badge, .sound]
-            UNUserNotificationCenter.current().requestAuthorization(
-                options: authOptions,
-                completionHandler: {_, _ in })
+
+        // Deployment target agora é 16.0, então o fallback pre-iOS 10 (UIUserNotificationSettings)
+        // nunca mais é alcançado — removido. Se precisar, dá pra recuperar do histórico do git.
+        UNUserNotificationCenter.current().delegate = self
+
+        let authOptions: UNAuthorizationOptions = [.alert, .badge, .sound]
+        UNUserNotificationCenter.current().requestAuthorization(
+            options: authOptions,
+            completionHandler: {_, _ in })
 //            Messaging.messaging().delegate = self
-        } else {
-            let settings: UIUserNotificationSettings =
-                UIUserNotificationSettings(types: [.alert, .badge, .sound], categories: nil)
-            app.registerUserNotificationSettings(settings)
-        }
-        
+
         app.registerForRemoteNotifications()
     }
      
@@ -202,4 +189,3 @@ class AppDelegate: UIResponder, UIApplicationDelegate, UNUserNotificationCenterD
 //    }
 //
 //}
-

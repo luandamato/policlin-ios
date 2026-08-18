@@ -8,6 +8,8 @@
 
 import Foundation
 
-class OwnNetworkResponse: CataoModel {
+struct OwnNetworkResponse: Codable, BaseResponseProtocol {
+    var msgInterna, msgExterna: String?
+    var codAcao: Int?
     var lista: [MedicalGuide]?
 }

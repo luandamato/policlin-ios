@@ -8,6 +8,8 @@
 
 import Foundation
 
-class UpdatePasswordRequest: CataoModel {
+struct UpdatePasswordRequest: Codable, BaseResponseProtocol {
+    var msgInterna, msgExterna: String?
+    var codAcao: Int?
     var senha: String?
 }

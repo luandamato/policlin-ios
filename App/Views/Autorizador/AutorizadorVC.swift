@@ -111,7 +111,7 @@ class AutorizadorVC: UIViewController {
             
             self.itens = network.sdtAutPesq ?? []
             self.itensCancelar = self.itens.filter{item in
-                return item.statusCod == "1"
+                return item.statusCod == 1
             }
             if self.itens.isEmpty{
                 self.setupEmptyList()
@@ -229,7 +229,7 @@ extension AutorizadorVC: UITableViewDelegate, UITableViewDataSource {
     
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         if isEditingActive {
-            if self.itensCancelar[indexPath.row].statusCod == "1"{
+            if self.itensCancelar[indexPath.row].statusCod == 1{
                 self.select(index: indexPath.row)
                 tableView.reloadRows(at: [indexPath], with: .none)
             }
@@ -237,7 +237,7 @@ extension AutorizadorVC: UITableViewDelegate, UITableViewDataSource {
         else{
             let vc = AutorizadorDetalheVC()
             vc.id = self.itens[indexPath.row].numeroWEB ?? ""
-            vc.aguardandoResposta = self.itens[indexPath.row].statusCod == "5"
+            vc.aguardandoResposta = self.itens[indexPath.row].statusCod == 5
             self.navigationController?.pushViewController(vc, animated: true)
         }
     }

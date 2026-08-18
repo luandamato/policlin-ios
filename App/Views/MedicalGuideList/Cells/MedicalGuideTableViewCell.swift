@@ -85,8 +85,7 @@ class MedicalGuideTableViewCell: UITableViewCell {
         self.subtituloLabel.text = medicalGuide.subtitle
         
         if let distance = medicalGuide.distance {
-            let km = distance.floatValue
-            self.kmLabel.text = String(format: "%.1f\nkm", km)
+            self.kmLabel.text = String(format: "%.1f\nkm", distance)
         } else {
             self.kmLabel.text = "-\nkm"
         }

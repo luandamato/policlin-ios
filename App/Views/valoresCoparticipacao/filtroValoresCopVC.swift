@@ -83,7 +83,7 @@ class filtroValoresCopVC: UIViewController, UITableViewDelegate, UITableViewData
         MAPPManager.getMesesCombo(ano: self.ano, success: { (network) in
             if let res = network.sdtValores{
                 for mes in res{
-                    meses.append(mes.valor ?? "Erro")
+                    meses.append(String(mes.valor ?? -1))
                 }
             }
             ActionSheetStringPicker.show(

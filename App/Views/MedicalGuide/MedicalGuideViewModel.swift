@@ -52,7 +52,13 @@ class MedicalGuideViewModel {
     }
     
     func selectQualification(at index: Int) {
-        filterResponse?.qualificacao?.lista?[index].isSelected = !(filterResponse?.qualificacao?.lista?[index].isSelected ?? true)
+        guard var lista = filterResponse?.qualificacao?.lista,
+              lista.indices.contains(index) else {
+            return
+        }
+
+        lista[index].isSelected.toggle()
+        filterResponse?.qualificacao?.lista = lista
     }
     
     func getSelectedQualifications() -> [String]? {
@@ -60,8 +66,10 @@ class MedicalGuideViewModel {
     }
     
     func resetQualificationsSelection() {
+        //
         for qualific in self.filterResponse?.qualificacao?.lista ?? [] {
-            qualific.isSelected = false
+            // TODO: atualizacao xcode26
+//            qualific.isSelected = false
         }
     }
     
@@ -192,7 +200,7 @@ class MedicalGuideViewModel {
                                 model.title = guide.titulo
                                 model.subtitle = guide.subTitulo
                                 model.desc = "Tipo de estabelecimento: \(guide.tipoEstabelecimento ?? "")\nEspecialidade/Serviço: \(guide.especialidade ?? "")\n\(guide.logrodouro ?? ""), \(guide.numero ?? "") - \(guide.bairro ?? "") - CEP \(guide.cep ?? "")\n\(guide.cidade ?? "") - \(guide.uf ?? "")"
-                                model.distance = guide.distancia == "0" ? nil : guide.distancia
+                                model.distance = guide.distancia == 0 ? nil : guide.distancia
                                 model.qualifications = guide.qualificacao
                                 model.phone1 = guide.telefone1
                                 model.phone2 = guide.telefone2
@@ -214,7 +222,7 @@ class MedicalGuideViewModel {
                                 model.procod = guide._PROCOD
                                 model.prsseq = guide._PRSSEQ
                                 model.escod = guide._ESCOD
-                                model.isFavorite = guide._Favorito?.boolValue ?? false
+                                model.isFavorite = guide._Favorito ?? false
                                 
                                 model.serviceOrSpecialty = guide._Tipo
                                 

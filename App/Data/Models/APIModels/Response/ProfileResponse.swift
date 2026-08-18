@@ -8,7 +8,9 @@
 
 import Foundation
 
-class ProfileResponse: CataoModel {
+struct ProfileResponse: Codable, BaseResponseProtocol {
+    var msgInterna, msgExterna: String?
+    var codAcao: Int?
     var nome: String?
     var contrato: String?
     var cpf: String?
@@ -19,10 +21,7 @@ class ProfileResponse: CataoModel {
     var validadeCarterinha: String?
     var codigoPlano: String?
     var descricaoPlano: String?
-    var matricula: String?
-    var ordem: String?
+    var matricula: Int?
+    var ordem: Int?
     var foto_Perfil: String?
-    var codAcao: String?
-    var msgInterna: String?
-    var msgExterna: String?
 }

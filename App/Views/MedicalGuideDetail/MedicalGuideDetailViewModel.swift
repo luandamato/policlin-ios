@@ -131,7 +131,7 @@ class MedicalGuideDetailViewModel {
     }
     
     func getServedPlans(success: @escaping ([String])->(), error: @escaping (String)->()) {
-        let req = ServedPlansRequest()
+        var req = ServedPlansRequest()
         req.PROCLS = (medicalGuide?.procls == "") ? " ": medicalGuide?.procls
         req.PROUF = (medicalGuide?.prouf == "") ? " ": medicalGuide?.prouf
         req.PROCOD = (medicalGuide?.procod == "") ? " ": medicalGuide?.procod
@@ -145,7 +145,7 @@ class MedicalGuideDetailViewModel {
     }
     
     func updateFavorite(success: @escaping ()->(), error: @escaping (String)->()) {
-        let req = FavoriteRequest()
+        var req = FavoriteRequest()
         req.metodo = (self.medicalGuide?.isFavorite == true) ? "DELETAR":"INSERIR"
         req._PROCLS = medicalGuide?.procls
         req._PROCOD = medicalGuide?.procod
@@ -158,10 +158,10 @@ class MedicalGuideDetailViewModel {
         MAPPManager.favorite(request: req, success: {
             if self.medicalGuide?.isFavorite == false {
                 self.medicalGuide?.isFavorite = true
-                self.medicalGuide?.original?._Favorito = NSNumber(booleanLiteral: true)
+                self.medicalGuide?.original?._Favorito = true
             } else {
                 self.medicalGuide?.isFavorite = false
-                self.medicalGuide?.original?._Favorito = NSNumber(booleanLiteral: false)
+                self.medicalGuide?.original?._Favorito = false
             }
             success()
         }) { (msg, status) in

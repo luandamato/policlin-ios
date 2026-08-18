@@ -1,19 +1,6 @@
 PODS:
   - ActionSheetPicker-3.0 (2.3.1)
-  - Alamofire (4.9.1)
-  - Crashlytics (3.14.0):
-    - Fabric (~> 1.10.2)
-  - EVReflection/Alamofire (5.10.1):
-    - Alamofire
-    - EVReflection/Core
-  - EVReflection/Core (5.10.1)
-  - EVReflection/Moya (5.10.1):
-    - EVReflection/Alamofire
-    - Moya
-  - EVReflection/MoyaRxSwift (5.10.1):
-    - EVReflection/Moya
-    - Moya/RxSwift
-  - Fabric (1.10.2)
+  - Alamofire (5.11.2)
   - Firebase/Core (9.1.0):
     - Firebase/CoreOnly
     - FirebaseAnalytics (~> 9.1.0)
@@ -90,13 +77,12 @@ PODS:
     - GoogleUtilities/Environment (~> 7.7)
     - nanopb (< 2.30910.0, >= 2.30908.0)
     - PromisesObjC (< 3.0, >= 1.2)
-  - GoogleMaps (4.2.0):
-    - GoogleMaps/Maps (= 4.2.0)
-  - GoogleMaps/Base (4.2.0)
-  - GoogleMaps/Maps (4.2.0):
+  - GoogleMaps (8.4.0):
+    - GoogleMaps/Maps (= 8.4.0)
+  - GoogleMaps/Base (8.4.0)
+  - GoogleMaps/Maps (8.4.0):
     - GoogleMaps/Base
-  - GooglePlaces (4.2.0):
-    - GoogleMaps/Base (= 4.2.0)
+  - GooglePlaces (8.5.0)
   - GoogleUtilities/AppDelegateSwizzler (7.7.0):
     - GoogleUtilities/Environment
     - GoogleUtilities/Logger
@@ -173,14 +159,11 @@ PODS:
     - MDFTextAccessibility
   - MDFInternationalization (2.0.0)
   - MDFTextAccessibility (2.0.1)
-  - Moya (11.0.2):
-    - Moya/Core (= 11.0.2)
-  - Moya/Core (11.0.2):
-    - Alamofire (~> 4.1)
-    - Result (~> 3.0)
-  - Moya/RxSwift (11.0.2):
+  - Moya/Core (15.0.0):
+    - Alamofire (~> 5.0)
+  - Moya/RxSwift (15.0.0):
     - Moya/Core
-    - RxSwift (~> 4.0)
+    - RxSwift (~> 6.0)
   - nanopb (2.30909.0):
     - nanopb/decode (= 2.30909.0)
     - nanopb/encode (= 2.30909.0)
@@ -190,36 +173,38 @@ PODS:
     - NVActivityIndicatorView/Base (= 5.1.1)
   - NVActivityIndicatorView/Base (5.1.1)
   - PromisesObjC (2.1.0)
-  - Result (3.2.4)
-  - RxAlamofire (4.4.1):
-    - RxAlamofire/Core (= 4.4.1)
-  - RxAlamofire/Core (4.4.1):
-    - Alamofire (~> 4.8)
-    - RxSwift (~> 4.5)
-  - RxSwift (4.5.0)
-  - SDWebImage (4.4.8):
-    - SDWebImage/Core (= 4.4.8)
-  - SDWebImage/Core (4.4.8)
+  - RxAlamofire (6.1.1):
+    - RxAlamofire/Core (= 6.1.1)
+  - RxAlamofire/Core (6.1.1):
+    - Alamofire (~> 5.4)
+    - RxSwift (~> 6.0)
+  - RxCocoa (6.9.0):
+    - RxRelay (= 6.9.0)
+    - RxSwift (= 6.9.0)
+  - RxRelay (6.9.0):
+    - RxSwift (= 6.9.0)
+  - RxSwift (6.9.0)
+  - SDWebImage (5.21.7):
+    - SDWebImage/Core (= 5.21.7)
+  - SDWebImage/Core (5.21.7)
   - TLCustomMask (2.0.0)
   - VMaskTextField (1.0.8)
 
 DEPENDENCIES:
-  - ActionSheetPicker-3.0 (~> 2.3.0)
-  - Alamofire
-  - Crashlytics
-  - EVReflection/MoyaRxSwift
-  - Fabric
+  - ActionSheetPicker-3.0 (~> 2.3)
+  - Alamofire (~> 5.0)
   - Firebase/Core
   - Firebase/Messaging
-  - GoogleMaps
-  - GooglePlaces
+  - GoogleMaps (~> 8.0)
+  - GooglePlaces (~> 8.0)
   - LGSideMenuController
-  - MaterialComponents/TextFields (~> 116.0)
-  - Moya/RxSwift (~> 11.0)
+  - MaterialComponents/TextFields
+  - Moya/RxSwift (~> 15.0)
   - NVActivityIndicatorView
-  - RxAlamofire
-  - RxSwift (~> 4.0)
-  - SDWebImage (~> 4.0)
+  - RxAlamofire (~> 6.0)
+  - RxCocoa (~> 6.0)
+  - RxSwift (~> 6.0)
+  - SDWebImage (~> 5.0)
   - TLCustomMask
   - VMaskTextField
 
@@ -227,9 +212,6 @@ SPEC REPOS:
   https://github.com/CocoaPods/Specs.git:
     - ActionSheetPicker-3.0
     - Alamofire
-    - Crashlytics
-    - EVReflection
-    - Fabric
     - Firebase
     - FirebaseAnalytics
     - FirebaseCore
@@ -250,8 +232,9 @@ SPEC REPOS:
     - nanopb
     - NVActivityIndicatorView
     - PromisesObjC
-    - Result
     - RxAlamofire
+    - RxCocoa
+    - RxRelay
     - RxSwift
     - SDWebImage
     - TLCustomMask
@@ -259,10 +242,7 @@ SPEC REPOS:
 
 SPEC CHECKSUMS:
   ActionSheetPicker-3.0: 2f5e3fde6b3205a7318f9338e4ec0f373ce7e75c
-  Alamofire: 85e8a02c69d6020a0d734f6054870d7ecb75cf18
-  Crashlytics: 9220f5bc89e7a618df411b4f639389dbfb0e03d2
-  EVReflection: 8124de482178d34ccd56473e16cd95990f9a1113
-  Fabric: ea977e3cd9c20425516d3dafd3bf8c941c51223f
+  Alamofire: 400275dd1c6d87d95a041861d2a59da4b520a203
   Firebase: 91c243d75573ac6e7c9735ec859b72bffb61347d
   FirebaseAnalytics: bf11064790ac96804df1df9ddc0ae45af950d9fc
   FirebaseCore: b7bfc258e996eada23b3666bd6b9a22ca092acb8
@@ -272,24 +252,25 @@ SPEC CHECKSUMS:
   FirebaseMessaging: 0bf5caa621182ccc66ba3be3b15e68d800d98e9f
   GoogleAppMeasurement: 8ecc717f2abe3f9ee95a5d38db08827852894acc
   GoogleDataTransport: 5fffe35792f8b96ec8d6775f5eccd83c998d5a3b
-  GoogleMaps: eb03e327edfd70b06de1e6e321653f73712df7ad
-  GooglePlaces: 196a9dd88580dcb3f3df46f415057703d0d2a310
+  GoogleMaps: 8939898920281c649150e0af74aa291c60f2e77d
+  GooglePlaces: 426efb69051e7b460e16300ba63598687d10fa1a
   GoogleUtilities: e0913149f6b0625b553d70dae12b49fc62914fd1
   LGSideMenuController: 0c7b155b0dbdf14bf8b88d5ac363c5fe1584bb23
   MaterialComponents: a8759fa4dd253b6026648730ec0252c428dee589
   MDFInternationalization: 010097556d6b09d2c4ea38e0820ea6d37be6a314
   MDFTextAccessibility: f4bb4cc2194286651b59a215fdeaa0e05dc90ba5
-  Moya: a725035953bc1c0eb1be505ab903984501d82440
+  Moya: 138f0573e53411fb3dc17016add0b748dfbd78ee
   nanopb: b552cce312b6c8484180ef47159bc0f65a1f0431
   NVActivityIndicatorView: 1f6c5687f1171810aa27a3296814dc2d7dec3667
   PromisesObjC: 99b6f43f9e1044bd87a95a60beff28c2c44ddb72
-  Result: d2d07204ce72856f1fd9130bbe42c35a7b0fea10
-  RxAlamofire: ed65f451f5a9a59419b0b9e705043dc01410edd9
-  RxSwift: f172070dfd1a93d70a9ab97a5a01166206e1c575
-  SDWebImage: 783af2c3fa36291a250030c4752ee370a9a51d13
+  RxAlamofire: beb75a1c452d0de225651db4903f5d29d034a620
+  RxCocoa: ac16414696ae706516be3e1ab00fcce5bdc9be8a
+  RxRelay: 6b0c930e5cef57d5fe2032571e5e65b78e3cbdb1
+  RxSwift: 31649ace6aceeb422e16ff71c60804f9c3281ed9
+  SDWebImage: e9fc87c1aab89a8ab1bbd74eba378c6f53be8abf
   TLCustomMask: 32bcd873851167c2d2a3726b048766b737873710
   VMaskTextField: e77fe33633f999c5c38e70bed0afece0625624a4
 
-PODFILE CHECKSUM: 3992254c92924a1a54b2fd0873905e6750f20683
+PODFILE CHECKSUM: 8f45ef370e62b9461f9bad942f15714bbbb52722
 
-COCOAPODS: 1.15.2
+COCOAPODS: 1.16.2

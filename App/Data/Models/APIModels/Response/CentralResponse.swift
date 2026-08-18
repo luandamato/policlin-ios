@@ -8,7 +8,9 @@
 
 import Foundation
 
-class CentralResponse: CataoModel{
+struct CentralResponse: Codable, BaseResponseProtocol {
+    var msgInterna, msgExterna: String?
+    var codAcao: Int?
     var mensagem: String?
     var telefone: String?
     var email: String?

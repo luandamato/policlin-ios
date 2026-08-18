@@ -8,12 +8,14 @@
 
 import Foundation
 
-class MedicalGuideRequest: CataoModel {
+struct MedicalGuideRequest: Codable, BaseResponseProtocol {
+    var msgInterna, msgExterna: String?
+    var codAcao: Int?
     var codigo_Plano: String?
     var codigo_Cidade: String?
     var FilAvanc_TipoServico: String?
     var codigo_Especialidade_Servico: String?
-    var RedePropria: String?
+    var RedePropria: Bool?
     var locLatitude: String?
     var locLongitude: String?
     var FilAvanc_Endereco: String?

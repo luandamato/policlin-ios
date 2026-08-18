@@ -8,8 +8,7 @@
 
 import Foundation
 
-class CheckSessionResponse: CataoModel {
-    var codAcao: String?
-    var msgInterna: String?
-    var msgExterna: String?
+struct CheckSessionResponse: Codable, BaseResponseProtocol {
+    var msgInterna, msgExterna: String?
+    var codAcao: Int?
 }

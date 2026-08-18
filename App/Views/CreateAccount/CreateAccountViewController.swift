@@ -261,7 +261,7 @@ class CreateAccountViewController: UIViewController {
 extension CreateAccountViewController: CreateAccountViewModelDelegate {
     
     func buildRequest(isValidation: Bool) {
-        let req = CreateAccountRequest()
+        var req = CreateAccountRequest()
         req.matricula = step2MatriculaTextField.text
         req.ordem = step2OrdemTextField.text
         req.cpf = step1CPFTextField.text?.replacingOccurrences(of: ".", with: "").replacingOccurrences(of: "-", with: "")

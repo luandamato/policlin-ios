@@ -8,11 +8,15 @@
 
 import Foundation
 
-class HealthInsuranceCardResponse: CataoModel {
+struct HealthInsuranceCardResponse: Codable, BaseResponseProtocol {
+    var msgInterna, msgExterna: String?
+    var codAcao: Int?
     var listaimgFrente: [HealthInsurance]?
     var imgVerso: String?
 }
 
-class HealthInsurance: CataoModel {
+struct HealthInsurance: Codable, BaseResponseProtocol {
+    var msgInterna, msgExterna: String?
+    var codAcao: Int?
     var imgFrente: String?
 }

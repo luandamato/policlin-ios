@@ -8,10 +8,15 @@
 
 import Foundation
 
-class ServedPlansResponse: CataoModel {
+struct ServedPlansResponse: Codable, BaseResponseProtocol {
+    var msgInterna, msgExterna: String?
+    var codAcao: Int?
+    var msgExternaExibir: String?
     var lista: [DescriptionModel]?
 }
 
-class DescriptionModel: CataoModel {
+struct DescriptionModel: Codable, BaseResponseProtocol {
+    var msgInterna, msgExterna: String?
+    var codAcao: Int?
     var desc: String?
 }

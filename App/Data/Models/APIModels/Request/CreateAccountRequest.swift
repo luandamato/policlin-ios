@@ -8,7 +8,9 @@
 
 import Foundation
 
-class CreateAccountRequest: CataoModel {
+struct CreateAccountRequest: Codable, BaseResponseProtocol {
+    var msgInterna, msgExterna: String?
+    var codAcao: Int?
     var matricula: String?
     var ordem: String?
     var cpf: String?
