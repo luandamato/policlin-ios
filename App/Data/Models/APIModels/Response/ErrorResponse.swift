@@ -7,10 +7,9 @@
 //
 
 import Foundation
-import EVReflection
 
-class ErrorResponse: CataoModel {
-    var codAcao: String?
-    var msgExterna: String?
-    var msgInterna: String?
+struct ErrorResponse: Codable, BaseResponseProtocol {
+    var msgInterna, msgExterna: String?
+    var codAcao: Int?
+    var msgExternaExibir: String?
 }

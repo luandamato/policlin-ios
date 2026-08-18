@@ -8,7 +8,9 @@
 
 import Foundation
 
-class MedicalGuideModel: CataoModel {
+struct MedicalGuideModel: Codable, BaseResponseProtocol {
+    var msgInterna, msgExterna: String?
+    var codAcao: Int?
     var plan: String?
     var city: String?
     var service: String?
@@ -16,7 +18,7 @@ class MedicalGuideModel: CataoModel {
     var title: String?
     var subtitle: String?
     var desc: String?
-    var distance: String?
+    var distance: Float?
     var qualifications: [QualificationGuide]?
     var socialReason: String?
     var cnpj: String?

@@ -9,36 +9,42 @@
 import Foundation
 
 
-class ListaAutorizadores: CataoModel {
-    var sdtAutPesq: [AutorizadorItem]?
-    var codAcao: Int?
+struct ListaAutorizadores: Codable, BaseResponseProtocol {
     var msgInterna, msgExterna: String?
+    var codAcao: Int?
+    var sdtAutPesq: [AutorizadorItem]?
 }
 
 
-class AutorizadorItem: CataoModel {
+struct AutorizadorItem: Codable, BaseResponseProtocol {
+    var msgInterna, msgExterna: String?
+    var codAcao: Int?
     var numeroWEB: String?
     var data: String?
-    var statusCod: String?
+    var statusCod: Int?
     var statusDes: String?
     var nome: String?
 }
 
-class ListaCidade: CataoModel {
-    var sdtAutCidades: [CombosResponse]?
-    var codAcao: Int?
+struct ListaCidade: Codable, BaseResponseProtocol {
     var msgInterna, msgExterna: String?
+    var codAcao: Int?
+    var sdtAutCidades: [CombosResponse]?
 }
 
 
-class NovoAutorizadorResponse: CataoModel {
+struct NovoAutorizadorResponse: Codable, BaseResponseProtocol {
+    var msgInterna, msgExterna: String?
+    var codAcao: Int?
     var sdtAutCabecalho: CabecalhoAutorizadorResponse?
 }
 
-class CabecalhoAutorizadorResponse: CataoModel {
+struct CabecalhoAutorizadorResponse: Codable, BaseResponseProtocol {
+    var msgInterna, msgExterna: String?
+    var codAcao: Int?
     var semanaGestacional: Int?
-    var matricula: String?
-    var ordem: String?
+    @StringOrInt var matricula: String?
+    @StringOrInt var ordem: String?
     var cidadeCod: Int?
     var interlocutor: String?
     var nome: String?
@@ -61,45 +67,63 @@ class CabecalhoAutorizadorResponse: CataoModel {
 }
 
 
-class PrazosAutorizador: CataoModel{
+struct PrazosAutorizador: Codable, BaseResponseProtocol {
+    var msgInterna, msgExterna: String?
+    var codAcao: Int?
     var sdtAutPrazoResposta: ListaPrazosAutorizador?
 }
 
-class ListaPrazosAutorizador: CataoModel{
+struct ListaPrazosAutorizador: Codable, BaseResponseProtocol {
+    var msgInterna, msgExterna: String?
+    var codAcao: Int?
     var descricao: String?
     var prazos: [ItemPrazoAutorizador]?
 }
 
-class ItemPrazoAutorizador: CataoModel{
+struct ItemPrazoAutorizador: Codable, BaseResponseProtocol {
+    var msgInterna, msgExterna: String?
+    var codAcao: Int?
     var servico: String?
     var prazo: String?
 }
 
-class ListaImagensAutorizador: CataoModel{
+struct ListaImagensAutorizador: Codable, BaseResponseProtocol {
+    var msgInterna, msgExterna: String?
+    var codAcao: Int?
     var sdtAutAnexos: [ImagemAutorizador]?
 }
 
-class ImagemAutorizador: CataoModel{
+struct ImagemAutorizador: Codable, BaseResponseProtocol {
+    var msgInterna, msgExterna: String?
+    var codAcao: Int?
     var link: String?
     var arquivoID, observacao, CRMSolicitante, medicoSolicitante: String?
 }
 
-class ListaGuiasAutorizador: CataoModel{
+struct ListaGuiasAutorizador: Codable, BaseResponseProtocol {
+    var msgInterna, msgExterna: String?
+    var codAcao: Int?
     var sdtAutGuias: [GuiasAutorizador]?
 }
 
-class GuiasAutorizador: CataoModel{
+struct GuiasAutorizador: Codable, BaseResponseProtocol {
+    var msgInterna, msgExterna: String?
+    var codAcao: Int?
     var nome: String?
     var guiaID: String?
     var data: String?
     var link:String?
 }
 
-class ListaPerguntasAutorizador: CataoModel{
+struct ListaPerguntasAutorizador: Codable, BaseResponseProtocol {
+    var msgInterna, msgExterna: String?
+    var codAcao: Int?
     var sdtAutPerguntas: [PerguntaAutorizador]?
 }
 
-class PerguntaAutorizador: CataoModel{
+struct PerguntaAutorizador: Codable, BaseResponseProtocol {
+    var msgInterna, msgExterna: String?
+    var codAcao: Int?
     var perguntaID: String?
     var pergunta: String?
     var dataPergunta: String?
@@ -112,7 +136,9 @@ class PerguntaAutorizador: CataoModel{
     }
 }
 
-class PerguntaAutorizadorAnexo: CataoModel{
+struct PerguntaAutorizadorAnexo: Codable, BaseResponseProtocol {
+    var msgInterna, msgExterna: String?
+    var codAcao: Int?
     var respostaID: String?
     var nome: String?
     var link: String?

@@ -11,7 +11,7 @@ import UIKit
 class ChangeDataViewModel {
     
     func updatePhone(phone: String?, success: @escaping()->(), error: @escaping(String)->()) {
-        let req = UpdatePhoneRequest()
+        var req = UpdatePhoneRequest()
         let phone = phone?.replacingOccurrences(of: "(", with: "").replacingOccurrences(of: ")", with: "").replacingOccurrences(of: " ", with: "").replacingOccurrences(of: "-", with: "")
         req.DDD = String(phone![0..<2])
         req.telefone = String(phone![2..<phone!.count])
@@ -23,7 +23,7 @@ class ChangeDataViewModel {
     }
     
     func updatePassword(password: String?, success: @escaping()->(), error: @escaping(String)->()) {
-        let req = UpdatePasswordRequest()
+        var req = UpdatePasswordRequest()
         req.senha = password
         
         MAPPManager.updatePassword(request: req, success: {

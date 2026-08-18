@@ -40,7 +40,7 @@ class pesquisaCopCell: UITableViewCell {
             for item in itens{
                 if let view = Bundle.main.loadNibNamed("viewPesquisaCop", owner: self, options: nil)?.first as? viewPesquisaCop  {
                     view.lblTuss.text = "\(item.codigo ?? "-") - \(item.descricao ?? "-")"
-                    view.lblGrupo.text = "\(item.copartCod ?? "-") - \(item.copartDes ?? "-")"
+                    view.lblGrupo.text = "\(item.copartCod ?? -1) - \(item.copartDes ?? "-")"
                     view.lblValor.text = "R$ \(item.valor ?? "00,00")"
                     view.viewCop.isHidden = (item.copartDes?.isEmpty ?? true)
                     view.viewSeparator.isHidden = extrato.itens!.count <= count

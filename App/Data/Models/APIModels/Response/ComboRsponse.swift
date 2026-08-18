@@ -7,67 +7,77 @@
 //
 
 import Foundation
-class CombosResponse: CataoModel {
-    var codigo: String?
+struct CombosResponse: Codable, BaseResponseProtocol {
+    var msgInterna, msgExterna: String?
+    var codAcao: Int?
+    @StringOrInt var codigo: String?
     var descricao: String?
     var outra: String?
 }
 
 
-class ListaCombos: CataoModel {
+struct ListaCombos: Codable, BaseResponseProtocol {
+    var msgInterna, msgExterna: String?
+    var codAcao: Int?
     var sdtVC_Combos: [CombosResponse]?
-    var codAcao: Int?
-    var msgInterna, msgExterna: String?
 }
 
-class ListaCombosInt: CataoModel {
+struct ListaCombosInt: Codable, BaseResponseProtocol {
+    var msgInterna, msgExterna: String?
+    var codAcao: Int?
     var sdtValores: [Valor]?
-    var codAcao: Int?
+}
+
+struct Valor: Codable, BaseResponseProtocol {
     var msgInterna, msgExterna: String?
+    var codAcao: Int?
+    var valor: Int?
 }
 
-class Valor: CataoModel {
-    var valor: String?
-}
 
-
-class ValoresCopartResponse: CataoModel {
+struct ValoresCopartResponse: Codable, BaseResponseProtocol {
+    var msgInterna, msgExterna: String?
+    var codAcao: Int?
     var tussCod: String?
     var tussDes: String?
-    var copartCod: String?
+    var copartCod: Int?
     var copartDes: String?
     var valor: String?
 }
 
 
-class ListaValoresCopart: CataoModel {
-    var sdtValoresCopart: [ValoresCopartResponse]?
-    var codAcao: Int?
+struct ListaValoresCopart: Codable, BaseResponseProtocol {
     var msgInterna, msgExterna: String?
+    var codAcao: Int?
+    var sdtValoresCopart: [ValoresCopartResponse]?
 }
 
-class ExtratoCopartResponse: CataoModel {
+struct ExtratoCopartResponse: Codable, BaseResponseProtocol {
+    var msgInterna, msgExterna: String?
+    var codAcao: Int?
     var prestador: String?
     var data: String?
     var itens: [itensExtratoCopart]?
 }
 
-class itensExtratoCopart: CataoModel{
-    var tabela: String?
+struct itensExtratoCopart: Codable, BaseResponseProtocol {
+    var msgInterna, msgExterna: String?
+    var codAcao: Int?
+    var tabela: Int?
     var codigo: String?
     var descricao: String?
-    var quantidade: String?
+    var quantidade: Int?
     var valor: String?
-    var copartCod: String?
+    var copartCod: Int?
     var copartDes: String?
 }
 
 
-class ListaExtratoCopart: CataoModel {
+struct ListaExtratoCopart: Codable, BaseResponseProtocol {
+    var msgInterna, msgExterna: String?
+    var codAcao: Int?
     var extratoCopart: [ExtratoCopartResponse]?
     var valorTotalDep: String?
     var valorGeral: String?
     var valorTotal: String?
-    var codAcao: Int?
-    var msgInterna, msgExterna: String?
 }

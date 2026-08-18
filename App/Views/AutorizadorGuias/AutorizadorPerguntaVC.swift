@@ -84,7 +84,7 @@ class AutorizadorPerguntaVC: UIViewController {
             error()
             return
         }
-        let anexo = AutorizadorRespostaAnexoV2()
+        var anexo = AutorizadorRespostaAnexoV2()
         anexo.arquivo = imageData.base64EncodedString()
         anexo.perguntaID = self.pergunta.perguntaID
         anexos.append(anexo)
@@ -101,7 +101,7 @@ class AutorizadorPerguntaVC: UIViewController {
                 }
                 let fileStream:String = fileData.base64EncodedString()
                 
-                let anexo = AutorizadorRespostaAnexoV2()
+                var anexo = AutorizadorRespostaAnexoV2()
                 anexo.arquivo = fileStream
                 anexo.extensao = ".pdf"
                 anexo.perguntaID = self.pergunta.perguntaID
@@ -126,17 +126,18 @@ class AutorizadorPerguntaVC: UIViewController {
             return
         }
         for anexo in self.anexos{
-            anexo.numeroWEB = numeroWeb
+            //TODO: atualizacao xcode26
+            //anexo.numeroWEB = numeroWeb
             
             MAPPManager.AddAnexoRespostaAutorizadorV2(obj: anexo, success: {
                 self.sucesso += 1
-                if anexo == self.anexos.last{
+                if anexo.arquivo == self.anexos.last?.arquivo{
                     self.showMessageFinish(msg: finish)
                     success()
                 }
             }) { (msg, status) in
                 self.falha += 1
-                if anexo == self.anexos.last{
+                if anexo.arquivo == self.anexos.last?.arquivo{
                     self.showMessageFinish(msg: finish)
                     success()
                 }
@@ -155,7 +156,7 @@ class AutorizadorPerguntaVC: UIViewController {
 
         
     func sendResposta(success: @escaping()->(), complete: @escaping(String)->(), error: @escaping(String)->()) {
-        let obj = RespostaAutorizador()
+        var obj = RespostaAutorizador()
         obj.numeroWEB = self.numeroWeb
         obj.perguntaID = self.pergunta.perguntaID
         obj.resposta = self.txtResponder.text

@@ -8,7 +8,9 @@
 
 import Foundation
 
-class BoletosResponse: CataoModel {
+struct BoletosResponse: Codable, BaseResponseProtocol {
+    var msgInterna, msgExterna: String?
+    var codAcao: Int?
     var nossoNumero: String?
     var vencimento: String?
     var informacoes: String?
@@ -18,31 +20,33 @@ class BoletosResponse: CataoModel {
 }
 
 
-class ListaBoletos: CataoModel {
+struct ListaBoletos: Codable, BaseResponseProtocol {
+    var msgInterna, msgExterna: String?
+    var codAcao: Int?
     var sdtBoleto: [BoletosResponse]?
-    var codAcao: Int?
-    var msgInterna, msgExterna: String?
 }
 
-class acessoBotoes: CataoModel {
-    var boleto: String?
-    var IR: String?
-    var central: String?
-    var gerarToken: String?
-    var autorizador: String?
-    var selecaoBeneficiarioAutorizador: String?
+struct acessoBotoes: Codable, BaseResponseProtocol {
+    var msgInterna, msgExterna: String?
+    var codAcao: Int?
+    var boleto: Bool?
+    var IR: Bool?
+    var central: Bool?
+    var gerarToken: Bool?
+    var autorizador: Bool?
+    var selecaoBeneficiarioAutorizador: Bool?
     var copartFM: String?
-    var codAcao: Int?
-    var msgInterna, msgExterna: String?
 }
 
-class ListaIR: CataoModel {
+struct ListaIR: Codable, BaseResponseProtocol {
+    var msgInterna, msgExterna: String?
+    var codAcao: Int?
     var listaIR: [ItemIR]?
-    var codAcao: Int?
-    var msgInterna, msgExterna: String?
 }
 
-class ItemIR: CataoModel{
+struct ItemIR: Codable, BaseResponseProtocol {
+    var msgInterna, msgExterna: String?
+    var codAcao: Int?
     var ano: String?
     var descricao: String?
     var link: String?

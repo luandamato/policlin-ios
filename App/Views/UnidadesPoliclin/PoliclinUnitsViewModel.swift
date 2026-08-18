@@ -29,13 +29,13 @@ class PoliclinUnitsViewModel {
     func getMedicalGuide(index: Int) -> MedicalGuideModel {
         let guide = units[index]
         
-        let model = MedicalGuideModel()
+        var model = MedicalGuideModel()
         model.original = guide
         
         model.title = guide.titulo
         model.subtitle = guide.subTitulo
         model.desc = "\(guide.logrodouro ?? ""), \(guide.numero ?? "") - \(guide.bairro ?? "") - CEP \(guide.cep ?? "")\n\(guide.cidade ?? "") - \(guide.uf ?? "")\n\(guide.telefone1 ?? "")\n\(guide.telefone2 ?? "")"
-        model.distance = guide.distancia == "0" ? nil : guide.distancia
+        model.distance = guide.distancia == 0 ? nil : guide.distancia
         model.qualifications = guide.qualificacao
         
 //        model.socialReason = guide.razao
@@ -56,7 +56,7 @@ class PoliclinUnitsViewModel {
         model.procod = guide._PROCOD
         model.prsseq = guide._PRSSEQ
         model.escod = guide._ESCOD
-        model.isFavorite = guide._Favorito?.boolValue ?? false
+        model.isFavorite = guide._Favorito ?? false
         model.fotoFachada = guide.fotoFachada
         
         if guide.telefone2 != nil {

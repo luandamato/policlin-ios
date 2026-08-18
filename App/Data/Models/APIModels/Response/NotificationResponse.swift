@@ -8,11 +8,15 @@
 
 import Foundation
 
-class NotificationResponse: CataoModel {
+struct NotificationResponse: Codable, BaseResponseProtocol {
+    var msgInterna, msgExterna: String?
+    var codAcao: Int?
     var lista: [NotificationApp]?
 }
 
-class NotificationApp: CataoModel {
+struct NotificationApp: Codable, BaseResponseProtocol {
+    var msgInterna, msgExterna: String?
+    var codAcao: Int?
     var id: String?
     var titulo: String?
     var descricao: String?

@@ -95,10 +95,10 @@ class NovoAutorizadorVC: UIViewController {
     }
     
     func setupCombos(){
-        let sim = CombosResponse()
+        var sim = CombosResponse()
         sim.codigo = "S"
         sim.descricao = "Sim"
-        let nao = CombosResponse()
+        var nao = CombosResponse()
         nao.codigo = "N"
         nao.descricao = "Não"
         listaSimNao.append(sim)

@@ -59,13 +59,13 @@ class OwnNetworkViewModel {
         let currentKey = Array(ownNetworks.keys).sorted(by: <)[currentIndex]
         guard let guide = ownNetworks[currentKey]?[index] else { return nil }
         
-        let model = MedicalGuideModel()
+        var model = MedicalGuideModel()
         model.original = guide
         
         model.title = guide.titulo
         model.subtitle = guide.subTitulo
         model.desc = "Tipo de estabelecimento: \(guide.tipoEstabelecimento ?? "")\n\(guide.logrodouro ?? ""), \(guide.numero ?? "") - \(guide.bairro ?? "") - CEP \(guide.cep ?? "")\n\(guide.cidade ?? "") - \(guide.uf ?? "")\n\(guide.telefone1 ?? "")"
-        model.distance = guide.distancia == "0" ? nil : guide.distancia
+        model.distance = guide.distancia == 0 ? nil : guide.distancia
         model.qualifications = guide.qualificacao
         
         model.socialReason = guide.razao
@@ -87,7 +87,7 @@ class OwnNetworkViewModel {
         model.procod = guide._PROCOD
         model.prsseq = guide._PRSSEQ
         model.escod = guide._ESCOD
-        model.isFavorite = guide._Favorito?.boolValue ?? false
+        model.isFavorite = guide._Favorito ?? false
         model.fotoFachada = guide.fotoFachada
         model.serviceOrSpecialty = guide._Tipo
         

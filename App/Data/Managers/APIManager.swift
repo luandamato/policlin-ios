@@ -7,6 +7,7 @@
 //
 
 import Foundation
+import UIKit
 import Alamofire
 
 class APIManager {
@@ -27,19 +28,25 @@ class APIManager {
         dic["versao"] = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String
         dic["plataforma"] = "I"
         dic["verOS"] = UIDevice.current.systemVersion
-        return dic
+        return HTTPHeaders(dic)
+    }
+
+    private static func injectToken(into params: [String: Any]?) -> [String: Any] {
+        var parameters = params ?? [:]
+        parameters["versao"] = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String
+        parameters["plataforma"] = "I"
+        parameters["verOS"] = UIDevice.current.systemVersion
+        if let token = UserDefaults.standard.string(forKey: KEY_USER_TOKEN) {
+            parameters["token"] = token
+        }
+        return parameters
     }
  
     static func postToAPIService(baseURL: String? = nil, service: String, params: [String: Any]?, success: ((String) -> Void)? , error: ((String, Int) -> Void)? ){
         
         if(isConnectedToInternet){
-            var parameters: [String: Any] = [:]
-            if let p = params {
-                parameters = p
-            }
-            if let token = UserDefaults.standard.string(forKey: KEY_USER_TOKEN) {
-                parameters["token"] = token
-            }
+            let parameters = injectToken(into: params)
+            
             print("\n\n\n\nPOST \((baseURL == nil) ? API_URL_MAPP + service : baseURL! + service)")
             print("HEADERS \n \(headers as Any)")
             print("BODY \n \(parameters as Any)")
@@ -47,9 +54,9 @@ class APIManager {
 //            let configuration = URLSessionConfiguration.default
 //            configuration.requestCachePolicy = .reloadIgnoringLocalAndRemoteCacheData // or whatever you want
 //            configuration.urlCache = nil
-//            let mySessionManager = Alamofire.SessionManager(configuration: configuration)
+//            let mySessionManager = Session(configuration: configuration)
             
-            Alamofire.request(
+            AF.request(
                 (baseURL == nil) ? API_URL_MAPP + service : baseURL! + service,
                 method: .post,
                 parameters: parameters,
@@ -81,9 +88,9 @@ class APIManager {
             } else if let token = UserDefaults.standard.string(forKey: KEY_USER_TOKEN) {
                 parameters["token"] = token
             }
-//            print("\n\n\n\GET \(API_URL_MAPP + service)")
-//            print(parameters as Any)
-            Alamofire.request(
+            print("\n\n\nGET \(API_URL_MAPP + service)")
+            print(parameters as Any)
+            AF.request(
                 API_URL_MAPP + service,
                 method:.get,
                 parameters: parameters,
@@ -111,7 +118,7 @@ class APIManager {
         
         if(isConnectedToInternet){
             
-            Alamofire.request(
+            AF.request(
                 API_URL_MAPP + service,
                 method: .put,
                 parameters: params,
@@ -141,7 +148,7 @@ class APIManager {
         
         if(isConnectedToInternet){
             
-            Alamofire.request(
+            AF.request(
                 API_URL_MAPP + service,
                 method: .delete,
                 parameters: params,
@@ -167,90 +174,59 @@ class APIManager {
     }
     
     static func postToAPIService(image: UIImage?, imageParamName: String, video: URL?, video_thumb: UIImage?, service: String, params: [String: Any]?, success: ((String) -> Void)?, progress: ((Double) -> Void)?, error: ((String, Int) -> Void)?) {
-        
-        
-        if(isConnectedToInternet){
-            
-            Alamofire.upload(multipartFormData: { multipartFormData in
-                
-                if let img = image {
-                    let imgData = UIImageJPEGRepresentation(img, 0.5)!
-                    multipartFormData.append(imgData, withName: imageParamName, fileName: "file.jpg", mimeType: "image/jpg")
-                }
-                
-                if let videoURL = video , let videoThumb = video_thumb{
-                    multipartFormData.append(videoURL, withName: "video")
-                    let imgData = UIImageJPEGRepresentation(videoThumb, 0.5)!
-                    multipartFormData.append(imgData, withName: "video_thumb", fileName: "file.jpg", mimeType: "image/jpg")
-                }
-                
-                if let parameters = params {
-                    
-                    for (key, value) in parameters {
-                        if value is String {
-                            multipartFormData.append((value as! String).data(using: .utf8)!, withName: key)
-                        }
-                        else if let val = value as? NSNumber {
-                            let strValue = String(format:"%f", val.floatValue)
-                            multipartFormData.append(strValue.data(using: .utf8)!, withName: key)
-                        }
-                        
-                    }
-                }
-                
-            }, to: API_URL_MAPP + service, headers: headers)
-            { (result) in
-                switch result {
-                case .success(let upload, _, _):
-                    
-                    upload.uploadProgress(closure: { (progressVal) in
-                        if let progressBlock = progress {
-                            progressBlock(progressVal.fractionCompleted)
-                        }
-                    })
-                    
-                    upload.responseString { response in
-                        self.responseBlock(response: response, success: { (data) in
-                            success?(data)
-                        }, error: { (errorMessage, status) in
-                            error?(errorMessage, status)
-                        })
-                    }
-                    
-                case .failure(let encodingError):
-                    print(encodingError)
-                    if let errorBlock = error {
-                        errorBlock("Erro desconhecido", 400)
-                    }
-                }
-            }
-            
-            
-        } else {
+        guard isConnectedToInternet else {
             if let errorBlock = error {
                 errorBlock("Ocorreu um erro durante a operação. Verifique sua conexão e tente mais tarde. Se o problema persistir entre em contato conosco.", ERROR_NOT_CONNECTED)
             }
+            return
         }
-        
+        AF.upload(multipartFormData: { multipartFormData in
+            
+            if let img = image, let imgData = UIImageJPEGRepresentation(img, 0.5) {
+                multipartFormData.append(imgData, withName: imageParamName, fileName: "file.jpg", mimeType: "image/jpg")
+            }
+
+            if let videoURL = video, let videoThumb = video_thumb, let thumbData = UIImageJPEGRepresentation(videoThumb, 0.5) {
+                multipartFormData.append(videoURL, withName: "video")
+                multipartFormData.append(thumbData, withName: "video_thumb", fileName: "file.jpg", mimeType: "image/jpg")
+            }
+
+            if let parameters = params {
+                for (key, value) in parameters {
+                    if let strValue = value as? String, let data = strValue.data(using: .utf8) {
+                        multipartFormData.append(data, withName: key)
+                    } else if let numValue = value as? NSNumber, let data = "\(numValue.floatValue)".data(using: .utf8) {
+                        multipartFormData.append(data, withName: key)
+                    }
+                }
+            }
+        }, to: API_URL_MAPP + service, headers: headers)
+        .uploadProgress { progressVal in
+            progress?(progressVal.fractionCompleted)
+        }
+        .responseString { response in
+            responseBlock(response: response, success: success, error: error)
+        }
     }
     
     
     // MARK: - Response Block
-    static func responseBlock(response: DataResponse<String>, success: ((String) -> Void)? , error: ((String, Int) -> Void)?) {
+    static func responseBlock(response: DataResponse<String, AFError>, success: ((String) -> Void)? , error: ((String, Int) -> Void)?) {
         switch response.result {
         case .success (let data):
             print(data)
 //            print(response.response?.statusCode)
             if let statusCode = response.response?.statusCode, (statusCode < 200 || statusCode >= 300) {
                 if let errorBlock = error {
-                    let errorJson = ErrorResponse(json: data)
-                    if errorJson.codAcao == "450" || errorJson.codAcao == "455" { // atualizar app
-                        openUpdateAppModal(message: errorJson.msgExterna)
+                    let errorJson = ErrorResponse.from(json: data)
+                    let codigoAcao = errorJson?.codAcao ?? 0
+                    if codigoAcao == 450 || codigoAcao == 455 { // atualizar app
+                        openUpdateAppModal(message: errorJson?.msgExterna ?? ERROR_UNKNOW)
                     } else {
                         if let resp = response.response {
                             if(resp.statusCode == 401) {
                                 if(response.request?.url?.absoluteString.contains("/auth") == true) {
-                                    errorBlock(errorJson.msgExterna ?? ERROR_UNKNOW, resp.statusCode)
+                                    errorBlock(errorJson?.msgExterna ?? ERROR_UNKNOW, resp.statusCode)
                                 } else {
                                     if let nav = UIApplication.shared.windows.first?.rootViewController as? UINavigationController {
                                         if nav.viewControllers.first is LoginViewController == false {
@@ -261,23 +237,24 @@ class APIManager {
                                     }
                                 }
                             } else if(data != "") {
-                                errorBlock(errorJson.msgExterna ?? ERROR_UNKNOW, resp.statusCode)
+                                errorBlock(errorJson?.msgExterna ?? ERROR_UNKNOW, resp.statusCode)
                             } else {
-                                errorBlock(errorJson.msgExterna ?? ERROR_UNKNOW, resp.statusCode)
+                                errorBlock(errorJson?.msgExterna ?? ERROR_UNKNOW, resp.statusCode)
                             }
                         } else {
-                            errorBlock(errorJson.msgExterna ?? ERROR_UNKNOW, 400)
+                            errorBlock(errorJson?.msgExterna ?? ERROR_UNKNOW, 400)
                         }
                     }
                 }
             }
             else if let successBlock = success {
-                let errorJson = ErrorResponse(json: data)
-                if errorJson.codAcao == "450" || errorJson.codAcao == "455" { // atualizar app
-                    openUpdateAppModal(message: errorJson.msgExterna)
+                let errorJson = ErrorResponse.from(json: data)
+                let codigoAcao = errorJson?.codAcao ?? 0
+                if codigoAcao == 450 || codigoAcao == 455 { // atualizar app
+                    openUpdateAppModal(message: errorJson?.msgExterna ?? "Atualize seu app")
                     successBlock(data)
-                } else if errorJson.msgExterna != nil && errorJson.msgExterna != "" {
-                    error?(errorJson.msgExterna!, 400)
+                } else if errorJson?.msgExterna != nil && errorJson?.msgExterna != "" {
+                    error?(errorJson?.msgExterna ?? ERROR_UNKNOW, 400)
                 } else {
                     successBlock(data)
                 }

@@ -7,8 +7,8 @@
 //
 
 import Foundation
-import UIKit
 import TLCustomMask
+import UIKit
 
 class AutorizadorViewModel{
     
@@ -58,8 +58,11 @@ class AutorizadorViewModel{
         return userSelected.Nome_Beneficiario ?? ""
     }
     
-    func getMatriculaOrdem() -> String? {
-        return "\(user?.matricula?.paddingToLeft(upTo: 10, using: "0") ?? "")-\(user?.ordem?.paddingToLeft(upTo: 2, using: "0") ?? "")"
+    func getMatriculaOrdem() -> String {
+        let matricula = user?.matricula.map(String.init)?.paddingToLeft(upTo: 10, using: "0") ?? ""
+        let ordem = user?.ordem.map(String.init)?.paddingToLeft(upTo: 2, using: "0") ?? ""
+
+        return "\(matricula)-\(ordem)"
     }
     
     func getDependents(success: @escaping ([BeneficiarioTokenResponse])->(), error: @escaping (String)->()) {
@@ -72,10 +75,10 @@ class AutorizadorViewModel{
     }
     
     func setDefaultUser(){
-        let u = BeneficiarioTokenResponse()
+        var u = BeneficiarioTokenResponse()
         u.Nome_Beneficiario = user?.nome
-        u.matricula = user?.matricula
-        u.ordem = user?.ordem
+        u.matricula = String(user?.matricula ?? 0)
+        u.ordem = String(user?.ordem ?? 0)
         userSelected = u
     }
     
@@ -109,7 +112,7 @@ class AutorizadorViewModel{
             error()
             return
         }
-        let anexo = AutorizadorAnexoV2()
+        var anexo = AutorizadorAnexoV2()
         anexo.arquivo = imageData.base64EncodedString()
         anexos.append(anexo)
     }
@@ -126,7 +129,7 @@ class AutorizadorViewModel{
                 let fileStream:String = fileData.base64EncodedString()
                 url.stopAccessingSecurityScopedResource()
                 
-                let anexo = AutorizadorAnexoV2()
+                var anexo = AutorizadorAnexoV2()
                 anexo.arquivo = fileStream
                 anexo.extensao = ".pdf"
                 
@@ -145,17 +148,18 @@ class AutorizadorViewModel{
     
     func uploadAnexos(numeroWeb: String, success: @escaping()->(), error: @escaping(String)->(), finish: @escaping(String)->()){
         for anexo in self.anexos{
-            anexo.numeroWEB = numeroWeb
+            //TODO: atualizacao xcode26
+//            anexo.numeroWEB = numeroWeb
             
             MAPPManager.AddAnexoAutorizadorV2(obj: anexo, success: {
                 self.sucesso += 1
-                if anexo == self.anexos.last{
+                if anexo.arquivo == self.anexos.last?.arquivo{
                     self.showMessageFinish(msg: finish)
                     success()
                 }
             }) { (msg, status) in
                 self.falha += 1
-                if anexo == self.anexos.last{
+                if anexo.arquivo == self.anexos.last?.arquivo{
                     self.showMessageFinish(msg: finish)
                     success()
                 }
@@ -172,7 +176,7 @@ class AutorizadorViewModel{
 
         
     func sendAutorizador(success: @escaping()->(), complete: @escaping(String)->(), error: @escaping(String)->(), finish: @escaping(String)->()) {
-        let obj = NovoAutorizador()
+        var obj = NovoAutorizador()
         obj.sdtAutCabecalho = req
         MAPPManager.GravarAutorizador(obj: obj, success: { (response) in
             if let numero = response.sdtAutCabecalho?.numeroWEB{

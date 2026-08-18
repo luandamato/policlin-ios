@@ -8,36 +8,49 @@
 
 import Foundation
 
-class MedicalGuideListResponse: CataoModel {
+struct MedicalGuideListResponse: Codable, BaseResponseProtocol {
+    var msgInterna, msgExterna: String?
+    var codAcao: Int?
     var planos: [PlanList]?
+    var legenda: [QualificationGuide]?
 }
 
-class PlanList: CataoModel {
+struct PlanList: Codable, BaseResponseProtocol {
+    var msgInterna, msgExterna: String?
+    var codAcao: Int?
     var PlanoNome: String?
     var _PlanoCod: String?
     var cidades: [Cities]?
 }
 
-class Cities: CataoModel {
+struct Cities: Codable, BaseResponseProtocol {
+    var msgInterna, msgExterna: String?
+    var codAcao: Int?
     var CidadeNome: String?
     var _CIDCOD: String?
     var tiposervico: [ServiceType]?
 }
 
-class ServiceType: CataoModel {
+struct ServiceType: Codable, BaseResponseProtocol {
+    var msgInterna, msgExterna: String?
+    var codAcao: Int?
     var TIPOSERV: String?
     var especialidade: [Specialty]?
 }
 
-class Specialty: CataoModel {
+struct Specialty: Codable, BaseResponseProtocol {
+    var msgInterna, msgExterna: String?
+    var codAcao: Int?
     var EspecialidadeNome: String?
     var _ESCOD: String?
     var _Ent_Tipo: String?
     var guiamedico: [MedicalGuide]?
 }
 
-class MedicalGuide: CataoModel {
-    var redePropria: String?
+struct MedicalGuide: Codable, BaseResponseProtocol {
+    var msgInterna, msgExterna: String?
+    var codAcao: Int?
+    var redePropria: Bool?
     var nome: String?
     var razao: String?
     var cnpj: String?
@@ -61,11 +74,11 @@ class MedicalGuide: CataoModel {
     var longitude: String?
     var obs: String?
     var email: String?
-    var distancia: String?
+    var distancia: Float?
     var fotoFachada: String?
-    var _Favorito: NSNumber?
-    var _SEQ: String?
-    var _ORDENACAO: String?
+    var _Favorito: Bool?
+    var _SEQ: Int?
+    var _ORDENACAO: Int?
     var _CIDCOD: String?
     var _ESCOD: String?
     var _PlanoCod: String?
@@ -79,7 +92,9 @@ class MedicalGuide: CataoModel {
     var _Tipo: String?
 }
 
-class QualificationGuide: CataoModel {
+struct QualificationGuide: Codable, BaseResponseProtocol {
+    var msgInterna, msgExterna: String?
+    var codAcao: Int?
     var imgQualificacao: String?
     var sigla: String?
 }

@@ -8,7 +8,9 @@
 
 import Foundation
 
-class RecoverPasswordRequest: CataoModel {
+struct RecoverPasswordRequest: Codable, BaseResponseProtocol {
+    var msgInterna, msgExterna: String?
+    var codAcao: Int?
     var matricula: String?
     var ordem: String?
     var email: String?

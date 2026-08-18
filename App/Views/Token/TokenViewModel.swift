@@ -24,7 +24,7 @@ class TokenViewModel{
         let ordem = userSelected.ordem ?? "0"
         MAPPManager.getTokenAtendimento(ordem: ordem, success: { (response) in
             self.token = response.tokenAtendimento ?? "ERRO"
-            self.validade = Float(truncating: response.minutosValidade ?? 3)
+            self.validade = Float(response.minutosValidade ?? 3)
             success()
         }) { (msg, status) in
             error(msg)

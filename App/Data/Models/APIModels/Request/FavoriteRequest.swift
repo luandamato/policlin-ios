@@ -8,7 +8,9 @@
 
 import Foundation
 
-class FavoriteRequest: CataoModel {
+struct FavoriteRequest: Codable, BaseResponseProtocol {
+    var msgInterna, msgExterna: String?
+    var codAcao: Int?
     var metodo: String?
     var _PROCLS: String?
     var _PROCOD: String?
